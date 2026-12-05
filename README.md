@@ -10,7 +10,7 @@ An alarm clock you can only silence by walking. Ignore it and it escalates, from
   - An emergency stop appears after 10 minutes of ringing and needs a 10-second hold.
   - Flashing stays under 3 Hz, and a photosensitivity setting turns it off.
   - A math challenge replaces walking when steps can't be counted. The app never creates an alarm you can't dismiss.
-- **Reliability:** alarms survive app kills, reboots, time-zone and DST changes. Android uses `setAlarmClock` with a foreground service. iOS uses AlarmKit on iOS 26+ and a notification chain on older versions.
+- **Reliability:** alarms survive app kills, reboots, time-zone and DST changes. Android uses `setAlarmClock` with a foreground service. On iOS, keep-open mode rings in the app with no system slider: while an alarm is set, a silent audio loop keeps Walk-Up running in the background. A system alarm (AlarmKit on iOS 26+, a notification chain on older versions) rings one minute later as a backup if the app was closed, and is cancelled when the in-app ring starts.
 
 ## Stack
 
@@ -143,6 +143,7 @@ Manual device testing follows [docs/QA_CHECKLIST.md](docs/QA_CHECKLIST.md).
 
 ### iOS
 
+- **Keep-open mode (iOS):** this only works while the app is running in the background. If it is swiped away, or iOS ends it (rare), the backup system alarm rings a minute late and shows Apple's slider. The silent loop uses a little battery overnight. The in-app ring follows the media volume, so Walk-Up turns that volume up while it rings and puts it back afterwards; the safety cap still applies.
 - **AlarmKit Stop button (iOS 26+):** Apple's system Stop button can't be hidden. Pressing it only pauses Walk-Up, which re-arms 3 seconds later until you've walked or auto-stop is reached.
 - **iOS 16.4 to 25:** there is no true alarm API. Alarms are a chain of time-sensitive notifications, one every 30 s, each with a sound of up to 30 s. They can't play continuously while the app is closed, and the ringer switch or Focus can silence them unless critical alerts are approved. A force-quit stops background refresh, but already-scheduled notifications still fire.
 - **No system volume control:** iOS doesn't let apps raise the device volume. Audio plays at the configured share of the current volume.

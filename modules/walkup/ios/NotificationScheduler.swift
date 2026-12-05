@@ -79,7 +79,8 @@ public enum NotificationScheduler {
       if next[spec.id] == nil { next[spec.id] = date.timeIntervalSince1970 * 1000 }
       guard budget > 0, let plan = spec.plan else { continue }
       let n = min(chain, budget)
-      await scheduleChain(spec, plan: plan, start: date, count: n, offsetSeconds: 0)
+      // Backup for keep-open mode: the chain starts a minute after the in-app ring.
+      await scheduleChain(spec, plan: plan, start: date, count: n, offsetSeconds: KeepAlive.backupDelay)
       budget -= n
     }
     let total = await center.pendingNotificationRequests().filter { $0.identifier.hasPrefix("wu|") }.count

@@ -57,14 +57,16 @@ public enum AlarmKitScheduler {
     for spec in alarms {
       let id = store.alarmKitId(for: spec.id)
       try? manager.cancel(id: id)
-      let weekdays: [Locale.Weekday] = spec.days.map { [.sunday, .monday, .tuesday, .wednesday, .thursday, .friday, .saturday][$0 % 7] }
+      // Backup for keep-open mode: the system alarm rings a minute after the in-app one.
+      let b = backupTime(hour: spec.hour, minute: spec.minute, days: spec.days)
+      let weekdays: [Locale.Weekday] = b.days.map { [.sunday, .monday, .tuesday, .wednesday, .thursday, .friday, .saturday][$0 % 7] }
       let schedule = Alarm.Schedule.relative(.init(
-        time: .init(hour: spec.hour, minute: spec.minute),
+        time: .init(hour: b.hour, minute: b.minute),
         repeats: weekdays.isEmpty ? .never : .weekly(weekdays)
       ))
       do {
         _ = try await manager.schedule(id: id, configuration: configuration(spec, schedule: schedule, sound: "walkup_alarm.caf"))
-        store.diag("AlarmKit scheduled \(spec.id.prefix(8)) at \(spec.hour):\(String(format: "%02d", spec.minute)) days=\(spec.days)")
+        store.diag("AlarmKit backup scheduled \(spec.id.prefix(8)) at \(b.hour):\(String(format: "%02d", b.minute)) days=\(b.days)")
         if let next = Schedule.nextOccurrence(hour: spec.hour, minute: spec.minute, days: spec.days, after: Date()) {
           result.append((spec.id, next.timeIntervalSince1970 * 1000))
         }
@@ -73,6 +75,14 @@ public enum AlarmKitScheduler {
       }
     }
     return result
+  }
+
+  /// Alarm time plus KeepAlive.backupDelay (one minute), moving the weekdays when it crosses midnight.
+  static func backupTime(hour: Int, minute: Int, days: [Int]) -> (hour: Int, minute: Int, days: [Int]) {
+    let total = hour * 60 + minute + Int(KeepAlive.backupDelay / 60)
+    let shift = total / (24 * 60)
+    let t = total % (24 * 60)
+    return (t / 60, t % 60, days.map { ($0 + shift) % 7 })
   }
 
   static func configuration(_ spec: AlarmSpec, schedule: Alarm.Schedule, sound: String) -> AlarmManager.AlarmConfiguration<WalkUpAlarmMetadata> {

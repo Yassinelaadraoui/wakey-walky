@@ -98,6 +98,12 @@ public final class AlarmStore {
     set { setJson("wu.akids", newValue) }
   }
 
+  /// Set when keep-open mode cancelled a backup alarm; cleared by the next full resync.
+  public var needsResync: Bool {
+    get { defaults.bool(forKey: "wu.needsResync") }
+    set { defaults.set(newValue, forKey: "wu.needsResync") }
+  }
+
   /// Extra one-shot AlarmKit alarms (re-arms and watchdogs), so sync can clean them up.
   public var transientAlarmKitIds: [String] {
     get { json("wu.aktransient") as? [String] ?? [] }

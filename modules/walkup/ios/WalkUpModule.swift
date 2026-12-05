@@ -39,16 +39,19 @@ public class WalkUpModule: Module {
       store.config = config
       store.testAlarm = s
       let at = Date().addingTimeInterval(delayMs / 1000)
+      // Rings in the app at `at` (keep-open mode), with the system alarm a minute later as backup.
+      await MainActor.run { KeepAlive.shared.addOneShot(alarmId: s.id, at: at) }
+      let backupAt = at.addingTimeInterval(KeepAlive.backupDelay)
       #if canImport(AlarmKit)
       if #available(iOS 26.0, *), AlarmKitScheduler.authorizationState == "granted" {
-        let id = await AlarmKitScheduler.scheduleOneShot(s, at: at, stage: "gentle")
-        store.diag("test alarm via AlarmKit at \(at) id=\(id?.uuidString ?? "FAILED")")
+        let id = await AlarmKitScheduler.scheduleOneShot(s, at: backupAt, stage: "gentle")
+        store.diag("test alarm at \(at), AlarmKit backup id=\(id?.uuidString ?? "FAILED")")
         return at.timeIntervalSince1970 * 1000
       }
       #endif
       if let plan = s.plan {
-        await NotificationScheduler.scheduleChain(s, plan: plan, start: at, count: 6, offsetSeconds: 0)
-        store.diag("test alarm via notifications at \(at)")
+        await NotificationScheduler.scheduleChain(s, plan: plan, start: at, count: 6, offsetSeconds: KeepAlive.backupDelay)
+        store.diag("test alarm at \(at), notification backup")
       }
       return at.timeIntervalSince1970 * 1000
     }
@@ -56,10 +59,12 @@ public class WalkUpModule: Module {
     AsyncFunction("getDiagnostics") { () async -> String in
       let perms = await WalkUpModule.permissions()
       let pending = await UNUserNotificationCenter.current().pendingNotificationRequests().filter { $0.identifier.hasPrefix("wu|") }.count
+      let keepOpen = await MainActor.run { KeepAlive.shared.isRunning }
       var lines = [
         "device: \(UIDevice.current.model), iOS \(UIDevice.current.systemVersion)",
         "permissions: " + perms.sorted { $0.key < $1.key }.map { "\($0.key)=\($0.value)" }.joined(separator: ", "),
         "pending Walk-Up notifications: \(pending)",
+        "keep-open mode running: \(keepOpen)",
         "native alarms: " + AlarmStore.shared.alarms.map { "\($0.id.prefix(8)) \($0.hour):\(String(format: "%02d", $0.minute)) days=\($0.days)" }.joined(separator: ", "),
       ]
       #if canImport(AlarmKit)
@@ -170,6 +175,13 @@ public class WalkUpModule: Module {
   /// Alarms that could not be scheduled are left out, so JS shows a warning instead of a false countdown.
   @discardableResult
   static func resync() async -> [[String: Any]] {
+    let result = await scheduleSystemAlarms()
+    AlarmStore.shared.needsResync = false
+    await MainActor.run { KeepAlive.shared.refresh() }
+    return result
+  }
+
+  private static func scheduleSystemAlarms() async -> [[String: Any]] {
     let store = AlarmStore.shared
     let alarms = store.alarms
     #if canImport(AlarmKit)

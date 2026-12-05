@@ -27,7 +27,12 @@ public class WalkUpAppDelegate: ExpoAppDelegateSubscriber, UNUserNotificationCen
       task.expirationHandler = { work.cancel() }
     }
     Self.scheduleRefresh()
-    Task { @MainActor in RingController.shared.resumeIfNeeded() }
+    Task { @MainActor in
+      RingController.shared.resumeIfNeeded()
+      KeepAlive.shared.refresh()
+    }
+    // A keep-open ring cancelled a backup alarm and the app died before putting it back.
+    if AlarmStore.shared.needsResync { Task { await WalkUpModule.resync() } }
     return true
   }
 

@@ -96,6 +96,7 @@ public final class RingController {
 
   private func startEngines(elapsedMs: Double) {
     guard let plan, let s = state else { return }
+    KeepAlive.shared.refresh() // the ring's own audio keeps the app alive now
     configureAudioSession()
     audio.start(plan: plan, elapsedMs: elapsedMs)
     UIApplication.shared.isIdleTimerDisabled = true
@@ -162,7 +163,9 @@ public final class RingController {
     }
     emit()
     DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+      KeepAlive.shared.restoreVolume()
       try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+      KeepAlive.shared.refresh() // back to the silent loop if more alarms are set
     }
   }
 

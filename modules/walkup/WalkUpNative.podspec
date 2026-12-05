@@ -22,7 +22,7 @@ Pod::Spec.new do |s|
   s.resource_bundles = { 'WalkUpSounds' => ['assets/audio/*.wav', 'ios/Sounds/*.caf'] }
   # AlarmKit is iOS 26+: weak-link so the binary still launches on 16.4-25.x.
   s.weak_frameworks = 'AlarmKit', 'AppIntents', 'ActivityKit'
-  s.frameworks     = 'AVFoundation', 'CoreMotion', 'CoreHaptics', 'UserNotifications', 'BackgroundTasks'
+  s.frameworks     = 'AVFoundation', 'CoreMotion', 'CoreHaptics', 'UserNotifications', 'BackgroundTasks', 'MediaPlayer'
 
   s.pod_target_xcconfig = {
     'DEFINES_MODULE' => 'YES',

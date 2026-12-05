@@ -84,6 +84,11 @@ export default function AlarmList() {
                 <Text style={[type.small, { color: colors.textDim }]}>
                   {formatTime(next.alarm.hour, next.alarm.minute)} · {next.alarm.stepGoal} steps to stop it
                 </Text>
+                {device?.platform === 'ios' ? (
+                  <Text style={[type.small, { color: colors.textDim, marginTop: space(2) }]}>
+                    Leave Walk-Up open in the background tonight (don&apos;t swipe it away) so it rings with no slider. If it&apos;s closed, the system alarm rings a minute later instead.
+                  </Text>
+                ) : null}
               </>
             ) : (
               <>
