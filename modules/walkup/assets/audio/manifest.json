@@ -1,0 +1,197 @@
+{
+  "generator": "tools/audio-gen",
+  "license": "CC0-1.0",
+  "sampleRate": 48000,
+  "samples": {
+    "gentle_musicbox_loop": {
+      "durationMs": 12000,
+      "loop": true,
+      "sha256": "0fbc52b7eae69654a83f9f97d87594bf134d2ab688a0905b0d85e9c49811507b"
+    },
+    "gentle_birds_loop": {
+      "durationMs": 10000,
+      "loop": true,
+      "sha256": "0f7a0d850f9ddea1982205c85d00c5e91f5559d62f8680840b8f20a6594ad957"
+    },
+    "gentle_chime_1": {
+      "durationMs": 4199,
+      "loop": false,
+      "sha256": "49f95ee1c3fa92e62a475fcad49863bbe1f4823ed8bb735299ca0460b6258b10"
+    },
+    "gentle_chime_2": {
+      "durationMs": 4268,
+      "loop": false,
+      "sha256": "87d07b4e23cd5892cca241c969907668a87ef77a4155279c35c8269893362619"
+    },
+    "gentle_chime_3": {
+      "durationMs": 4203,
+      "loop": false,
+      "sha256": "8c34b383e6fc59a955e121115e8a4240402424e455671eddd5741b8a678f0fd4"
+    },
+    "annoyed_melody_loop": {
+      "durationMs": 7273,
+      "loop": true,
+      "sha256": "36c2d35feb05bda63bff47c113c6ae6f2d2057c8108f60684f81f41a9eb8ddd4"
+    },
+    "annoyed_chime_1": {
+      "durationMs": 2842,
+      "loop": false,
+      "sha256": "8e06331b094d6155569437927ddf49aa6b7ccbe7d496ac34703437b023ff06c7"
+    },
+    "annoyed_chime_2": {
+      "durationMs": 2659,
+      "loop": false,
+      "sha256": "b875b31dd1f4419ff0d1856aba415acf4edcc68dfbcce69345beff4faeb49617"
+    },
+    "annoyed_rooster_1": {
+      "durationMs": 1690,
+      "loop": false,
+      "sha256": "12a8d0638491eff720884f26802d769e1864eb05cfe72ad50aec1c621b9c2cf2"
+    },
+    "annoyed_rooster_2": {
+      "durationMs": 1690,
+      "loop": false,
+      "sha256": "dc69ca4a70a984fd31808c9a6728fcd910607cd7c81aea99564528a723acb81a"
+    },
+    "alarmed_beep_loop": {
+      "durationMs": 2000,
+      "loop": true,
+      "sha256": "d7cd65b15b0976047a21640c8d980d2d367b11659f7e6f95dc821e47f2470b46"
+    },
+    "alarmed_siren_loop": {
+      "durationMs": 8000,
+      "loop": true,
+      "sha256": "cbb5d3737a991695aaebc51a6b4a624e1da2cf08fe74d89ca7fe24282ad2d448"
+    },
+    "alarmed_airhorn_1": {
+      "durationMs": 1320,
+      "loop": false,
+      "sha256": "cb588277fa58ab26f18147a4ba93f39f583d49d44a1140bf7d0e250fc38b03fb"
+    },
+    "alarmed_airhorn_2": {
+      "durationMs": 2320,
+      "loop": false,
+      "sha256": "1037d56aab834c583d381fecc842b3d7ad8c2951efa24b76c6f9d4e9af94340d"
+    },
+    "alarmed_airhorn_3": {
+      "durationMs": 1740,
+      "loop": false,
+      "sha256": "de5b96bdffe4b4844e9e280ac2b4750dec3bb361b7005f267908cae59e9a5557"
+    },
+    "war_airraid_loop": {
+      "durationMs": 12000,
+      "loop": true,
+      "sha256": "10786ab868289b11080c816306d3522e2e4a760b4df0784afed14935351b6648"
+    },
+    "war_rotor_loop": {
+      "durationMs": 4000,
+      "loop": true,
+      "sha256": "17891e061baedf8a42bfc7b7c8f6c291a12dd68cfc55182d837c91325869333e"
+    },
+    "war_static_loop": {
+      "durationMs": 6000,
+      "loop": true,
+      "sha256": "1a975e2b0a55da417077a3cdc84967b361b197ba96d5f3168c19a7e7668a8b8b"
+    },
+    "war_explosion_far_1": {
+      "durationMs": 4174,
+      "loop": false,
+      "sha256": "a7f9ed822cd936d60e8678bf4309bf3784a51fac4b6fa64120d1af570c8d7f4f"
+    },
+    "war_explosion_far_2": {
+      "durationMs": 4592,
+      "loop": false,
+      "sha256": "d416b2ff9df51d372651fb5fd2d0033b638c2bed46678e49a8c130fa497f7743"
+    },
+    "war_explosion_far_3": {
+      "durationMs": 3600,
+      "loop": false,
+      "sha256": "b23e59ab714532f03edb5029485181dc355b51be76a6b959d977baeab0d69346"
+    },
+    "war_explosion_close_1": {
+      "durationMs": 3200,
+      "loop": false,
+      "sha256": "fc0af4266512390f350583da6ca37822b03918fb774db07e265f1a51a2e1a38f"
+    },
+    "war_explosion_close_2": {
+      "durationMs": 3600,
+      "loop": false,
+      "sha256": "49751aa2d507fd7e95b9abab0597c83b36ac5458a8fced840f8734f87b5c4f26"
+    },
+    "war_explosion_close_3": {
+      "durationMs": 3000,
+      "loop": false,
+      "sha256": "446d2351ca23d893ffbbf86190789f41607a90a4e53533b8176909916bfdbe12"
+    },
+    "war_artillery_1": {
+      "durationMs": 3634,
+      "loop": false,
+      "sha256": "34851e3527145d32c8f1403fc8010c8bcc78088ca5d3c2348e1aa8604e55ff29"
+    },
+    "war_artillery_2": {
+      "durationMs": 3572,
+      "loop": false,
+      "sha256": "d51480c9f974534cc17622cbd5a7a5a44db788586b745ea40b8e80b1a9ec95cc"
+    },
+    "war_mg_burst_1": {
+      "durationMs": 1817,
+      "loop": false,
+      "sha256": "a49793cea05dcc84296d88f205e16ec7b9ced9932ac05e5322d886d0f244c1a9"
+    },
+    "war_mg_burst_2": {
+      "durationMs": 2233,
+      "loop": false,
+      "sha256": "fcd8c3c2ecf94a9f11e66e21038204aba7ab9fadd05f3c97ccf875b58297f520"
+    },
+    "war_mg_burst_3": {
+      "durationMs": 2900,
+      "loop": false,
+      "sha256": "df8bb988bab0b806bbc15ed7e48219b697cc63fdc1afc6afa305c3ad69f92e82"
+    },
+    "war_ricochet_1": {
+      "durationMs": 850,
+      "loop": false,
+      "sha256": "5dbf4cf5ce8e608e1f17ae0eec174e823410d2fdc6647219a2901c971c676f08"
+    },
+    "war_ricochet_2": {
+      "durationMs": 1100,
+      "loop": false,
+      "sha256": "846ab4c1673cbbb55a2886ef2052416ab31dae148b8dea2017cf969f3b63c1be"
+    },
+    "war_ricochet_3": {
+      "durationMs": 950,
+      "loop": false,
+      "sha256": "93e17650d9cc5305946ac56a8c9c8bc5120800ef4acb48bd2dc787551fd4e84c"
+    },
+    "war_radio_shout_1": {
+      "durationMs": 1360,
+      "loop": false,
+      "sha256": "af6139571a46c6597a6d251cc4dc7fe8cc059fb6e5acd66bf2add3efc028e956"
+    },
+    "war_radio_shout_2": {
+      "durationMs": 1680,
+      "loop": false,
+      "sha256": "b5d0b7c358ffa134f75db73d7bc693190715e07c3dd1296715b9bec1f0308340"
+    },
+    "war_bomb_whistle": {
+      "durationMs": 2200,
+      "loop": false,
+      "sha256": "067839f9822806a196d0ae69b1612a5fcb0ce7257a3151a1743cbe9eafcbbfd0"
+    },
+    "war_bomb_boom_1": {
+      "durationMs": 4501,
+      "loop": false,
+      "sha256": "a15adedfa14bd44ce36c828a9800deacb2bfebe4b1f2d4791e8b6a028cf1a7df"
+    },
+    "war_bomb_boom_2": {
+      "durationMs": 4857,
+      "loop": false,
+      "sha256": "3fc1852c214cfdc7e17e016b19ac841ae0ce7377ef0237dd5959875d42cfb4fa"
+    },
+    "victory_chime": {
+      "durationMs": 3577,
+      "loop": false,
+      "sha256": "8869d5aca6039e25ccebd53129f1ff5e35bfd15fba29de8474afcb35cc21fac0"
+    }
+  }
+}

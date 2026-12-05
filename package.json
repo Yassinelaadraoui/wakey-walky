@@ -32,7 +32,9 @@
     "test": "TZ=Europe/London jest",
     "typecheck": "tsc --noEmit",
     "test-vectors": "TZ=Europe/London WRITE_VECTORS=1 jest test-vectors",
-    "test:tz": "for z in Europe/London America/New_York Asia/Tokyo Australia/Lord_Howe; do TZ=$z jest src/domain/alarm || exit 1; done"
+    "test:tz": "for z in Europe/London America/New_York Asia/Tokyo Australia/Lord_Howe; do TZ=$z jest src/domain/alarm || exit 1; done",
+    "audio": "node tools/audio-gen/generate.mjs",
+    "audio:check": "node tools/audio-gen/generate.mjs --check"
   },
   "private": true,
   "jest": {

@@ -1,8 +1,20 @@
 {
-  "platforms": ["apple", "android"],
+  "platforms": [
+    "apple",
+    "android"
+  ],
   "apple": {
-    "modules": ["WalkUpModule"],
-    "appDelegateSubscribers": ["WalkUpAppDelegate"]
+    "modules": [
+      "WalkUpModule"
+    ],
+    "appDelegateSubscribers": [
+      "WalkUpAppDelegate"
+    ],
+    "podspecPath": "WalkUpNative.podspec"
   },
-  "android": { "modules": ["com.walkup.alarm.WalkUpModule"] }
+  "android": {
+    "modules": [
+      "com.walkup.alarm.WalkUpModule"
+    ]
+  }
 }

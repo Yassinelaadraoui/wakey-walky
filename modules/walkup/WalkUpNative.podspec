@@ -1,6 +1,6 @@
 require 'json'
 
-package = JSON.parse(File.read(File.join(__dir__, '..', 'package.json')))
+package = JSON.parse(File.read(File.join(__dir__, 'package.json')))
 
 Pod::Spec.new do |s|
   s.name           = 'WalkUpNative'
@@ -17,9 +17,9 @@ Pod::Spec.new do |s|
 
   s.dependency 'ExpoModulesCore'
 
-  s.source_files   = '**/*.swift'
-  s.exclude_files  = 'Sounds/**/*'
-  s.resource_bundles = { 'WalkUpSounds' => ['Sounds/*.{wav,caf}'] }
+  # Podspec lives at the module root so one copy of the generated audio serves both platforms.
+  s.source_files   = 'ios/**/*.swift'
+  s.resource_bundles = { 'WalkUpSounds' => ['assets/audio/*.wav', 'ios/Sounds/*.caf'] }
   # AlarmKit is iOS 26+: weak-link so the binary still launches on 16.4-25.x.
   s.weak_frameworks = 'AlarmKit', 'AppIntents', 'ActivityKit'
   s.frameworks     = 'AVFoundation', 'CoreMotion', 'CoreHaptics', 'UserNotifications', 'BackgroundTasks'
