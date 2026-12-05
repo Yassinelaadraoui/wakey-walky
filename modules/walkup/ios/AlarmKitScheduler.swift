@@ -76,11 +76,19 @@ public enum AlarmKitScheduler {
 
   static func configuration(_ spec: AlarmSpec, schedule: Alarm.Schedule, sound: String) -> AlarmManager.AlarmConfiguration<WalkUpAlarmMetadata> {
     let title = spec.label.isEmpty ? "Walk to stop the alarm" : spec.label
-    let alert = AlarmPresentation.Alert(
-      title: LocalizedStringResource(stringLiteral: title),
-      secondaryButton: AlarmButton(text: "Walk to stop", textColor: .black, systemImageName: "figure.walk"),
-      secondaryButtonBehavior: .custom
-    )
+    let walk = AlarmButton(text: "Walk to stop", textColor: .black, systemImageName: "figure.walk")
+    let alert: AlarmPresentation.Alert
+    if #available(iOS 26.1, *) {
+      alert = AlarmPresentation.Alert(title: LocalizedStringResource(stringLiteral: title), secondaryButton: walk, secondaryButtonBehavior: .custom)
+    } else {
+      // iOS 26.0 requires an explicit stop button.
+      alert = AlarmPresentation.Alert(
+        title: LocalizedStringResource(stringLiteral: title),
+        stopButton: AlarmButton(text: "Stop", textColor: .white, systemImageName: "stop.circle"),
+        secondaryButton: walk,
+        secondaryButtonBehavior: .custom
+      )
+    }
     let attributes = AlarmAttributes<WalkUpAlarmMetadata>(
       presentation: AlarmPresentation(alert: alert),
       metadata: WalkUpAlarmMetadata(alarmId: spec.id),

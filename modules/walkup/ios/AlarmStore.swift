@@ -116,7 +116,7 @@ public final class AlarmStore {
     }
     set {
       guard let s = newValue else { return setJson("wu.session", nil) }
-      setJson("wu.session", ["spec": s.spec.dict, "state": s.state.toDict(gain: 0), "plan": s.planDict, "lastCumulative": s.lastCumulative ?? NSNull()])
+      setJson("wu.session", ["spec": s.spec.dict, "state": s.state.toDict(gain: 0), "plan": s.planDict, "lastCumulative": s.lastCumulative.map { $0 as Any } ?? NSNull()])
     }
   }
 
