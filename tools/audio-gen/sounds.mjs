@@ -4,7 +4,7 @@
  * circularly so the end flows into the start without a click.
  */
 import {
-  SR, TAU, buf, len, midi, db, lerp, clamp, mixInto, scale, osc, noise, biquad, env, adExp, ahr,
+  SR, TAU, buf, len, midi, lerp, clamp, mixInto, osc, noise, biquad, env, adExp, ahr,
   drive, reverb, loopProcess, concat, fadeEdges, trimTail,
 } from './dsp.mjs';
 
@@ -93,8 +93,6 @@ function gunshot(rnd, distance = 0.4) {
 }
 
 // ---------- recipes ----------
-
-const C_MAJOR = [60, 62, 64, 65, 67, 69, 71, 72, 74, 76, 79];
 
 export const RECIPES = {
   gentle_musicbox_loop(rnd) {

@@ -37,7 +37,7 @@ export default function Onboarding() {
         <>
           <Text style={{ fontSize: 80, marginTop: space(6) }}>🚶‍♂️⏰</Text>
           <Title style={{ fontSize: 40 }}>Walk-Up</Title>
-          <Body>The alarm you can't snooze. It stops when you have walked enough steps, and not a second before.</Body>
+          <Body>The alarm you can’t snooze. It stops when you have walked enough steps, and not a second before.</Body>
           <Body dim>Ignore it, and it gets louder. Ignore it for three minutes, and it becomes war mode.</Body>
           <Button title="Let's go" onPress={next} />
         </>
@@ -63,7 +63,7 @@ export default function Onboarding() {
       {step === 'motion' ? (
         <>
           <Title>👟 Count your steps</Title>
-          <Body>Walk-Up uses your phone's motion sensor to count steps while the alarm is ringing. Nothing is uploaded: there is no account and no server.</Body>
+          <Body>Walk-Up uses your phone’s motion sensor to count steps while the alarm is ringing. Nothing is uploaded: there is no account and no server.</Body>
           <PermissionList only={['motion']} />
           <Body dim>No step counter, or prefer not to allow it? You can still use Walk-Up with the math challenge instead.</Body>
           <Button title="Continue" onPress={next} />

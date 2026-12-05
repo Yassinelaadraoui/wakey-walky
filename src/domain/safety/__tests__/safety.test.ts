@@ -89,7 +89,6 @@ describe('math challenge fallback', () => {
     for (let seed = 0; seed < 50; seed++) {
       const p = generateMathProblem(seed);
       expect(generateMathProblem(seed)).toEqual(p);
-      // eslint-disable-next-line no-eval
       const evaluated = Function(`return ${p.prompt.replace('×', '*').replace('−', '-')}`)();
       expect(p.answer).toBe(evaluated);
       expect(checkAnswer(p, ` ${p.answer} `)).toBe(true);

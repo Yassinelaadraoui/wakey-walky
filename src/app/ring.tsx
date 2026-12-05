@@ -106,7 +106,7 @@ export default function RingScreen() {
 }
 
 function useFlash(on: boolean) {
-  const v = useRef(new Animated.Value(0)).current;
+  const [v] = useState(() => new Animated.Value(0));
   useEffect(() => {
     if (!on) {
       v.setValue(0);
@@ -138,26 +138,33 @@ function VolumeMeter({ gain, color }: { gain: number; color: string }) {
 /** Tiny control, only after 10 min of ringing, needs a 10 s press-and-hold. */
 function EmergencyStop({ onComplete }: { onComplete: (heldMs: number) => void }) {
   const [held, setHeld] = useState(0);
-  const start = useRef<number | null>(null);
-  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
-  const begin = () => {
-    start.current = Date.now();
-    timer.current = setInterval(() => {
-      const ms = Date.now() - (start.current ?? Date.now());
+  const [pressing, setPressing] = useState(false);
+  // The parent re-renders on every session tick, so keep the latest callback in a ref
+  // instead of restarting the hold timer whenever its identity changes.
+  const onCompleteRef = useRef(onComplete);
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
+  useEffect(() => {
+    if (!pressing) return;
+    const startedAt = Date.now();
+    const timer = setInterval(() => {
+      const ms = Date.now() - startedAt;
       setHeld(ms);
       if (ms >= EMERGENCY_STOP_HOLD_MS) {
-        end();
-        onComplete(ms);
+        clearInterval(timer);
+        setPressing(false);
+        setHeld(0);
+        onCompleteRef.current(ms);
       }
     }, 100);
-  };
+    return () => clearInterval(timer);
+  }, [pressing]);
+  const begin = () => setPressing(true);
   const end = () => {
-    if (timer.current) clearInterval(timer.current);
-    timer.current = null;
-    start.current = null;
+    setPressing(false);
     setHeld(0);
   };
-  useEffect(() => end, []);
   return (
     <Pressable onPressIn={begin} onPressOut={end} accessibilityRole="button" accessibilityLabel="Emergency stop. Press and hold for 10 seconds." style={styles.emergency}>
       <Text style={[type.small, { color: colors.textFaint, fontSize: 11 }]}>

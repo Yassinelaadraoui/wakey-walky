@@ -1,20 +1,12 @@
 import { Redirect, router, Stack } from 'expo-router';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Alert, FlatList, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { describeRepeat, formatCountdown, nextAlarm } from '../domain/alarm/schedule';
 import { Alarm } from '../domain/alarm/types';
+import { useNow } from '../presentation/hooks/useNow';
 import { useAppStore } from '../presentation/stores/appStore';
 import { colors, formatTime, radius, space, type } from '../presentation/theme';
-
-function useNow(intervalMs = 30_000) {
-  const [now, setNow] = useState(Date.now());
-  useEffect(() => {
-    const t = setInterval(() => setNow(Date.now()), intervalMs);
-    return () => clearInterval(t);
-  }, [intervalMs]);
-  return now;
-}
 
 export default function AlarmList() {
   const alarms = useAppStore((s) => s.alarms);

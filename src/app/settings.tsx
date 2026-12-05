@@ -52,7 +52,7 @@ export default function Settings() {
           </Row>
         ) : null}
         <Text style={[type.small, { color: colors.textDim }]}>
-          After 10 minutes of ringing, a small "Emergency stop" control appears on the alarm screen. Hold it for 10 seconds to stop the alarm. It is always available.
+          After 10 minutes of ringing, a small “Emergency stop” control appears on the alarm screen. Hold it for 10 seconds to stop the alarm. It is always available.
         </Text>
       </Card>
 

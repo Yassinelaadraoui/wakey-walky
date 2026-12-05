@@ -8,6 +8,7 @@ import { checkDismissable, masterCap, SAFE_VOLUME_CEILING } from '../../domain/s
 import { TimePicker } from '../../presentation/components/TimePicker';
 import { Body, Button, Card, Chip, ChipRow, Label, Row, Screen, Stepper, Toggle } from '../../presentation/components/ui';
 import { getDeps } from '../../presentation/deps';
+import { useNow } from '../../presentation/hooks/useNow';
 import { useAppStore } from '../../presentation/stores/appStore';
 import { ringConfig, specFor } from '../../presentation/stores/planning';
 import { colors, radius, space, type } from '../../presentation/theme';
@@ -33,7 +34,8 @@ export default function AlarmEditor() {
   const caps = store.capabilities();
   const stepsOk = checkDismissable({ dismissMethod: 'steps' }, caps);
   const effectiveCap = masterCap(1, store.settings);
-  const next = useMemo(() => nextOccurrenceIgnoringEnabled(draft, new Date()), [draft]);
+  const now = useNow();
+  const next = useMemo(() => nextOccurrenceIgnoringEnabled(draft, new Date(now)), [draft, now]);
 
   const save = async () => {
     const result = await store.saveAlarm(draft);
@@ -61,7 +63,7 @@ export default function AlarmEditor() {
       <Stack.Screen options={{ title: isNew ? 'New alarm' : 'Edit alarm' }} />
       <Card style={{ alignItems: 'center', paddingVertical: space(6) }}>
         <TimePicker hour={draft.hour} minute={draft.minute} onChange={(hour, minute) => set({ hour, minute })} />
-        {next ? <Text style={[type.small, { color: colors.textDim, marginTop: space(2) }]}>{formatCountdown(next.getTime() - Date.now())}</Text> : null}
+        {next ? <Text style={[type.small, { color: colors.textDim, marginTop: space(2) }]}>{formatCountdown(next.getTime() - now)}</Text> : null}
       </Card>
 
       <Card>
@@ -153,7 +155,7 @@ export default function AlarmEditor() {
           <Stepper label="Max volume" value={Math.round(draft.maxVolume * 100)} onChange={(v) => set({ maxVolume: v / 100 })} min={10}
             max={Math.round((store.settings.fullVolumeOptIn ? 1 : SAFE_VOLUME_CEILING) * 100)} step={5} format={(v) => `${v}%`} />
         </Row>
-        <Text style={[type.small, { color: colors.textFaint }]}>Snooze isn't available. Walking is the only way out.</Text>
+        <Text style={[type.small, { color: colors.textFaint }]}>Snooze isn’t available. Walking is the only way out.</Text>
       </Card>
 
       <Button variant="secondary" title="Preview alarm (10 s)" onPress={preview} />

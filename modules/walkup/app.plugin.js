@@ -50,6 +50,9 @@ const withWalkUpInfoPlist = (config) =>
       'Walk-Up counts your steps to turn the alarm off. Step data never leaves your phone.';
     p.NSAlarmKitUsageDescription ??=
       'Walk-Up schedules your alarms so they ring even when the app is closed or the phone is on silent.';
+    // Torch only (AVCaptureDevice torchMode never prompts); declared so App Store checks pass.
+    p.NSCameraUsageDescription ??=
+      'Walk-Up flashes the flashlight in war mode. The camera never takes photos or video.';
     p.UIBackgroundModes = uniq([...(p.UIBackgroundModes ?? []), 'audio', 'fetch']);
     p.BGTaskSchedulerPermittedIdentifiers = uniq([
       ...(p.BGTaskSchedulerPermittedIdentifiers ?? []),
