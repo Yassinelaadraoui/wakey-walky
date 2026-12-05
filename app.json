@@ -37,6 +37,17 @@
     ],
     "experiments": {
       "typedRoutes": false
-    }
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "23bbcd45-e0b6-44e7-8e06-61e73e88ddff"
+      }
+    },
+    "owner": "yassinelaadraoui"
   }
 }
