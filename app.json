@@ -27,7 +27,13 @@
     "backgroundColor": "#0B0B12",
     "plugins": [
       "expo-router",
-      "expo-sqlite"
+      "expo-sqlite",
+      [
+        "./modules/walkup/app.plugin.js",
+        {
+          "criticalAlerts": false
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": false
