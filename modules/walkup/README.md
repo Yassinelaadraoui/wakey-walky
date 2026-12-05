@@ -42,7 +42,7 @@ Pod `WalkUpNative` (`WalkUpNative.podspec`, iOS 16.4+), autolinked via `expo-mod
 | --- | --- |
 | `Core/*.swift` | Pure ports of the JS domain (RNG, plan, escalation scheduler, step filter, ring session, schedule). Must match `test-vectors/`. |
 | `AlarmStore.swift` | UserDefaults persistence: alarms, config, AlarmKit id map, ring session, wake log. |
-| `AlarmKitScheduler.swift` | iOS 26+: one AlarmKit alarm per Walk-Up alarm. System **Stop** runs `StopAlarmIntent`, which re-arms a one-shot 8 s later unless the walk was completed or auto-stop was reached. **Walk to stop** opens the app. |
+| `AlarmKitScheduler.swift` | iOS 26+: one AlarmKit alarm per Walk-Up alarm. System **Stop** runs `StopAlarmIntent`, which re-arms a one-shot 3 s later unless the walk was completed or auto-stop was reached. **Walk to stop** opens the app. |
 | `NotificationScheduler.swift` | iOS < 26: a chain of time-sensitive notifications every 30 s (budget 64 pending), sounds escalate per stage. |
 | `RingController.swift` | In-app ring session: AVAudioEngine mixer, CMPedometer from fire time, CoreHaptics, torch, interruptions, forced speaker, watchdog. |
 | `AudioEngine.swift` | 12-voice player pool (time-pitch + per-voice mixer for pan). Reads `WalkUpSounds.bundle/<id>.wav`. |
@@ -63,7 +63,7 @@ build with EAS (`eas build -p ios --profile development`) and fix any compile er
 
 ### iOS limitations
 
-- AlarmKit's system Stop button can't be hidden. Stopping it only pauses the alarm: it re-arms 8 s later
+- AlarmKit's system Stop button can't be hidden. Stopping it only pauses the alarm: it re-arms 3 s later
   until steps are walked, or until auto-stop.
 - iOS < 26: notifications can't play continuously while the app is closed. Each one plays a short sound
   (up to 30 s) and the chain repeats every 30 s. Silent mode / Focus can mute them unless critical alerts are approved.
