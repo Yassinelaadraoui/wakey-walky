@@ -167,15 +167,25 @@ public class WalkUpModule: Module {
   }
 
   /// Schedules every alarm with the best mechanism available and reports what was scheduled.
+  /// Alarms that could not be scheduled are left out, so JS shows a warning instead of a false countdown.
   @discardableResult
   static func resync() async -> [[String: Any]] {
-    let alarms = AlarmStore.shared.alarms
+    let store = AlarmStore.shared
+    let alarms = store.alarms
     #if canImport(AlarmKit)
-    if #available(iOS 26.0, *), AlarmKitScheduler.authorizationState == "granted" {
-      // Make sure no stale notification chain from an earlier fallback is left over.
-      let ids = await UNUserNotificationCenter.current().pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix("wu|") }
-      UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ids)
-      return await AlarmKitScheduler.sync(alarms).map { ["alarmId": $0.0, "nextFireAt": $0.1, "mechanism": "alarmkit"] }
+    if #available(iOS 26.0, *) {
+      // AlarmKit is the only way to ring through silent mode and Focus: ask for it the first time we need it.
+      if AlarmKitScheduler.authorizationState == "undetermined" && !alarms.isEmpty {
+        let state = await AlarmKitScheduler.requestAuthorization()
+        store.diag("AlarmKit authorization requested -> \(state)")
+      }
+      if AlarmKitScheduler.authorizationState == "granted" {
+        // Make sure no stale notification chain from an earlier fallback is left over.
+        let ids = await UNUserNotificationCenter.current().pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix("wu|") }
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ids)
+        return await AlarmKitScheduler.sync(alarms).map { ["alarmId": $0.0, "nextFireAt": $0.1, "mechanism": "alarmkit"] }
+      }
+      store.diag("AlarmKit not authorized (\(AlarmKitScheduler.authorizationState)); falling back to notifications")
     }
     #endif
     return await NotificationScheduler.sync(alarms).map { ["alarmId": $0.0, "nextFireAt": $0.1, "mechanism": "notification_chain"] }

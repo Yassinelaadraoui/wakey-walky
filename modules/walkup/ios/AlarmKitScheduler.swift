@@ -27,7 +27,7 @@ public struct WalkUpAlarmMetadata: AlarmMetadata {
 @available(iOS 26.0, *)
 public enum AlarmKitScheduler {
   static let manager = AlarmManager.shared
-  public static let rearmDelaySeconds: TimeInterval = 8
+  public static let rearmDelaySeconds: TimeInterval = 3
 
   public static var authorizationState: String {
     switch manager.authorizationState {
@@ -64,11 +64,12 @@ public enum AlarmKitScheduler {
       ))
       do {
         _ = try await manager.schedule(id: id, configuration: configuration(spec, schedule: schedule, sound: "walkup_alarm.caf"))
+        store.diag("AlarmKit scheduled \(spec.id.prefix(8)) at \(spec.hour):\(String(format: "%02d", spec.minute)) days=\(spec.days)")
         if let next = Schedule.nextOccurrence(hour: spec.hour, minute: spec.minute, days: spec.days, after: Date()) {
           result.append((spec.id, next.timeIntervalSince1970 * 1000))
         }
       } catch {
-        NSLog("[WalkUp] AlarmKit schedule failed for \(spec.id): \(error)")
+        store.diag("AlarmKit schedule FAILED for \(spec.id.prefix(8)): \(error)")
       }
     }
     return result
@@ -113,7 +114,7 @@ public enum AlarmKitScheduler {
       AlarmStore.shared.transientAlarmKitIds.append(id.uuidString)
       return id
     } catch {
-      NSLog("[WalkUp] AlarmKit one-shot failed: \(error)")
+      AlarmStore.shared.diag("AlarmKit one-shot FAILED: \(error)")
       return nil
     }
   }
@@ -180,6 +181,7 @@ public struct WalkToStopIntent: LiveActivityIntent {
 public enum IntentHandler {
   public static func handleWalk(alarmId: String) {
     let store = AlarmStore.shared
+    store.diag("AlarmKit Walk to stop pressed: \(alarmId.prefix(8))")
     let firedAt = store.occurrenceStart(alarmId) ?? Date().timeIntervalSince1970 * 1000
     store.setOccurrenceStart(alarmId, firedAt)
     AlarmKitScheduler.stopSystemAlert(alarmId: alarmId)
@@ -188,6 +190,7 @@ public enum IntentHandler {
 
   public static func handleStop(alarmId: String) async {
     let store = AlarmStore.shared
+    store.diag("AlarmKit Stop pressed: \(alarmId.prefix(8))")
     let nowMs = Date().timeIntervalSince1970 * 1000
     // A live session that already ended means the user walked; nothing to do.
     if let s = await MainActor.run(body: { RingController.shared.state }), s.alarmId == alarmId, !s.active { return }

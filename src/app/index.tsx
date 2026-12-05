@@ -18,6 +18,7 @@ export default function AlarmList() {
   const now = useNow();
   const scheduled = useAppStore((s) => s.scheduled);
   const syncError = useAppStore((s) => s.syncError);
+  const device = useAppStore((s) => s.device);
   const isNative = getDeps().native.kind === 'native';
 
   if (!onboardingDone) return <Redirect href="/onboarding" />;
@@ -25,7 +26,13 @@ export default function AlarmList() {
   const next = nextAlarm(alarms, new Date(now));
   // The OS didn't accept some enabled alarm: say so loudly instead of showing a countdown that lies.
   const unscheduled = isNative ? alarms.filter((a) => a.enabled && !scheduled[a.id]) : [];
-  const scheduleProblem = syncError ?? (unscheduled.length ? `${unscheduled.length} alarm(s) not scheduled with the system` : null);
+  // iOS 26+: without the Alarms (AlarmKit) permission the fallback notifications are silenced by the
+  // ring/silent switch and Focus, which is exactly when an alarm clock must ring.
+  const weakIos = isNative && device?.platform === 'ios' && device.alarmKitAvailable
+    && Object.values(scheduled).some((i) => i.mechanism === 'notification_chain');
+  const scheduleProblem = syncError
+    ?? (unscheduled.length ? `${unscheduled.length} alarm(s) not scheduled with the system` : null)
+    ?? (weakIos ? 'the Alarms permission is off, so silent mode or Focus can mute them' : null);
 
   const onToggle = async (a: Alarm, enabled: boolean) => {
     const result = await toggle(a.id, enabled);

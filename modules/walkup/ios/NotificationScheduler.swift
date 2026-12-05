@@ -52,6 +52,14 @@ public enum NotificationScheduler {
   @discardableResult
   public static func sync(_ alarms: [AlarmSpec], now: Date = Date()) async -> [(String, Double)] {
     let store = AlarmStore.shared
+    if await authorizationState() == "undetermined" && !alarms.isEmpty {
+      store.diag("notification authorization requested -> \(await requestAuthorization(critical: false))")
+    }
+    guard await authorizationState() == "granted" else {
+      // Nothing can ring. Report no scheduled alarms so the app shows a warning.
+      store.diag("notifications not authorized; \(alarms.count) alarm(s) NOT scheduled")
+      return []
+    }
     let pending = await center.pendingNotificationRequests()
     // Keep any chain belonging to an occurrence that is ringing right now; rebuild the rest.
     let ringing = await MainActor.run { RingController.shared.state.flatMap { $0.active ? $0.alarmId : nil } }
@@ -74,6 +82,8 @@ public enum NotificationScheduler {
       await scheduleChain(spec, plan: plan, start: date, count: n, offsetSeconds: 0)
       budget -= n
     }
+    let total = await center.pendingNotificationRequests().filter { $0.identifier.hasPrefix("wu|") }.count
+    store.diag("notification chain: \(total) pending for \(next.count) alarm(s)")
     return next.map { ($0.key, $0.value) }
   }
 
@@ -103,7 +113,7 @@ public enum NotificationScheduler {
         content: content,
         trigger: UNCalendarNotificationTrigger(dateMatching: comps, repeats: false)
       )
-      try? await center.add(request)
+      do { try await center.add(request) } catch { AlarmStore.shared.diag("notification add failed: \(error)") }
     }
   }
 

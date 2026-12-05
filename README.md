@@ -143,7 +143,7 @@ Manual device testing follows [docs/QA_CHECKLIST.md](docs/QA_CHECKLIST.md).
 
 ### iOS
 
-- **AlarmKit Stop button (iOS 26+):** Apple's system Stop button can't be hidden. Pressing it only pauses Walk-Up, which re-arms 8 seconds later until you've walked or auto-stop is reached.
+- **AlarmKit Stop button (iOS 26+):** Apple's system Stop button can't be hidden. Pressing it only pauses Walk-Up, which re-arms 3 seconds later until you've walked or auto-stop is reached.
 - **iOS 16.4 to 25:** there is no true alarm API. Alarms are a chain of time-sensitive notifications, one every 30 s, each with a sound of up to 30 s. They can't play continuously while the app is closed, and the ringer switch or Focus can silence them unless critical alerts are approved. A force-quit stops background refresh, but already-scheduled notifications still fire.
 - **No system volume control:** iOS doesn't let apps raise the device volume. Audio plays at the configured share of the current volume.
 - **Steps start in the app:** steps are counted from the moment the alarm fired, but only once Walk-Up is open: tap the notification or "Walk to stop".

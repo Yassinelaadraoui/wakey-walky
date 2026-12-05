@@ -51,7 +51,7 @@ Tip: set escalation speed to **Fast** while testing, so war mode arrives in 1.5 
 - [ ] Phone rebooted with an alarm set: the alarm still rings (Android: also before first unlock).
 - [ ] Android: kill the ring service mid-ring (`adb shell am kill com.walkup.alarm`): it resumes within ~60 s, and the step count and stage are kept.
 - [ ] Android: swipe the ringing notification away: it comes back.
-- [ ] iOS 26+: press the system **Stop** button: the alarm rings again ~8 s later until the steps are walked.
+- [ ] iOS 26+: press the system **Stop** button: the alarm rings again ~3 s later until the steps are walked.
 - [ ] iOS 26+: "Walk to stop" opens the app with steps already counting from the fire time.
 - [ ] iOS 16.4–25: notifications repeat every ~30 s with louder stage sounds, and tapping one opens the ring screen.
 - [ ] iOS: with the ringer switch on silent, note the behaviour per iOS version (AlarmKit should ring; the notification chain may not).

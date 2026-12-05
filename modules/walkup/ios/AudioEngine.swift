@@ -53,7 +53,7 @@ final class AudioEngine {
     nextEvent = events.firstIndex { Double($0.atMs) >= elapsedMs } ?? events.count
     engine.mainMixerNode.outputVolume = 0
     smoothed = 0
-    do { try engine.start() } catch { NSLog("[WalkUp] audio engine start failed: \(error)") }
+    do { try engine.start() } catch { AlarmStore.shared.diag("audio engine start FAILED: \(error)") }
     update(elapsedMs: elapsedMs, audible: true, walking: false)
   }
 
