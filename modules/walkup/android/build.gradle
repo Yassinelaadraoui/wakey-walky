@@ -7,7 +7,7 @@ group = 'com.walkup'
 version = '0.1.0'
 
 android {
-  namespace "com.walkup.alarm"
+  namespace "com.walkup.nativemodule"
   defaultConfig {
     minSdkVersion 26
   }
