@@ -2,7 +2,7 @@
 
 An alarm clock you can only silence by walking. If you ignore it, it escalates from a gentle music box to a full "war mode" soundscape.
 
-> Status: **Milestone 2 of 7**. The core domain logic (scheduling, escalation engine, step anti-cheat, safety rules, stats) is implemented and tested. UI, native modules, audio assets and the full README come in later milestones. See the design doc for the plan.
+> Status: **Milestone 3 of 7**. Domain logic, SQLite storage, app state and every screen are built. Until the native modules land (Milestones 4-5) the app runs on a JS **dev simulator**: alarms tick through the stages silently and you add fake steps with a dev button. Audio assets and the full README come later.
 
 ## Stack
 
@@ -17,11 +17,22 @@ src/domain/       pure TypeScript business rules (no React, no native)
   steps/            StepFilter: baseline delta, cadence + accelerometer anti-cheat
   safety/           volume caps, auto-stop, emergency stop, dismissability check, math fallback
   stats/            streaks, averages
-src/data/          (M3) SQLite repositories
-src/presentation/  (M3) screens, stores, theme
-src/platform/      (M3-5) typed facades over native modules
+  ring/             ring session state machine, ring-screen messages
+src/app/           expo-router screens: list, editor, ring, victory, settings, stats, onboarding
+src/data/          expo-sqlite migrations and repositories
+src/presentation/  Zustand store, components, theme
+src/platform/      JS <-> native contract (types.ts) and the dev simulator
 test-vectors/      JSON fixtures the Kotlin and Swift ports must reproduce exactly
 ```
+
+## Running the UI now
+
+```bash
+npm install
+npx expo start        # open in Expo Go; uses the dev simulator
+```
+
+In the alarm editor, "Dev: ring this alarm now" starts a simulated ring; on the ring screen, "Dev: +5 fake steps" walks for you.
 
 ## Scripts
 

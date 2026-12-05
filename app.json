@@ -24,6 +24,13 @@
       "favicon": "./assets/favicon.png"
     },
     "scheme": "walkup",
-    "backgroundColor": "#0B0B12"
+    "backgroundColor": "#0B0B12",
+    "plugins": [
+      "expo-router",
+      "expo-sqlite"
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
   }
 }
