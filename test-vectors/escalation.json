@@ -1,0 +1,10044 @@
+{
+ "normal_seed42": {
+  "plan": {
+   "version": 1,
+   "seed": 42,
+   "masterCap": 0.7,
+   "fadeInMs": 0,
+   "duckWhileWalking": false,
+   "stages": [
+    {
+     "id": "gentle",
+     "gain": {
+      "from": 0.1,
+      "to": 0.35,
+      "curve": "exp"
+     },
+     "beds": [
+      {
+       "sample": "gentle_musicbox_loop",
+       "gain": 0.9,
+       "pan": 0
+      },
+      {
+       "sample": "gentle_birds_loop",
+       "gain": 0.5,
+       "pan": 0
+      }
+     ],
+     "events": [
+      {
+       "samples": [
+        "gentle_chime_1",
+        "gentle_chime_2",
+        "gentle_chime_3"
+       ],
+       "ratePerMin": 4,
+       "pan": [
+        -0.6,
+        0.6
+       ],
+       "pitch": [
+        -2,
+        2
+       ],
+       "gain": [
+        0.3,
+        0.6
+       ],
+       "minGapMs": 4000
+      }
+     ],
+     "haptics": {
+      "onMs": 150,
+      "offMs": 3850,
+      "pulses": 1,
+      "intensity": 0.3,
+      "jitterMs": 0
+     },
+     "flash": false,
+     "startMs": 0,
+     "durationMs": 60000
+    },
+    {
+     "id": "annoyed",
+     "gain": {
+      "from": 0.35,
+      "to": 0.6,
+      "curve": "linear"
+     },
+     "beds": [
+      {
+       "sample": "annoyed_melody_loop",
+       "gain": 1,
+       "pan": 0
+      }
+     ],
+     "events": [
+      {
+       "samples": [
+        "annoyed_chime_1",
+        "annoyed_chime_2"
+       ],
+       "ratePerMin": 8,
+       "pan": [
+        -0.8,
+        0.8
+       ],
+       "pitch": [
+        -1,
+        3
+       ],
+       "gain": [
+        0.4,
+        0.7
+       ],
+       "minGapMs": 2500
+      },
+      {
+       "samples": [
+        "annoyed_rooster_1",
+        "annoyed_rooster_2"
+       ],
+       "ratePerMin": 3,
+       "pan": [
+        -0.7,
+        0.7
+       ],
+       "pitch": [
+        -2,
+        2
+       ],
+       "gain": [
+        0.7,
+        1
+       ],
+       "minGapMs": 8000
+      }
+     ],
+     "haptics": {
+      "onMs": 200,
+      "offMs": 1400,
+      "pulses": 2,
+      "intensity": 0.55,
+      "jitterMs": 0
+     },
+     "flash": false,
+     "startMs": 60000,
+     "durationMs": 60000
+    },
+    {
+     "id": "alarmed",
+     "gain": {
+      "from": 0.6,
+      "to": 0.85,
+      "curve": "linear"
+     },
+     "beds": [
+      {
+       "sample": "alarmed_beep_loop",
+       "gain": 1,
+       "pan": 0
+      },
+      {
+       "sample": "alarmed_siren_loop",
+       "gain": 0.6,
+       "pan": 0
+      }
+     ],
+     "events": [
+      {
+       "samples": [
+        "alarmed_airhorn_1",
+        "alarmed_airhorn_2",
+        "alarmed_airhorn_3"
+       ],
+       "ratePerMin": 6,
+       "pan": [
+        -1,
+        1
+       ],
+       "pitch": [
+        -1,
+        1
+       ],
+       "gain": [
+        0.8,
+        1
+       ],
+       "minGapMs": 4000
+      }
+     ],
+     "haptics": {
+      "onMs": 600,
+      "offMs": 300,
+      "pulses": 1,
+      "intensity": 0.85,
+      "jitterMs": 0
+     },
+     "flash": false,
+     "startMs": 120000,
+     "durationMs": 60000
+    },
+    {
+     "id": "war",
+     "gain": {
+      "from": 0.85,
+      "to": 1,
+      "curve": "linear",
+      "rampMs": 60000
+     },
+     "beds": [
+      {
+       "sample": "war_airraid_loop",
+       "gain": 0.7,
+       "pan": 0
+      },
+      {
+       "sample": "war_rotor_loop",
+       "gain": 0.5,
+       "pan": -0.3
+      },
+      {
+       "sample": "war_static_loop",
+       "gain": 0.25,
+       "pan": 0.4
+      }
+     ],
+     "events": [
+      {
+       "samples": [
+        "war_explosion_far_1",
+        "war_explosion_far_2",
+        "war_explosion_far_3"
+       ],
+       "ratePerMin": 10,
+       "pan": [
+        -1,
+        1
+       ],
+       "pitch": [
+        -4,
+        1
+       ],
+       "gain": [
+        0.4,
+        0.7
+       ],
+       "minGapMs": 1500
+      },
+      {
+       "samples": [
+        "war_explosion_close_1",
+        "war_explosion_close_2",
+        "war_explosion_close_3"
+       ],
+       "ratePerMin": 4,
+       "pan": [
+        -0.8,
+        0.8
+       ],
+       "pitch": [
+        -3,
+        1
+       ],
+       "gain": [
+        0.85,
+        1
+       ],
+       "minGapMs": 5000,
+       "near": true
+      },
+      {
+       "samples": [
+        "war_artillery_1",
+        "war_artillery_2"
+       ],
+       "ratePerMin": 6,
+       "pan": [
+        -1,
+        1
+       ],
+       "pitch": [
+        -3,
+        2
+       ],
+       "gain": [
+        0.6,
+        0.9
+       ],
+       "minGapMs": 2000
+      },
+      {
+       "samples": [
+        "war_mg_burst_1",
+        "war_mg_burst_2",
+        "war_mg_burst_3"
+       ],
+       "ratePerMin": 12,
+       "pan": [
+        -1,
+        1
+       ],
+       "pitch": [
+        -1,
+        1
+       ],
+       "gain": [
+        0.6,
+        0.95
+       ],
+       "minGapMs": 1200
+      },
+      {
+       "samples": [
+        "war_ricochet_1",
+        "war_ricochet_2",
+        "war_ricochet_3"
+       ],
+       "ratePerMin": 10,
+       "pan": [
+        -1,
+        1
+       ],
+       "pitch": [
+        -3,
+        3
+       ],
+       "gain": [
+        0.5,
+        0.8
+       ],
+       "minGapMs": 800
+      },
+      {
+       "samples": [
+        "war_radio_shout_1",
+        "war_radio_shout_2"
+       ],
+       "ratePerMin": 3,
+       "pan": [
+        -0.5,
+        0.5
+       ],
+       "pitch": [
+        -1,
+        1
+       ],
+       "gain": [
+        0.6,
+        0.8
+       ],
+       "minGapMs": 6000
+      },
+      {
+       "samples": [
+        "war_bomb_boom_1",
+        "war_bomb_boom_2"
+       ],
+       "ratePerMin": 2,
+       "pan": [
+        -0.6,
+        0.6
+       ],
+       "pitch": [
+        -2,
+        0
+       ],
+       "gain": [
+        0.95,
+        1
+       ],
+       "minGapMs": 12000,
+       "sequence": "bomb_drop",
+       "near": true
+      }
+     ],
+     "haptics": {
+      "onMs": 400,
+      "offMs": 150,
+      "pulses": 3,
+      "intensity": 1,
+      "jitterMs": 250
+     },
+     "flash": true,
+     "startMs": 180000,
+     "durationMs": null
+    }
+   ]
+  },
+  "gain": [
+   [
+    0,
+    0.07
+   ],
+   [
+    15000,
+    0.095745
+   ],
+   [
+    30000,
+    0.130958
+   ],
+   [
+    45000,
+    0.179122
+   ],
+   [
+    60000,
+    0.245
+   ],
+   [
+    75000,
+    0.28875
+   ],
+   [
+    90000,
+    0.3325
+   ],
+   [
+    105000,
+    0.37625
+   ],
+   [
+    120000,
+    0.42
+   ],
+   [
+    135000,
+    0.46375
+   ],
+   [
+    150000,
+    0.5075
+   ],
+   [
+    165000,
+    0.55125
+   ],
+   [
+    180000,
+    0.595
+   ],
+   [
+    195000,
+    0.62125
+   ],
+   [
+    210000,
+    0.6475
+   ],
+   [
+    225000,
+    0.67375
+   ],
+   [
+    240000,
+    0.7
+   ],
+   [
+    255000,
+    0.7
+   ],
+   [
+    270000,
+    0.7
+   ],
+   [
+    285000,
+    0.7
+   ],
+   [
+    300000,
+    0.7
+   ],
+   [
+    315000,
+    0.7
+   ],
+   [
+    330000,
+    0.7
+   ],
+   [
+    345000,
+    0.7
+   ],
+   [
+    360000,
+    0.7
+   ],
+   [
+    375000,
+    0.7
+   ],
+   [
+    390000,
+    0.7
+   ],
+   [
+    405000,
+    0.7
+   ],
+   [
+    420000,
+    0.7
+   ],
+   [
+    435000,
+    0.7
+   ],
+   [
+    450000,
+    0.7
+   ],
+   [
+    465000,
+    0.7
+   ],
+   [
+    480000,
+    0.7
+   ],
+   [
+    495000,
+    0.7
+   ],
+   [
+    510000,
+    0.7
+   ],
+   [
+    525000,
+    0.7
+   ],
+   [
+    540000,
+    0.7
+   ],
+   [
+    555000,
+    0.7
+   ],
+   [
+    570000,
+    0.7
+   ],
+   [
+    585000,
+    0.7
+   ],
+   [
+    600000,
+    0.7
+   ]
+  ],
+  "events": [
+   {
+    "atMs": 6482,
+    "stage": "gentle",
+    "sample": "gentle_chime_1",
+    "pan": 0.171,
+    "pitch": -1.77,
+    "gain": 0.501,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 15463,
+    "stage": "gentle",
+    "sample": "gentle_chime_2",
+    "pan": 0.544,
+    "pitch": -1.87,
+    "gain": 0.58,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 66976,
+    "stage": "annoyed",
+    "sample": "annoyed_chime_2",
+    "pan": -0.349,
+    "pitch": 0.02,
+    "gain": 0.57,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 71292,
+    "stage": "annoyed",
+    "sample": "annoyed_rooster_1",
+    "pan": 0.257,
+    "pitch": 1.81,
+    "gain": 0.936,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 77459,
+    "stage": "annoyed",
+    "sample": "annoyed_chime_2",
+    "pan": -0.414,
+    "pitch": -0.93,
+    "gain": 0.412,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 80845,
+    "stage": "annoyed",
+    "sample": "annoyed_chime_2",
+    "pan": -0.69,
+    "pitch": 1.78,
+    "gain": 0.492,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 83522,
+    "stage": "annoyed",
+    "sample": "annoyed_chime_1",
+    "pan": -0.418,
+    "pitch": -0.27,
+    "gain": 0.629,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 90372,
+    "stage": "annoyed",
+    "sample": "annoyed_rooster_1",
+    "pan": -0.027,
+    "pitch": 1.15,
+    "gain": 0.812,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 93112,
+    "stage": "annoyed",
+    "sample": "annoyed_chime_1",
+    "pan": -0.084,
+    "pitch": -0.38,
+    "gain": 0.499,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 97825,
+    "stage": "annoyed",
+    "sample": "annoyed_chime_1",
+    "pan": 0.289,
+    "pitch": 2.53,
+    "gain": 0.562,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 103025,
+    "stage": "annoyed",
+    "sample": "annoyed_chime_2",
+    "pan": -0.08,
+    "pitch": -0.44,
+    "gain": 0.558,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 108446,
+    "stage": "annoyed",
+    "sample": "annoyed_chime_1",
+    "pan": 0.258,
+    "pitch": 1.8,
+    "gain": 0.421,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 112986,
+    "stage": "annoyed",
+    "sample": "annoyed_rooster_1",
+    "pan": -0.62,
+    "pitch": 1.9,
+    "gain": 0.865,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 114461,
+    "stage": "annoyed",
+    "sample": "annoyed_chime_1",
+    "pan": -0.691,
+    "pitch": 1.39,
+    "gain": 0.645,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 118201,
+    "stage": "annoyed",
+    "sample": "annoyed_chime_1",
+    "pan": 0.511,
+    "pitch": 0.6,
+    "gain": 0.538,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 128517,
+    "stage": "alarmed",
+    "sample": "alarmed_airhorn_1",
+    "pan": -0.918,
+    "pitch": 0.69,
+    "gain": 0.813,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 133005,
+    "stage": "alarmed",
+    "sample": "alarmed_airhorn_3",
+    "pan": -0.563,
+    "pitch": 0.24,
+    "gain": 0.971,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 141647,
+    "stage": "alarmed",
+    "sample": "alarmed_airhorn_3",
+    "pan": 0.431,
+    "pitch": -0.08,
+    "gain": 0.871,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 148768,
+    "stage": "alarmed",
+    "sample": "alarmed_airhorn_2",
+    "pan": 0.59,
+    "pitch": 0.15,
+    "gain": 0.813,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 166315,
+    "stage": "alarmed",
+    "sample": "alarmed_airhorn_2",
+    "pan": 0.796,
+    "pitch": 0.3,
+    "gain": 0.86,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 172274,
+    "stage": "alarmed",
+    "sample": "alarmed_airhorn_2",
+    "pan": -0.642,
+    "pitch": -0.81,
+    "gain": 0.981,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 177027,
+    "stage": "alarmed",
+    "sample": "alarmed_airhorn_3",
+    "pan": 0.408,
+    "pitch": 0.81,
+    "gain": 0.994,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 181407,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.4,
+    "pitch": -0.25,
+    "gain": 0.638,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 183524,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.697,
+    "pitch": -0.14,
+    "gain": 0.709,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 183692,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": 0.678,
+    "pitch": 0.02,
+    "gain": 0.723,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 186138,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": -1,
+    "pitch": -1.38,
+    "gain": 0.516,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 186834,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.904,
+    "pitch": 0.36,
+    "gain": 0.85,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 187203,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.514,
+    "pitch": -2.22,
+    "gain": 0.76,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 187534,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.959,
+    "pitch": -3.9,
+    "gain": 0.471,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 189141,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": 0.039,
+    "pitch": 0.34,
+    "gain": 0.477,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 189507,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.861,
+    "pitch": -0.63,
+    "gain": 0.895,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 189923,
+    "stage": "war",
+    "sample": "war_explosion_close_3",
+    "pan": 0.604,
+    "pitch": -1.77,
+    "gain": 0.914,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 190154,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": 0.451,
+    "pitch": -0.53,
+    "gain": 0.52,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 191191,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": 0.551,
+    "pitch": -1.16,
+    "gain": 0.866,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 191406,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.646,
+    "pitch": 0.05,
+    "gain": 0.715,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 191594,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.405,
+    "pitch": -2.87,
+    "gain": 0.705,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 191685,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": 0.705,
+    "pitch": -0.84,
+    "gain": 0.419,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 192762,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.991,
+    "pitch": 0.87,
+    "gain": 0.553,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 192813,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.479,
+    "pitch": 0,
+    "gain": 0.794,
+    "role": "whistle"
+   },
+   {
+    "atMs": 193151,
+    "stage": "war",
+    "sample": "war_radio_shout_1",
+    "pan": 0.291,
+    "pitch": 0.53,
+    "gain": 0.707,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 193412,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": -0.833,
+    "pitch": 0.1,
+    "gain": 0.521,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 195775,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.487,
+    "pitch": 0.81,
+    "gain": 0.62,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 196169,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": -0.479,
+    "pitch": -1.52,
+    "gain": 0.993,
+    "role": "boom"
+   },
+   {
+    "atMs": 196182,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": -0.396,
+    "pitch": -0.22,
+    "gain": 0.549,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 198368,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.023,
+    "pitch": -0.51,
+    "gain": 0.802,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 199094,
+    "stage": "war",
+    "sample": "war_explosion_close_2",
+    "pan": 0.771,
+    "pitch": 0,
+    "gain": 0.936,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 199695,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": 0.961,
+    "pitch": 1.51,
+    "gain": 0.561,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 199979,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": 0.108,
+    "pitch": 0.08,
+    "gain": 0.698,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 200749,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.578,
+    "pitch": -0.53,
+    "gain": 0.702,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 201993,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": 0.12,
+    "pitch": 0.94,
+    "gain": 0.681,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 205609,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.683,
+    "pitch": 0.11,
+    "gain": 0.895,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 205699,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": 0.488,
+    "pitch": 1.7,
+    "gain": 0.745,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 207488,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.232,
+    "pitch": -0.01,
+    "gain": 0.863,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 208432,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.008,
+    "pitch": 0.8,
+    "gain": 0.648,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 212526,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.155,
+    "pitch": 0.5,
+    "gain": 0.578,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 214867,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": -0.235,
+    "pitch": -0.74,
+    "gain": 0.824,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 215959,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.224,
+    "pitch": -1.99,
+    "gain": 0.477,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 216525,
+    "stage": "war",
+    "sample": "war_radio_shout_1",
+    "pan": 0.28,
+    "pitch": -0.63,
+    "gain": 0.634,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 217136,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": 0.215,
+    "pitch": -2.51,
+    "gain": 0.634,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 219407,
+    "stage": "war",
+    "sample": "war_explosion_close_3",
+    "pan": 0.659,
+    "pitch": -0.11,
+    "gain": 0.943,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 220142,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.244,
+    "pitch": 0.95,
+    "gain": 0.722,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 220195,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": 0.258,
+    "pitch": -1.59,
+    "gain": 0.645,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 220287,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.908,
+    "pitch": -2.03,
+    "gain": 0.667,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 223622,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.43,
+    "pitch": -0.98,
+    "gain": 0.883,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 224269,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": 0.097,
+    "pitch": -1.85,
+    "gain": 0.454,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 224567,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.57,
+    "pitch": 0,
+    "gain": 0.794,
+    "role": "whistle"
+   },
+   {
+    "atMs": 224803,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": 0.579,
+    "pitch": 1.29,
+    "gain": 0.747,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 225172,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.576,
+    "pitch": 0.79,
+    "gain": 0.905,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 225500,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.837,
+    "pitch": 0,
+    "gain": 0.566,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 227344,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": -0.79,
+    "pitch": -0.14,
+    "gain": 0.833,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 228078,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": -0.57,
+    "pitch": -0.32,
+    "gain": 0.992,
+    "role": "boom"
+   },
+   {
+    "atMs": 229161,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": 0.089,
+    "pitch": -0.72,
+    "gain": 0.529,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 229316,
+    "stage": "war",
+    "sample": "war_explosion_close_1",
+    "pan": 0.362,
+    "pitch": -2.03,
+    "gain": 0.862,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 230368,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.194,
+    "pitch": -0.37,
+    "gain": 0.831,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 232547,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": -0.699,
+    "pitch": -0.89,
+    "gain": 0.733,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 234585,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.17,
+    "pitch": 0.27,
+    "gain": 0.805,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 234678,
+    "stage": "war",
+    "sample": "war_explosion_close_3",
+    "pan": 0.574,
+    "pitch": -1.99,
+    "gain": 0.917,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 234916,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.978,
+    "pitch": -1.04,
+    "gain": 0.527,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 235317,
+    "stage": "war",
+    "sample": "war_radio_shout_1",
+    "pan": 0.003,
+    "pitch": -0.76,
+    "gain": 0.746,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 235988,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": 0.323,
+    "pitch": 0.06,
+    "gain": 0.703,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 236199,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.054,
+    "pitch": 0.9,
+    "gain": 0.909,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 237975,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": -0.909,
+    "pitch": 0.64,
+    "gain": 0.632,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 240402,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": -0.673,
+    "pitch": 0.53,
+    "gain": 0.619,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 240584,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": -0.107,
+    "pitch": -1.59,
+    "gain": 0.67,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 242542,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": -0.602,
+    "pitch": -0.38,
+    "gain": 0.869,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 243373,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": -0.642,
+    "pitch": -0.09,
+    "gain": 0.721,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 244255,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.402,
+    "pitch": 0.52,
+    "gain": 0.683,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 244287,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.607,
+    "pitch": -2.88,
+    "gain": 0.581,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 244716,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": 0.327,
+    "pitch": -0.51,
+    "gain": 0.725,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 246877,
+    "stage": "war",
+    "sample": "war_explosion_close_2",
+    "pan": -0.477,
+    "pitch": 0.37,
+    "gain": 0.96,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 247723,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": 0.048,
+    "pitch": -1.81,
+    "gain": 0.542,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 248874,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": -0.392,
+    "pitch": 0.54,
+    "gain": 0.791,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 249618,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": -0.972,
+    "pitch": 0.55,
+    "gain": 0.558,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 251050,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.288,
+    "pitch": 0,
+    "gain": 0.777,
+    "role": "whistle"
+   },
+   {
+    "atMs": 251299,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": -0.08,
+    "pitch": -2.36,
+    "gain": 0.897,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 251708,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.177,
+    "pitch": 2.33,
+    "gain": 0.648,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 251747,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.485,
+    "pitch": 0.29,
+    "gain": 0.763,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 254437,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": 0.288,
+    "pitch": -1.87,
+    "gain": 0.971,
+    "role": "boom"
+   },
+   {
+    "atMs": 256436,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.512,
+    "pitch": 0.73,
+    "gain": 0.877,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 256677,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": -0.569,
+    "pitch": -2.32,
+    "gain": 0.616,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 257392,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.327,
+    "pitch": -1.48,
+    "gain": 0.596,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 257757,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": 0.138,
+    "pitch": -1.97,
+    "gain": 0.585,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 258256,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.912,
+    "pitch": -0.85,
+    "gain": 0.718,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 258362,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": 0.489,
+    "pitch": -0.47,
+    "gain": 0.793,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 259869,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": 0.209,
+    "pitch": 0.01,
+    "gain": 0.714,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 261104,
+    "stage": "war",
+    "sample": "war_explosion_close_1",
+    "pan": 0.733,
+    "pitch": -1.57,
+    "gain": 0.852,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 262912,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.818,
+    "pitch": 0.16,
+    "gain": 0.815,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 263654,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": 0.381,
+    "pitch": -2.33,
+    "gain": 0.664,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 264406,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": -0.784,
+    "pitch": 0.46,
+    "gain": 0.832,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 270645,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.93,
+    "pitch": -0.05,
+    "gain": 0.742,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 271173,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": 0.48,
+    "pitch": -0.56,
+    "gain": 0.433,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 271507,
+    "stage": "war",
+    "sample": "war_radio_shout_1",
+    "pan": 0.129,
+    "pitch": -0.06,
+    "gain": 0.789,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 273776,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.365,
+    "pitch": -0.64,
+    "gain": 0.647,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 274617,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": 0.727,
+    "pitch": -1.74,
+    "gain": 0.418,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 275442,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.155,
+    "pitch": -0.04,
+    "gain": 0.85,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 275595,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.711,
+    "pitch": 0.92,
+    "gain": 0.88,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 276446,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": 0.929,
+    "pitch": -2.48,
+    "gain": 0.562,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 277010,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.046,
+    "pitch": -0.18,
+    "gain": 0.851,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 277756,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.448,
+    "pitch": 2.17,
+    "gain": 0.603,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 278484,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.364,
+    "pitch": 0,
+    "gain": 0.791,
+    "role": "whistle"
+   },
+   {
+    "atMs": 279463,
+    "stage": "war",
+    "sample": "war_radio_shout_1",
+    "pan": 0.45,
+    "pitch": -0.22,
+    "gain": 0.735,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 280716,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": 0.37,
+    "pitch": 0.39,
+    "gain": 0.508,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 280741,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.574,
+    "pitch": -2.79,
+    "gain": 0.646,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 281618,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": -0.364,
+    "pitch": -1.78,
+    "gain": 0.989,
+    "role": "boom"
+   },
+   {
+    "atMs": 282679,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.584,
+    "pitch": 0.79,
+    "gain": 0.908,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 283709,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": 0.61,
+    "pitch": 2.48,
+    "gain": 0.6,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 284452,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": 0.756,
+    "pitch": -1.1,
+    "gain": 0.435,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 284505,
+    "stage": "war",
+    "sample": "war_explosion_close_3",
+    "pan": 0.106,
+    "pitch": 0.25,
+    "gain": 0.928,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 286826,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": -0.246,
+    "pitch": 0.05,
+    "gain": 0.616,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 287272,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.717,
+    "pitch": 0.63,
+    "gain": 0.708,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 289946,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.102,
+    "pitch": -0.95,
+    "gain": 0.839,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 290318,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": 0.043,
+    "pitch": -3.76,
+    "gain": 0.644,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 291861,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": -0.943,
+    "pitch": 2.9,
+    "gain": 0.655,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 292018,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.98,
+    "pitch": 0.5,
+    "gain": 0.809,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 293106,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.552,
+    "pitch": 0,
+    "gain": 0.785,
+    "role": "whistle"
+   },
+   {
+    "atMs": 293527,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": 0.512,
+    "pitch": -1.12,
+    "gain": 0.529,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 293663,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": -0.294,
+    "pitch": 0.46,
+    "gain": 0.647,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 294031,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": 0.802,
+    "pitch": -0.45,
+    "gain": 0.524,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 295521,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.52,
+    "pitch": -0.02,
+    "gain": 0.802,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 296085,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": 0.552,
+    "pitch": -0.29,
+    "gain": 0.981,
+    "role": "boom"
+   },
+   {
+    "atMs": 296508,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": 0.301,
+    "pitch": 1.4,
+    "gain": 0.616,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 296997,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.196,
+    "pitch": -0.34,
+    "gain": 0.782,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 297387,
+    "stage": "war",
+    "sample": "war_explosion_close_1",
+    "pan": 0.299,
+    "pitch": -1.28,
+    "gain": 0.916,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 298253,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.609,
+    "pitch": -0.96,
+    "gain": 0.879,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 298597,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": -0.463,
+    "pitch": -0.6,
+    "gain": 0.651,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 301426,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": -0.888,
+    "pitch": -0.29,
+    "gain": 0.872,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 301503,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.01,
+    "pitch": -0.74,
+    "gain": 0.609,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 302133,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": -0.438,
+    "pitch": -3.18,
+    "gain": 0.687,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 302807,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.843,
+    "pitch": -0.2,
+    "gain": 0.82,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 304465,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.147,
+    "pitch": -0.22,
+    "gain": 0.889,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 305067,
+    "stage": "war",
+    "sample": "war_explosion_close_3",
+    "pan": 0.276,
+    "pitch": -1.71,
+    "gain": 0.939,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 305938,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": 0.381,
+    "pitch": 0.3,
+    "gain": 0.603,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 306798,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.889,
+    "pitch": 1.34,
+    "gain": 0.645,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 307746,
+    "stage": "war",
+    "sample": "war_radio_shout_1",
+    "pan": -0.226,
+    "pitch": 0.8,
+    "gain": 0.782,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 308497,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.183,
+    "pitch": -1.37,
+    "gain": 0.56,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 308963,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": 0.702,
+    "pitch": -2.8,
+    "gain": 0.672,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 309527,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.116,
+    "pitch": 0,
+    "gain": 0.782,
+    "role": "whistle"
+   },
+   {
+    "atMs": 310956,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": 0.692,
+    "pitch": 2.93,
+    "gain": 0.769,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 311056,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": 0.924,
+    "pitch": 1.39,
+    "gain": 0.822,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 311199,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.692,
+    "pitch": 0.27,
+    "gain": 0.814,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 311594,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": -0.193,
+    "pitch": -1.75,
+    "gain": 0.655,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 312743,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.459,
+    "pitch": -0.14,
+    "gain": 0.615,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 312818,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": -0.116,
+    "pitch": -1.45,
+    "gain": 0.977,
+    "role": "boom"
+   },
+   {
+    "atMs": 314198,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.252,
+    "pitch": -0.47,
+    "gain": 0.922,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 315375,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.286,
+    "pitch": -1.34,
+    "gain": 0.511,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 315781,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.914,
+    "pitch": -2.52,
+    "gain": 0.713,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 317157,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": -0.206,
+    "pitch": 1.8,
+    "gain": 0.698,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 317299,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.343,
+    "pitch": -0.38,
+    "gain": 0.692,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 317566,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": 0.765,
+    "pitch": -0.98,
+    "gain": 0.684,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 319776,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": -0.672,
+    "pitch": -2.85,
+    "gain": 0.504,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 320098,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": 0.881,
+    "pitch": 1.23,
+    "gain": 0.678,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 322534,
+    "stage": "war",
+    "sample": "war_explosion_close_1",
+    "pan": -0.166,
+    "pitch": -0.7,
+    "gain": 0.925,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 322635,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": -0.357,
+    "pitch": -0.78,
+    "gain": 0.673,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 322882,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": 0.203,
+    "pitch": -2.67,
+    "gain": 0.556,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 323095,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.652,
+    "pitch": -0.6,
+    "gain": 0.759,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 324195,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": -0.54,
+    "pitch": 0.61,
+    "gain": 0.665,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 325019,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": 0.968,
+    "pitch": -1.15,
+    "gain": 0.738,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 325246,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.452,
+    "pitch": 0.83,
+    "gain": 0.871,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 325578,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.856,
+    "pitch": -0.44,
+    "gain": 0.698,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 325747,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.167,
+    "pitch": 0,
+    "gain": 0.779,
+    "role": "whistle"
+   },
+   {
+    "atMs": 327406,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": -0.318,
+    "pitch": -2.39,
+    "gain": 0.602,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 328075,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": -0.976,
+    "pitch": -2.62,
+    "gain": 0.69,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 328525,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.556,
+    "pitch": 2.45,
+    "gain": 0.692,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 328797,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": -0.167,
+    "pitch": -0.7,
+    "gain": 0.974,
+    "role": "boom"
+   },
+   {
+    "atMs": 328821,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.218,
+    "pitch": 0.58,
+    "gain": 0.729,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 329602,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": 0.484,
+    "pitch": -1.01,
+    "gain": 0.799,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 329737,
+    "stage": "war",
+    "sample": "war_radio_shout_1",
+    "pan": -0.033,
+    "pitch": -0.7,
+    "gain": 0.701,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 332793,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.215,
+    "pitch": 0.1,
+    "gain": 0.609,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 333186,
+    "stage": "war",
+    "sample": "war_explosion_close_1",
+    "pan": -0.493,
+    "pitch": -2.21,
+    "gain": 0.998,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 333465,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": -0.154,
+    "pitch": -1.55,
+    "gain": 0.543,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 334239,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.989,
+    "pitch": 0.34,
+    "gain": 0.916,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 335005,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": -0.94,
+    "pitch": -2.85,
+    "gain": 0.479,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 336236,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": 0.982,
+    "pitch": -1.17,
+    "gain": 0.647,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 336577,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.197,
+    "pitch": 0.33,
+    "gain": 0.885,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 337932,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": -0.28,
+    "pitch": -0.2,
+    "gain": 0.63,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 338004,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.34,
+    "pitch": -0.34,
+    "gain": 0.756,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 338454,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.371,
+    "pitch": 0,
+    "gain": 0.786,
+    "role": "whistle"
+   },
+   {
+    "atMs": 338468,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": 0.748,
+    "pitch": -0.62,
+    "gain": 0.787,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 340127,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": -0.976,
+    "pitch": -0.48,
+    "gain": 0.798,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 341660,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": -0.371,
+    "pitch": -1.85,
+    "gain": 0.983,
+    "role": "boom"
+   },
+   {
+    "atMs": 341956,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": 0.655,
+    "pitch": -2.99,
+    "gain": 0.82,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 343841,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.847,
+    "pitch": 0.03,
+    "gain": 0.78,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 344845,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": 0.252,
+    "pitch": 0.03,
+    "gain": 0.654,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 345606,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": -0.807,
+    "pitch": -0.77,
+    "gain": 0.886,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 346997,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.509,
+    "pitch": -0.51,
+    "gain": 0.642,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 348334,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": 0.323,
+    "pitch": -2.05,
+    "gain": 0.587,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 348380,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": -0.851,
+    "pitch": -0.19,
+    "gain": 0.946,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 348578,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.318,
+    "pitch": -0.86,
+    "gain": 0.507,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 350410,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": 0.21,
+    "pitch": 0.41,
+    "gain": 0.69,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 351404,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.045,
+    "pitch": -0.55,
+    "gain": 0.809,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 352074,
+    "stage": "war",
+    "sample": "war_explosion_close_1",
+    "pan": -0.595,
+    "pitch": 0.92,
+    "gain": 0.86,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 352659,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.955,
+    "pitch": 0.17,
+    "gain": 0.886,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 353242,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": -0.284,
+    "pitch": 0.63,
+    "gain": 0.527,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 353627,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.027,
+    "pitch": 0.22,
+    "gain": 0.86,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 355226,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.215,
+    "pitch": 0.49,
+    "gain": 0.775,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 357255,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.385,
+    "pitch": 0.39,
+    "gain": 0.658,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 357382,
+    "stage": "war",
+    "sample": "war_explosion_close_1",
+    "pan": 0.694,
+    "pitch": 0.53,
+    "gain": 0.899,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 359147,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": -0.816,
+    "pitch": 0.5,
+    "gain": 0.529,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 359542,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.917,
+    "pitch": -0.45,
+    "gain": 0.937,
+    "role": "oneshot"
+   }
+  ]
+ },
+ "fast_seed7": {
+  "plan": {
+   "version": 1,
+   "seed": 7,
+   "masterCap": 1,
+   "fadeInMs": 0,
+   "duckWhileWalking": false,
+   "stages": [
+    {
+     "id": "gentle",
+     "gain": {
+      "from": 0.1,
+      "to": 0.35,
+      "curve": "exp"
+     },
+     "beds": [
+      {
+       "sample": "gentle_musicbox_loop",
+       "gain": 0.9,
+       "pan": 0
+      },
+      {
+       "sample": "gentle_birds_loop",
+       "gain": 0.5,
+       "pan": 0
+      }
+     ],
+     "events": [
+      {
+       "samples": [
+        "gentle_chime_1",
+        "gentle_chime_2",
+        "gentle_chime_3"
+       ],
+       "ratePerMin": 4,
+       "pan": [
+        -0.6,
+        0.6
+       ],
+       "pitch": [
+        -2,
+        2
+       ],
+       "gain": [
+        0.3,
+        0.6
+       ],
+       "minGapMs": 4000
+      }
+     ],
+     "haptics": {
+      "onMs": 150,
+      "offMs": 3850,
+      "pulses": 1,
+      "intensity": 0.3,
+      "jitterMs": 0
+     },
+     "flash": false,
+     "startMs": 0,
+     "durationMs": 30000
+    },
+    {
+     "id": "annoyed",
+     "gain": {
+      "from": 0.35,
+      "to": 0.6,
+      "curve": "linear"
+     },
+     "beds": [
+      {
+       "sample": "annoyed_melody_loop",
+       "gain": 1,
+       "pan": 0
+      }
+     ],
+     "events": [
+      {
+       "samples": [
+        "annoyed_chime_1",
+        "annoyed_chime_2"
+       ],
+       "ratePerMin": 8,
+       "pan": [
+        -0.8,
+        0.8
+       ],
+       "pitch": [
+        -1,
+        3
+       ],
+       "gain": [
+        0.4,
+        0.7
+       ],
+       "minGapMs": 2500
+      },
+      {
+       "samples": [
+        "annoyed_rooster_1",
+        "annoyed_rooster_2"
+       ],
+       "ratePerMin": 3,
+       "pan": [
+        -0.7,
+        0.7
+       ],
+       "pitch": [
+        -2,
+        2
+       ],
+       "gain": [
+        0.7,
+        1
+       ],
+       "minGapMs": 8000
+      }
+     ],
+     "haptics": {
+      "onMs": 200,
+      "offMs": 1400,
+      "pulses": 2,
+      "intensity": 0.55,
+      "jitterMs": 0
+     },
+     "flash": false,
+     "startMs": 30000,
+     "durationMs": 30000
+    },
+    {
+     "id": "alarmed",
+     "gain": {
+      "from": 0.6,
+      "to": 0.85,
+      "curve": "linear"
+     },
+     "beds": [
+      {
+       "sample": "alarmed_beep_loop",
+       "gain": 1,
+       "pan": 0
+      },
+      {
+       "sample": "alarmed_siren_loop",
+       "gain": 0.6,
+       "pan": 0
+      }
+     ],
+     "events": [
+      {
+       "samples": [
+        "alarmed_airhorn_1",
+        "alarmed_airhorn_2",
+        "alarmed_airhorn_3"
+       ],
+       "ratePerMin": 6,
+       "pan": [
+        -1,
+        1
+       ],
+       "pitch": [
+        -1,
+        1
+       ],
+       "gain": [
+        0.8,
+        1
+       ],
+       "minGapMs": 4000
+      }
+     ],
+     "haptics": {
+      "onMs": 600,
+      "offMs": 300,
+      "pulses": 1,
+      "intensity": 0.85,
+      "jitterMs": 0
+     },
+     "flash": false,
+     "startMs": 60000,
+     "durationMs": 30000
+    },
+    {
+     "id": "war",
+     "gain": {
+      "from": 0.85,
+      "to": 1,
+      "curve": "linear",
+      "rampMs": 60000
+     },
+     "beds": [
+      {
+       "sample": "war_airraid_loop",
+       "gain": 0.7,
+       "pan": 0
+      },
+      {
+       "sample": "war_rotor_loop",
+       "gain": 0.5,
+       "pan": -0.3
+      },
+      {
+       "sample": "war_static_loop",
+       "gain": 0.25,
+       "pan": 0.4
+      }
+     ],
+     "events": [
+      {
+       "samples": [
+        "war_explosion_far_1",
+        "war_explosion_far_2",
+        "war_explosion_far_3"
+       ],
+       "ratePerMin": 10,
+       "pan": [
+        -1,
+        1
+       ],
+       "pitch": [
+        -4,
+        1
+       ],
+       "gain": [
+        0.4,
+        0.7
+       ],
+       "minGapMs": 1500
+      },
+      {
+       "samples": [
+        "war_explosion_close_1",
+        "war_explosion_close_2",
+        "war_explosion_close_3"
+       ],
+       "ratePerMin": 4,
+       "pan": [
+        -0.8,
+        0.8
+       ],
+       "pitch": [
+        -3,
+        1
+       ],
+       "gain": [
+        0.85,
+        1
+       ],
+       "minGapMs": 5000,
+       "near": true
+      },
+      {
+       "samples": [
+        "war_artillery_1",
+        "war_artillery_2"
+       ],
+       "ratePerMin": 6,
+       "pan": [
+        -1,
+        1
+       ],
+       "pitch": [
+        -3,
+        2
+       ],
+       "gain": [
+        0.6,
+        0.9
+       ],
+       "minGapMs": 2000
+      },
+      {
+       "samples": [
+        "war_mg_burst_1",
+        "war_mg_burst_2",
+        "war_mg_burst_3"
+       ],
+       "ratePerMin": 12,
+       "pan": [
+        -1,
+        1
+       ],
+       "pitch": [
+        -1,
+        1
+       ],
+       "gain": [
+        0.6,
+        0.95
+       ],
+       "minGapMs": 1200
+      },
+      {
+       "samples": [
+        "war_ricochet_1",
+        "war_ricochet_2",
+        "war_ricochet_3"
+       ],
+       "ratePerMin": 10,
+       "pan": [
+        -1,
+        1
+       ],
+       "pitch": [
+        -3,
+        3
+       ],
+       "gain": [
+        0.5,
+        0.8
+       ],
+       "minGapMs": 800
+      },
+      {
+       "samples": [
+        "war_radio_shout_1",
+        "war_radio_shout_2"
+       ],
+       "ratePerMin": 3,
+       "pan": [
+        -0.5,
+        0.5
+       ],
+       "pitch": [
+        -1,
+        1
+       ],
+       "gain": [
+        0.6,
+        0.8
+       ],
+       "minGapMs": 6000
+      },
+      {
+       "samples": [
+        "war_bomb_boom_1",
+        "war_bomb_boom_2"
+       ],
+       "ratePerMin": 2,
+       "pan": [
+        -0.6,
+        0.6
+       ],
+       "pitch": [
+        -2,
+        0
+       ],
+       "gain": [
+        0.95,
+        1
+       ],
+       "minGapMs": 12000,
+       "sequence": "bomb_drop",
+       "near": true
+      }
+     ],
+     "haptics": {
+      "onMs": 400,
+      "offMs": 150,
+      "pulses": 3,
+      "intensity": 1,
+      "jitterMs": 250
+     },
+     "flash": false,
+     "startMs": 90000,
+     "durationMs": null
+    }
+   ]
+  },
+  "gain": [
+   [
+    0,
+    0.1
+   ],
+   [
+    15000,
+    0.187083
+   ],
+   [
+    30000,
+    0.35
+   ],
+   [
+    45000,
+    0.475
+   ],
+   [
+    60000,
+    0.6
+   ],
+   [
+    75000,
+    0.725
+   ],
+   [
+    90000,
+    0.85
+   ],
+   [
+    105000,
+    0.8875
+   ],
+   [
+    120000,
+    0.925
+   ],
+   [
+    135000,
+    0.9625
+   ],
+   [
+    150000,
+    1
+   ],
+   [
+    165000,
+    1
+   ],
+   [
+    180000,
+    1
+   ],
+   [
+    195000,
+    1
+   ],
+   [
+    210000,
+    1
+   ],
+   [
+    225000,
+    1
+   ],
+   [
+    240000,
+    1
+   ],
+   [
+    255000,
+    1
+   ],
+   [
+    270000,
+    1
+   ],
+   [
+    285000,
+    1
+   ],
+   [
+    300000,
+    1
+   ],
+   [
+    315000,
+    1
+   ],
+   [
+    330000,
+    1
+   ],
+   [
+    345000,
+    1
+   ],
+   [
+    360000,
+    1
+   ],
+   [
+    375000,
+    1
+   ],
+   [
+    390000,
+    1
+   ],
+   [
+    405000,
+    1
+   ],
+   [
+    420000,
+    1
+   ],
+   [
+    435000,
+    1
+   ],
+   [
+    450000,
+    1
+   ],
+   [
+    465000,
+    1
+   ],
+   [
+    480000,
+    1
+   ],
+   [
+    495000,
+    1
+   ],
+   [
+    510000,
+    1
+   ],
+   [
+    525000,
+    1
+   ],
+   [
+    540000,
+    1
+   ],
+   [
+    555000,
+    1
+   ],
+   [
+    570000,
+    1
+   ],
+   [
+    585000,
+    1
+   ],
+   [
+    600000,
+    1
+   ]
+  ],
+  "events": [
+   {
+    "atMs": 6032,
+    "stage": "gentle",
+    "sample": "gentle_chime_1",
+    "pan": -0.01,
+    "pitch": -1.52,
+    "gain": 0.372,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 27572,
+    "stage": "gentle",
+    "sample": "gentle_chime_2",
+    "pan": -0.201,
+    "pitch": 1.34,
+    "gain": 0.37,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 51917,
+    "stage": "annoyed",
+    "sample": "annoyed_rooster_2",
+    "pan": -0.644,
+    "pitch": 0.44,
+    "gain": 0.894,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 52825,
+    "stage": "annoyed",
+    "sample": "annoyed_chime_1",
+    "pan": -0.213,
+    "pitch": 0.98,
+    "gain": 0.608,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 58868,
+    "stage": "annoyed",
+    "sample": "annoyed_chime_1",
+    "pan": 0.161,
+    "pitch": 1.71,
+    "gain": 0.64,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 74722,
+    "stage": "alarmed",
+    "sample": "alarmed_airhorn_2",
+    "pan": -0.265,
+    "pitch": 0.75,
+    "gain": 0.804,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 82934,
+    "stage": "alarmed",
+    "sample": "alarmed_airhorn_2",
+    "pan": -0.957,
+    "pitch": -0.43,
+    "gain": 0.935,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 91697,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": -0.615,
+    "pitch": -0.97,
+    "gain": 0.636,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 94794,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.613,
+    "pitch": -0.19,
+    "gain": 0.774,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 95535,
+    "stage": "war",
+    "sample": "war_explosion_close_2",
+    "pan": 0.053,
+    "pitch": -2.87,
+    "gain": 0.855,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 95769,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.371,
+    "pitch": -1.86,
+    "gain": 0.747,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 96571,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.065,
+    "pitch": -0.2,
+    "gain": 0.927,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 98327,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.391,
+    "pitch": -0.55,
+    "gain": 0.611,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 99387,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": -0.714,
+    "pitch": -1.6,
+    "gain": 0.649,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 99595,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": 0.547,
+    "pitch": -2.75,
+    "gain": 0.675,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 99903,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.906,
+    "pitch": -0.16,
+    "gain": 0.676,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 100119,
+    "stage": "war",
+    "sample": "war_radio_shout_1",
+    "pan": -0.446,
+    "pitch": 0.5,
+    "gain": 0.681,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 101506,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": -0.997,
+    "pitch": -1.37,
+    "gain": 0.606,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 104446,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": -0.678,
+    "pitch": -2.57,
+    "gain": 0.644,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 104725,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.692,
+    "pitch": 0.5,
+    "gain": 0.611,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 106182,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": -0.901,
+    "pitch": 0.28,
+    "gain": 0.684,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 107196,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.568,
+    "pitch": -0.53,
+    "gain": 0.83,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 107790,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.178,
+    "pitch": 2.14,
+    "gain": 0.541,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 109157,
+    "stage": "war",
+    "sample": "war_explosion_close_2",
+    "pan": -0.542,
+    "pitch": -0.41,
+    "gain": 0.939,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 109894,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": -0.312,
+    "pitch": -0.36,
+    "gain": 0.52,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 111820,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": -0.256,
+    "pitch": 0.48,
+    "gain": 0.51,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 113701,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": -0.009,
+    "pitch": -0.9,
+    "gain": 0.688,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 116297,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.798,
+    "pitch": 0.04,
+    "gain": 0.57,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 116969,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.202,
+    "pitch": 0,
+    "gain": 0.784,
+    "role": "whistle"
+   },
+   {
+    "atMs": 118137,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": 0.207,
+    "pitch": -3.69,
+    "gain": 0.55,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 119843,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": -0.202,
+    "pitch": -1.47,
+    "gain": 0.98,
+    "role": "boom"
+   },
+   {
+    "atMs": 120415,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.544,
+    "pitch": -1.17,
+    "gain": 0.611,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 120462,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": -0.558,
+    "pitch": 0.66,
+    "gain": 0.705,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 121671,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": -0.508,
+    "pitch": -2.93,
+    "gain": 0.402,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 122123,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.803,
+    "pitch": -0.17,
+    "gain": 0.601,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 123718,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": -0.985,
+    "pitch": -2.51,
+    "gain": 0.542,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 125599,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.837,
+    "pitch": 1.13,
+    "gain": 0.808,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 127087,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": 0.47,
+    "pitch": 0.26,
+    "gain": 0.413,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 129710,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.195,
+    "pitch": 0.19,
+    "gain": 0.62,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 131496,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.777,
+    "pitch": -0.58,
+    "gain": 0.754,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 132022,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": 0.441,
+    "pitch": -1.12,
+    "gain": 0.777,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 132811,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.22,
+    "pitch": 0.3,
+    "gain": 0.889,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 134392,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": 0.494,
+    "pitch": -1.95,
+    "gain": 0.702,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 134462,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": 0.207,
+    "pitch": -1.47,
+    "gain": 0.654,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 135064,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.861,
+    "pitch": -0.58,
+    "gain": 0.536,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 137272,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.759,
+    "pitch": 2.2,
+    "gain": 0.618,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 137342,
+    "stage": "war",
+    "sample": "war_explosion_close_1",
+    "pan": 0.572,
+    "pitch": -0.12,
+    "gain": 0.971,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 137862,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": -0.504,
+    "pitch": 0.82,
+    "gain": 0.762,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 137904,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.866,
+    "pitch": 1.33,
+    "gain": 0.662,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 138786,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.127,
+    "pitch": 1.76,
+    "gain": 0.628,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 140316,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": 0.986,
+    "pitch": 1.42,
+    "gain": 0.814,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 143445,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.398,
+    "pitch": -0.01,
+    "gain": 0.898,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 143799,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.863,
+    "pitch": -1.35,
+    "gain": 0.642,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 143810,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.188,
+    "pitch": 0,
+    "gain": 0.778,
+    "role": "whistle"
+   },
+   {
+    "atMs": 144835,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.262,
+    "pitch": -0.49,
+    "gain": 0.804,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 144981,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": 0.422,
+    "pitch": -2.59,
+    "gain": 0.655,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 146339,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.393,
+    "pitch": -0.23,
+    "gain": 0.777,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 147000,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": -0.188,
+    "pitch": -1.17,
+    "gain": 0.972,
+    "role": "boom"
+   },
+   {
+    "atMs": 147183,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": 0.499,
+    "pitch": -0.52,
+    "gain": 0.66,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 149312,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": -0.492,
+    "pitch": -0.63,
+    "gain": 0.563,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 149884,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": 0.99,
+    "pitch": 2.66,
+    "gain": 0.622,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 150197,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.301,
+    "pitch": 0.68,
+    "gain": 0.751,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 152215,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.448,
+    "pitch": -0.61,
+    "gain": 0.639,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 152640,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": 0.995,
+    "pitch": 0.39,
+    "gain": 0.488,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 154005,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.562,
+    "pitch": -2.78,
+    "gain": 0.751,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 154563,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": 0.122,
+    "pitch": -0.18,
+    "gain": 0.656,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 156063,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": -0.631,
+    "pitch": -2.72,
+    "gain": 0.497,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 156825,
+    "stage": "war",
+    "sample": "war_explosion_close_2",
+    "pan": -0.435,
+    "pitch": -0.34,
+    "gain": 0.913,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 157155,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.722,
+    "pitch": 0.75,
+    "gain": 0.894,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 158403,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": -0.64,
+    "pitch": 0.61,
+    "gain": 0.679,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 159550,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": -0.084,
+    "pitch": -0.42,
+    "gain": 0.935,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 160762,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": 0.887,
+    "pitch": -1.1,
+    "gain": 0.698,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 160766,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.199,
+    "pitch": -0.55,
+    "gain": 0.69,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 161205,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": 0.261,
+    "pitch": -0.19,
+    "gain": 0.529,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 162268,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.056,
+    "pitch": 0.69,
+    "gain": 0.699,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 163035,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": -0.802,
+    "pitch": -0.76,
+    "gain": 0.628,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 164584,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": 0.9,
+    "pitch": -3.31,
+    "gain": 0.551,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 165841,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": 0.712,
+    "pitch": 1.64,
+    "gain": 0.609,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 166307,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.691,
+    "pitch": -0.76,
+    "gain": 0.916,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 166338,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": 0.329,
+    "pitch": -3.14,
+    "gain": 0.658,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 168901,
+    "stage": "war",
+    "sample": "war_explosion_close_1",
+    "pan": -0.096,
+    "pitch": -0.4,
+    "gain": 0.874,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 169826,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": -0.313,
+    "pitch": 0.16,
+    "gain": 0.733,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 169841,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.923,
+    "pitch": -0.02,
+    "gain": 0.774,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 169896,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.902,
+    "pitch": 2.8,
+    "gain": 0.643,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 170871,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.014,
+    "pitch": 1.25,
+    "gain": 0.547,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 171709,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": 0.62,
+    "pitch": 0.09,
+    "gain": 0.609,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 171810,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.599,
+    "pitch": -2.64,
+    "gain": 0.66,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 171975,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": 0.424,
+    "pitch": -2.51,
+    "gain": 0.79,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 173663,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": -0.004,
+    "pitch": 0.72,
+    "gain": 0.658,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 174085,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": -0.696,
+    "pitch": -3.06,
+    "gain": 0.443,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 174639,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.109,
+    "pitch": 1.19,
+    "gain": 0.678,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 176371,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": -0.259,
+    "pitch": -0.96,
+    "gain": 0.41,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 176760,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.801,
+    "pitch": 0.25,
+    "gain": 0.723,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 177432,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.769,
+    "pitch": 1.21,
+    "gain": 0.631,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 178488,
+    "stage": "war",
+    "sample": "war_explosion_close_3",
+    "pan": 0.59,
+    "pitch": 0.14,
+    "gain": 0.864,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 178587,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.37,
+    "pitch": -0.58,
+    "gain": 0.841,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 179289,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.413,
+    "pitch": 0,
+    "gain": 0.767,
+    "role": "whistle"
+   },
+   {
+    "atMs": 179863,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": 0.494,
+    "pitch": 0.19,
+    "gain": 0.605,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 180594,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.109,
+    "pitch": -1.34,
+    "gain": 0.569,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 182422,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": -0.413,
+    "pitch": -1.04,
+    "gain": 0.959,
+    "role": "boom"
+   },
+   {
+    "atMs": 183081,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": -0.136,
+    "pitch": -0.35,
+    "gain": 0.503,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 183561,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.852,
+    "pitch": 0.5,
+    "gain": 0.893,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 183730,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.985,
+    "pitch": -2.1,
+    "gain": 0.889,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 184791,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.437,
+    "pitch": -3.71,
+    "gain": 0.681,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 185053,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.333,
+    "pitch": 0.03,
+    "gain": 0.724,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 186486,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.567,
+    "pitch": -1.74,
+    "gain": 0.726,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 187850,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.255,
+    "pitch": -2.96,
+    "gain": 0.682,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 188901,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.299,
+    "pitch": 0.25,
+    "gain": 0.601,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 189287,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": 0.91,
+    "pitch": 0.53,
+    "gain": 0.899,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 189573,
+    "stage": "war",
+    "sample": "war_radio_shout_1",
+    "pan": 0.314,
+    "pitch": 0.95,
+    "gain": 0.797,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 189707,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.849,
+    "pitch": 0.45,
+    "gain": 0.881,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 190458,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": 0.033,
+    "pitch": -0.98,
+    "gain": 0.692,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 193931,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": -0.869,
+    "pitch": -0.98,
+    "gain": 0.935,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 194886,
+    "stage": "war",
+    "sample": "war_explosion_close_1",
+    "pan": -0.227,
+    "pitch": -1.73,
+    "gain": 0.998,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 195511,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": 0.436,
+    "pitch": -0.68,
+    "gain": 0.857,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 195670,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.47,
+    "pitch": 0.01,
+    "gain": 0.798,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 195898,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": -0.501,
+    "pitch": -1.07,
+    "gain": 0.533,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 198455,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": 0.733,
+    "pitch": 0.36,
+    "gain": 0.499,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 198551,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": 0.372,
+    "pitch": 0.58,
+    "gain": 0.864,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 198782,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.002,
+    "pitch": 0,
+    "gain": 0.79,
+    "role": "whistle"
+   },
+   {
+    "atMs": 200209,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.183,
+    "pitch": 1.54,
+    "gain": 0.739,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 200685,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": -0.325,
+    "pitch": -0.13,
+    "gain": 0.775,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 201627,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": 0.43,
+    "pitch": 1.48,
+    "gain": 0.52,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 202039,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": -0.002,
+    "pitch": -1.02,
+    "gain": 0.988,
+    "role": "boom"
+   },
+   {
+    "atMs": 202750,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.159,
+    "pitch": 0.98,
+    "gain": 0.88,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 202941,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": 0.654,
+    "pitch": -1.1,
+    "gain": 0.479,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 204151,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": 0.014,
+    "pitch": -2.67,
+    "gain": 0.87,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 207561,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.274,
+    "pitch": -0.48,
+    "gain": 0.921,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 208325,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": -0.339,
+    "pitch": -0.26,
+    "gain": 0.651,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 208883,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.066,
+    "pitch": 0.15,
+    "gain": 0.614,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 209232,
+    "stage": "war",
+    "sample": "war_explosion_close_1",
+    "pan": 0.11,
+    "pitch": -1.59,
+    "gain": 0.894,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 210522,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": -0.57,
+    "pitch": -1.66,
+    "gain": 0.644,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 210557,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.959,
+    "pitch": -0.21,
+    "gain": 0.726,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 210899,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.954,
+    "pitch": -0.94,
+    "gain": 0.857,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 213218,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.302,
+    "pitch": -0.5,
+    "gain": 0.725,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 214464,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.134,
+    "pitch": 0,
+    "gain": 0.773,
+    "role": "whistle"
+   },
+   {
+    "atMs": 214702,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.4,
+    "pitch": -0.85,
+    "gain": 0.724,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 214833,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": 0.447,
+    "pitch": 1.96,
+    "gain": 0.847,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 215843,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.949,
+    "pitch": 1.07,
+    "gain": 0.51,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 217423,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.624,
+    "pitch": 0.81,
+    "gain": 0.92,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 217779,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": 0.863,
+    "pitch": -1.63,
+    "gain": 0.692,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 218032,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": 0.134,
+    "pitch": -0.13,
+    "gain": 0.966,
+    "role": "boom"
+   },
+   {
+    "atMs": 218893,
+    "stage": "war",
+    "sample": "war_radio_shout_1",
+    "pan": -0.287,
+    "pitch": -0.62,
+    "gain": 0.765,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 219280,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.208,
+    "pitch": -0.33,
+    "gain": 0.939,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 220506,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": -0.279,
+    "pitch": -2.59,
+    "gain": 0.595,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 221044,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.118,
+    "pitch": -0.33,
+    "gain": 0.611,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 222191,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": 0.697,
+    "pitch": -3.95,
+    "gain": 0.608,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 222292,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.738,
+    "pitch": -1.49,
+    "gain": 0.752,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 223587,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.866,
+    "pitch": 0.78,
+    "gain": 0.933,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 224059,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": -0.261,
+    "pitch": -2.35,
+    "gain": 0.588,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 225440,
+    "stage": "war",
+    "sample": "war_radio_shout_1",
+    "pan": -0.307,
+    "pitch": 0.5,
+    "gain": 0.772,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 225845,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": -0.944,
+    "pitch": 0.95,
+    "gain": 0.866,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 227063,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": 0.018,
+    "pitch": 0.27,
+    "gain": 0.877,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 227772,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.731,
+    "pitch": 0.99,
+    "gain": 0.621,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 227988,
+    "stage": "war",
+    "sample": "war_explosion_close_1",
+    "pan": 0.525,
+    "pitch": 0.33,
+    "gain": 0.894,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 229794,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": 0.463,
+    "pitch": 1.04,
+    "gain": 0.603,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 229980,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": 0.109,
+    "pitch": -3.9,
+    "gain": 0.423,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 231727,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.445,
+    "pitch": -1.44,
+    "gain": 0.535,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 232747,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.252,
+    "pitch": 0.56,
+    "gain": 0.721,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 233104,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": 0.307,
+    "pitch": 0.25,
+    "gain": 0.503,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 234646,
+    "stage": "war",
+    "sample": "war_explosion_close_1",
+    "pan": 0.271,
+    "pitch": -1.39,
+    "gain": 0.974,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 235124,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": -0.217,
+    "pitch": 0.18,
+    "gain": 0.781,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 235932,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": -0.078,
+    "pitch": -1.65,
+    "gain": 0.534,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 236200,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.904,
+    "pitch": -0.97,
+    "gain": 0.63,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 237594,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.047,
+    "pitch": 1.1,
+    "gain": 0.53,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 238121,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": 0.083,
+    "pitch": 1.53,
+    "gain": 0.786,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 239084,
+    "stage": "war",
+    "sample": "war_radio_shout_1",
+    "pan": 0.204,
+    "pitch": -0.19,
+    "gain": 0.625,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 239943,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": 0.864,
+    "pitch": -3.32,
+    "gain": 0.539,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 242924,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": -0.133,
+    "pitch": 1.89,
+    "gain": 0.57,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 243359,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.641,
+    "pitch": -0.93,
+    "gain": 0.805,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 244422,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.307,
+    "pitch": 0,
+    "gain": 0.782,
+    "role": "whistle"
+   },
+   {
+    "atMs": 246041,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.206,
+    "pitch": -0.77,
+    "gain": 0.916,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 246157,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": 0.863,
+    "pitch": 0.09,
+    "gain": 0.5,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 246341,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": 0.699,
+    "pitch": -0.97,
+    "gain": 0.865,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 247374,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": -0.277,
+    "pitch": -0.46,
+    "gain": 0.878,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 247450,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": -0.307,
+    "pitch": -0.37,
+    "gain": 0.977,
+    "role": "boom"
+   },
+   {
+    "atMs": 247570,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": 0.717,
+    "pitch": -0.97,
+    "gain": 0.655,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 249019,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": -0.194,
+    "pitch": -0.55,
+    "gain": 0.726,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 250404,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.899,
+    "pitch": -0.85,
+    "gain": 0.742,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 250899,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.215,
+    "pitch": -1.34,
+    "gain": 0.621,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 251768,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": 0.026,
+    "pitch": 2.24,
+    "gain": 0.643,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 252796,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": -0.082,
+    "pitch": -0.65,
+    "gain": 0.45,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 254531,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.96,
+    "pitch": 0.89,
+    "gain": 0.751,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 254709,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": 0.211,
+    "pitch": 0.22,
+    "gain": 0.581,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 255281,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.019,
+    "pitch": -3.15,
+    "gain": 0.441,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 255644,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.157,
+    "pitch": -0.82,
+    "gain": 0.807,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 255826,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": 0.582,
+    "pitch": 1.78,
+    "gain": 0.742,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 257361,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.007,
+    "pitch": 0,
+    "gain": 0.775,
+    "role": "whistle"
+   },
+   {
+    "atMs": 257624,
+    "stage": "war",
+    "sample": "war_explosion_close_2",
+    "pan": -0.16,
+    "pitch": 0.64,
+    "gain": 0.871,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 258482,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.382,
+    "pitch": -0.14,
+    "gain": 0.826,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 258504,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.205,
+    "pitch": 1.39,
+    "gain": 0.568,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 260086,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": -0.697,
+    "pitch": 1.53,
+    "gain": 0.788,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 260714,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": 0.007,
+    "pitch": -0.83,
+    "gain": 0.969,
+    "role": "boom"
+   },
+   {
+    "atMs": 261123,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.356,
+    "pitch": 0.7,
+    "gain": 0.76,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 261350,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": -0.201,
+    "pitch": 0.81,
+    "gain": 0.745,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 263159,
+    "stage": "war",
+    "sample": "war_radio_shout_1",
+    "pan": 0.394,
+    "pitch": 0.45,
+    "gain": 0.764,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 263246,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.446,
+    "pitch": -0.26,
+    "gain": 0.826,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 264798,
+    "stage": "war",
+    "sample": "war_explosion_close_2",
+    "pan": -0.307,
+    "pitch": -0.69,
+    "gain": 0.87,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 267768,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.925,
+    "pitch": 2.05,
+    "gain": 0.608,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 268674,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": -0.94,
+    "pitch": -2.58,
+    "gain": 0.45,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 268916,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.041,
+    "pitch": 0.67,
+    "gain": 0.616,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 268934,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": -0.665,
+    "pitch": 0.68,
+    "gain": 0.715,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 270326,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.571,
+    "pitch": -2.01,
+    "gain": 0.891,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 270718,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.199,
+    "pitch": 0.86,
+    "gain": 0.799,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 272776,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": 0.917,
+    "pitch": -1.18,
+    "gain": 0.765,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 273196,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": 0.436,
+    "pitch": 1.53,
+    "gain": 0.714,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 273631,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": -0.944,
+    "pitch": 1.71,
+    "gain": 0.678,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 274639,
+    "stage": "war",
+    "sample": "war_explosion_close_2",
+    "pan": -0.56,
+    "pitch": -2.55,
+    "gain": 0.851,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 275127,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.911,
+    "pitch": -0.19,
+    "gain": 0.774,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 276112,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": 0.953,
+    "pitch": -3.09,
+    "gain": 0.409,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 277101,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.002,
+    "pitch": -0.77,
+    "gain": 0.789,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 277176,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.224,
+    "pitch": 0,
+    "gain": 0.782,
+    "role": "whistle"
+   },
+   {
+    "atMs": 278643,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.44,
+    "pitch": 1.77,
+    "gain": 0.709,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 279024,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": 0.488,
+    "pitch": 0.29,
+    "gain": 0.673,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 279466,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": 0.056,
+    "pitch": 0.42,
+    "gain": 0.667,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 279935,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": 0.462,
+    "pitch": -1,
+    "gain": 0.75,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 280675,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": 0.224,
+    "pitch": -0.24,
+    "gain": 0.978,
+    "role": "boom"
+   },
+   {
+    "atMs": 282584,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": 0.949,
+    "pitch": -1.48,
+    "gain": 0.611,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 282660,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": 0.133,
+    "pitch": -0.7,
+    "gain": 0.768,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 282895,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.604,
+    "pitch": 0.59,
+    "gain": 0.756,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 282995,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.813,
+    "pitch": 1.67,
+    "gain": 0.675,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 284996,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.227,
+    "pitch": 2.43,
+    "gain": 0.683,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 285600,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": 0.081,
+    "pitch": -0.09,
+    "gain": 0.821,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 286231,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": 0.287,
+    "pitch": 0.31,
+    "gain": 0.791,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 287649,
+    "stage": "war",
+    "sample": "war_explosion_close_3",
+    "pan": -0.074,
+    "pitch": -0.46,
+    "gain": 0.96,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 287856,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.225,
+    "pitch": 0.24,
+    "gain": 0.726,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 289208,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.995,
+    "pitch": -1.59,
+    "gain": 0.777,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 289845,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": 0.099,
+    "pitch": -0.71,
+    "gain": 0.731,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 291093,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.619,
+    "pitch": 0.22,
+    "gain": 0.692,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 291240,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.501,
+    "pitch": 0.06,
+    "gain": 0.6,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 292574,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.32,
+    "pitch": 0.19,
+    "gain": 0.664,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 294838,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.096,
+    "pitch": 2.09,
+    "gain": 0.696,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 295712,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.817,
+    "pitch": -0.83,
+    "gain": 0.74,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 296933,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.907,
+    "pitch": -2.7,
+    "gain": 0.625,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 297172,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.729,
+    "pitch": -0.04,
+    "gain": 0.833,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 297180,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": 0.73,
+    "pitch": -2.49,
+    "gain": 0.823,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 297225,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.061,
+    "pitch": 0,
+    "gain": 0.772,
+    "role": "whistle"
+   },
+   {
+    "atMs": 300007,
+    "stage": "war",
+    "sample": "war_explosion_close_2",
+    "pan": 0.122,
+    "pitch": 0.56,
+    "gain": 0.853,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 300079,
+    "stage": "war",
+    "sample": "war_radio_shout_1",
+    "pan": -0.487,
+    "pitch": 0.91,
+    "gain": 0.765,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 300376,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": 0.302,
+    "pitch": 2.4,
+    "gain": 0.529,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 300740,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": -0.061,
+    "pitch": -0.54,
+    "gain": 0.965,
+    "role": "boom"
+   },
+   {
+    "atMs": 301153,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": -0.346,
+    "pitch": -1.06,
+    "gain": 0.416,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 301747,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": -0.111,
+    "pitch": 0.15,
+    "gain": 0.762,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 303863,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.671,
+    "pitch": 1.98,
+    "gain": 0.641,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 303963,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": -0.172,
+    "pitch": 0.63,
+    "gain": 0.743,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 304311,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": 0.639,
+    "pitch": -0.67,
+    "gain": 0.541,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 304831,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": 0.184,
+    "pitch": -2.87,
+    "gain": 0.532,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 305399,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.938,
+    "pitch": -0.54,
+    "gain": 0.749,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 306142,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": 0.059,
+    "pitch": 0.41,
+    "gain": 0.533,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 307547,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.673,
+    "pitch": -0.82,
+    "gain": 0.919,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 307652,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": -0.655,
+    "pitch": -1.29,
+    "gain": 0.44,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 307929,
+    "stage": "war",
+    "sample": "war_explosion_close_3",
+    "pan": 0.709,
+    "pitch": -0.02,
+    "gain": 0.977,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 308454,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.932,
+    "pitch": -2.93,
+    "gain": 0.595,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 309200,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": 0.66,
+    "pitch": -1.63,
+    "gain": 0.591,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 309425,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.831,
+    "pitch": 0.94,
+    "gain": 0.634,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 310575,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": 0.713,
+    "pitch": -2.67,
+    "gain": 0.652,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 310735,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.723,
+    "pitch": -0.8,
+    "gain": 0.868,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 312258,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.588,
+    "pitch": 2.89,
+    "gain": 0.694,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 313249,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.041,
+    "pitch": 0.52,
+    "gain": 0.911,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 313760,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": 0.755,
+    "pitch": -2.34,
+    "gain": 0.404,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 313817,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.086,
+    "pitch": 0,
+    "gain": 0.79,
+    "role": "whistle"
+   },
+   {
+    "atMs": 314748,
+    "stage": "war",
+    "sample": "war_explosion_close_1",
+    "pan": 0.417,
+    "pitch": -0.02,
+    "gain": 0.993,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 314772,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": 0.868,
+    "pitch": -2.35,
+    "gain": 0.743,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 314791,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.373,
+    "pitch": -0.99,
+    "gain": 0.608,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 314897,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.011,
+    "pitch": -1.01,
+    "gain": 0.502,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 315325,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": 0.696,
+    "pitch": -2.84,
+    "gain": 0.418,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 316094,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.881,
+    "pitch": -0.11,
+    "gain": 0.686,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 317266,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": 0.086,
+    "pitch": -1.11,
+    "gain": 0.987,
+    "role": "boom"
+   },
+   {
+    "atMs": 320346,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.359,
+    "pitch": 0.69,
+    "gain": 0.701,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 320824,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": 0.334,
+    "pitch": -1.33,
+    "gain": 0.595,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 321186,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": 0.908,
+    "pitch": -1.35,
+    "gain": 0.5,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 323464,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": 0.04,
+    "pitch": -1.96,
+    "gain": 0.594,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 323750,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.627,
+    "pitch": -0.11,
+    "gain": 0.898,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 324100,
+    "stage": "war",
+    "sample": "war_radio_shout_1",
+    "pan": -0.322,
+    "pitch": 0.91,
+    "gain": 0.777,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 324551,
+    "stage": "war",
+    "sample": "war_explosion_close_3",
+    "pan": 0.299,
+    "pitch": -1.9,
+    "gain": 0.971,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 326001,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.86,
+    "pitch": 0.88,
+    "gain": 0.606,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 326028,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.484,
+    "pitch": 0,
+    "gain": 0.796,
+    "role": "whistle"
+   },
+   {
+    "atMs": 326481,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.933,
+    "pitch": -0.21,
+    "gain": 0.703,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 327052,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": -0.548,
+    "pitch": -2.54,
+    "gain": 0.664,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 328002,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.598,
+    "pitch": -0.13,
+    "gain": 0.773,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 328064,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": 0.969,
+    "pitch": -0.86,
+    "gain": 0.795,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 329300,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": -0.484,
+    "pitch": -0.13,
+    "gain": 0.995,
+    "role": "boom"
+   },
+   {
+    "atMs": 329547,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.809,
+    "pitch": -0.31,
+    "gain": 0.708,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 330216,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": 0.212,
+    "pitch": 0.92,
+    "gain": 0.754,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 330994,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": 0.006,
+    "pitch": -1.57,
+    "gain": 0.782,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 332771,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.477,
+    "pitch": -0.16,
+    "gain": 0.943,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 333148,
+    "stage": "war",
+    "sample": "war_explosion_close_2",
+    "pan": 0.73,
+    "pitch": -1.71,
+    "gain": 0.9,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 333535,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": 0.462,
+    "pitch": -2.14,
+    "gain": 0.651,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 334180,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": 0.054,
+    "pitch": -0.01,
+    "gain": 0.612,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 334451,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.679,
+    "pitch": -0.92,
+    "gain": 0.623,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 336511,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.367,
+    "pitch": 0.23,
+    "gain": 0.774,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 337824,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": -0.397,
+    "pitch": -0.88,
+    "gain": 0.405,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 338349,
+    "stage": "war",
+    "sample": "war_explosion_close_1",
+    "pan": -0.781,
+    "pitch": 0.95,
+    "gain": 0.872,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 338510,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": 0.921,
+    "pitch": -0.6,
+    "gain": 0.783,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 338524,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": 0.028,
+    "pitch": 1.43,
+    "gain": 0.783,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 340800,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": 0.246,
+    "pitch": -3.61,
+    "gain": 0.526,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 343076,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.583,
+    "pitch": 1.14,
+    "gain": 0.55,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 344745,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": -0.522,
+    "pitch": -1.64,
+    "gain": 0.825,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 344765,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.799,
+    "pitch": -0.62,
+    "gain": 0.742,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 344847,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.084,
+    "pitch": 1.33,
+    "gain": 0.523,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 347805,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": 0.974,
+    "pitch": 1.82,
+    "gain": 0.701,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 347887,
+    "stage": "war",
+    "sample": "war_explosion_close_2",
+    "pan": 0.276,
+    "pitch": -0.74,
+    "gain": 0.996,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 347898,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": 0.304,
+    "pitch": -2.24,
+    "gain": 0.659,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 348102,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": 0.957,
+    "pitch": -0.12,
+    "gain": 0.554,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 349200,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": -0.434,
+    "pitch": 0.69,
+    "gain": 0.65,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 349632,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.715,
+    "pitch": -0.94,
+    "gain": 0.872,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 350948,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": 0.417,
+    "pitch": 0.56,
+    "gain": 0.521,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 351263,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.434,
+    "pitch": 0,
+    "gain": 0.765,
+    "role": "whistle"
+   },
+   {
+    "atMs": 352915,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.586,
+    "pitch": 0.29,
+    "gain": 0.907,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 353744,
+    "stage": "war",
+    "sample": "war_explosion_close_1",
+    "pan": 0.55,
+    "pitch": 0.91,
+    "gain": 0.97,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 354394,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": -0.086,
+    "pitch": -2.14,
+    "gain": 0.831,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 354647,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": -0.434,
+    "pitch": -0.27,
+    "gain": 0.956,
+    "role": "boom"
+   },
+   {
+    "atMs": 354724,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.83,
+    "pitch": -0.4,
+    "gain": 0.606,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 355146,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": -0.661,
+    "pitch": -1.56,
+    "gain": 0.659,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 355467,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": 0.473,
+    "pitch": 0.19,
+    "gain": 0.684,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 357591,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.317,
+    "pitch": -2.23,
+    "gain": 0.45,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 359362,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.827,
+    "pitch": -3.49,
+    "gain": 0.553,
+    "role": "oneshot"
+   }
+  ]
+ },
+ "war_seed1": {
+  "plan": {
+   "version": 1,
+   "seed": 1,
+   "masterCap": 0.8,
+   "fadeInMs": 5000,
+   "duckWhileWalking": false,
+   "stages": [
+    {
+     "id": "war",
+     "gain": {
+      "from": 0.85,
+      "to": 1,
+      "curve": "linear",
+      "rampMs": 60000
+     },
+     "beds": [
+      {
+       "sample": "war_airraid_loop",
+       "gain": 0.7,
+       "pan": 0
+      },
+      {
+       "sample": "war_rotor_loop",
+       "gain": 0.5,
+       "pan": -0.3
+      },
+      {
+       "sample": "war_static_loop",
+       "gain": 0.25,
+       "pan": 0.4
+      }
+     ],
+     "events": [
+      {
+       "samples": [
+        "war_explosion_far_1",
+        "war_explosion_far_2",
+        "war_explosion_far_3"
+       ],
+       "ratePerMin": 10,
+       "pan": [
+        -1,
+        1
+       ],
+       "pitch": [
+        -4,
+        1
+       ],
+       "gain": [
+        0.4,
+        0.7
+       ],
+       "minGapMs": 1500
+      },
+      {
+       "samples": [
+        "war_explosion_close_1",
+        "war_explosion_close_2",
+        "war_explosion_close_3"
+       ],
+       "ratePerMin": 4,
+       "pan": [
+        -0.8,
+        0.8
+       ],
+       "pitch": [
+        -3,
+        1
+       ],
+       "gain": [
+        0.85,
+        1
+       ],
+       "minGapMs": 5000,
+       "near": true
+      },
+      {
+       "samples": [
+        "war_artillery_1",
+        "war_artillery_2"
+       ],
+       "ratePerMin": 6,
+       "pan": [
+        -1,
+        1
+       ],
+       "pitch": [
+        -3,
+        2
+       ],
+       "gain": [
+        0.6,
+        0.9
+       ],
+       "minGapMs": 2000
+      },
+      {
+       "samples": [
+        "war_mg_burst_1",
+        "war_mg_burst_2",
+        "war_mg_burst_3"
+       ],
+       "ratePerMin": 12,
+       "pan": [
+        -1,
+        1
+       ],
+       "pitch": [
+        -1,
+        1
+       ],
+       "gain": [
+        0.6,
+        0.95
+       ],
+       "minGapMs": 1200
+      },
+      {
+       "samples": [
+        "war_ricochet_1",
+        "war_ricochet_2",
+        "war_ricochet_3"
+       ],
+       "ratePerMin": 10,
+       "pan": [
+        -1,
+        1
+       ],
+       "pitch": [
+        -3,
+        3
+       ],
+       "gain": [
+        0.5,
+        0.8
+       ],
+       "minGapMs": 800
+      },
+      {
+       "samples": [
+        "war_radio_shout_1",
+        "war_radio_shout_2"
+       ],
+       "ratePerMin": 3,
+       "pan": [
+        -0.5,
+        0.5
+       ],
+       "pitch": [
+        -1,
+        1
+       ],
+       "gain": [
+        0.6,
+        0.8
+       ],
+       "minGapMs": 6000
+      },
+      {
+       "samples": [
+        "war_bomb_boom_1",
+        "war_bomb_boom_2"
+       ],
+       "ratePerMin": 2,
+       "pan": [
+        -0.6,
+        0.6
+       ],
+       "pitch": [
+        -2,
+        0
+       ],
+       "gain": [
+        0.95,
+        1
+       ],
+       "minGapMs": 12000,
+       "sequence": "bomb_drop",
+       "near": true
+      }
+     ],
+     "haptics": {
+      "onMs": 400,
+      "offMs": 150,
+      "pulses": 3,
+      "intensity": 1,
+      "jitterMs": 250
+     },
+     "flash": true,
+     "startMs": 0,
+     "durationMs": null
+    }
+   ]
+  },
+  "gain": [
+   [
+    0,
+    0
+   ],
+   [
+    15000,
+    0.71
+   ],
+   [
+    30000,
+    0.74
+   ],
+   [
+    45000,
+    0.77
+   ],
+   [
+    60000,
+    0.8
+   ],
+   [
+    75000,
+    0.8
+   ],
+   [
+    90000,
+    0.8
+   ],
+   [
+    105000,
+    0.8
+   ],
+   [
+    120000,
+    0.8
+   ],
+   [
+    135000,
+    0.8
+   ],
+   [
+    150000,
+    0.8
+   ],
+   [
+    165000,
+    0.8
+   ],
+   [
+    180000,
+    0.8
+   ],
+   [
+    195000,
+    0.8
+   ],
+   [
+    210000,
+    0.8
+   ],
+   [
+    225000,
+    0.8
+   ],
+   [
+    240000,
+    0.8
+   ],
+   [
+    255000,
+    0.8
+   ],
+   [
+    270000,
+    0.8
+   ],
+   [
+    285000,
+    0.8
+   ],
+   [
+    300000,
+    0.8
+   ],
+   [
+    315000,
+    0.8
+   ],
+   [
+    330000,
+    0.8
+   ],
+   [
+    345000,
+    0.8
+   ],
+   [
+    360000,
+    0.8
+   ],
+   [
+    375000,
+    0.8
+   ],
+   [
+    390000,
+    0.8
+   ],
+   [
+    405000,
+    0.8
+   ],
+   [
+    420000,
+    0.8
+   ],
+   [
+    435000,
+    0.8
+   ],
+   [
+    450000,
+    0.8
+   ],
+   [
+    465000,
+    0.8
+   ],
+   [
+    480000,
+    0.8
+   ],
+   [
+    495000,
+    0.8
+   ],
+   [
+    510000,
+    0.8
+   ],
+   [
+    525000,
+    0.8
+   ],
+   [
+    540000,
+    0.8
+   ],
+   [
+    555000,
+    0.8
+   ],
+   [
+    570000,
+    0.8
+   ],
+   [
+    585000,
+    0.8
+   ],
+   [
+    600000,
+    0.8
+   ]
+  ],
+  "events": [
+   {
+    "atMs": 2444,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": 0.385,
+    "pitch": -0.35,
+    "gain": 0.782,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 3875,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": 0.898,
+    "pitch": -3.8,
+    "gain": 0.475,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 4215,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.95,
+    "pitch": 0.73,
+    "gain": 0.7,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 6424,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.36,
+    "pitch": 0.08,
+    "gain": 0.575,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 7193,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.074,
+    "pitch": -0.57,
+    "gain": 0.854,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 8221,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": 0.095,
+    "pitch": -0.28,
+    "gain": 0.678,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 9239,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.88,
+    "pitch": -0.8,
+    "gain": 0.615,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 10046,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.428,
+    "pitch": -1.88,
+    "gain": 0.565,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 11584,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.425,
+    "pitch": 1,
+    "gain": 0.569,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 13108,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": -0.836,
+    "pitch": 0.39,
+    "gain": 0.624,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 13146,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.773,
+    "pitch": -1.88,
+    "gain": 0.584,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 14804,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.399,
+    "pitch": 0,
+    "gain": 0.776,
+    "role": "whistle"
+   },
+   {
+    "atMs": 14959,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.878,
+    "pitch": 0.62,
+    "gain": 0.741,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 17651,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": 0.399,
+    "pitch": -0.72,
+    "gain": 0.97,
+    "role": "boom"
+   },
+   {
+    "atMs": 17916,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.378,
+    "pitch": -0.25,
+    "gain": 0.621,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 18333,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": -0.12,
+    "pitch": -0.59,
+    "gain": 0.853,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 19120,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": 0.051,
+    "pitch": 0.33,
+    "gain": 0.774,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 19319,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": -0.012,
+    "pitch": 0.04,
+    "gain": 0.928,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 22998,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": 0.176,
+    "pitch": 0.32,
+    "gain": 0.707,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 25518,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": -0.077,
+    "pitch": 0.53,
+    "gain": 0.777,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 25839,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": -0.685,
+    "pitch": 0.71,
+    "gain": 0.852,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 26354,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.722,
+    "pitch": 0.43,
+    "gain": 0.683,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 26555,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.754,
+    "pitch": -2.32,
+    "gain": 0.782,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 27459,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": -0.679,
+    "pitch": -0.01,
+    "gain": 0.933,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 29987,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": 0.088,
+    "pitch": 2.36,
+    "gain": 0.704,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 31243,
+    "stage": "war",
+    "sample": "war_explosion_close_3",
+    "pan": 0.685,
+    "pitch": -2.25,
+    "gain": 0.884,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 31597,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": -0.339,
+    "pitch": 0.7,
+    "gain": 0.71,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 32021,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": 0.181,
+    "pitch": -2.67,
+    "gain": 0.666,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 33858,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": 0.001,
+    "pitch": -1.88,
+    "gain": 0.487,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 35553,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": 0.588,
+    "pitch": 0.19,
+    "gain": 0.618,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 35656,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.502,
+    "pitch": 0,
+    "gain": 0.773,
+    "role": "whistle"
+   },
+   {
+    "atMs": 35978,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.624,
+    "pitch": 0.48,
+    "gain": 0.818,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 37048,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": -0.242,
+    "pitch": 1.99,
+    "gain": 0.875,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 37218,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.135,
+    "pitch": -2.12,
+    "gain": 0.524,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 38128,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.037,
+    "pitch": -2.73,
+    "gain": 0.54,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 38521,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": 0.502,
+    "pitch": -1.96,
+    "gain": 0.966,
+    "role": "boom"
+   },
+   {
+    "atMs": 39449,
+    "stage": "war",
+    "sample": "war_explosion_close_3",
+    "pan": 0.628,
+    "pitch": -1.56,
+    "gain": 0.858,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 39883,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.638,
+    "pitch": -0.81,
+    "gain": 0.888,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 40942,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": 0.204,
+    "pitch": 1.54,
+    "gain": 0.837,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 44016,
+    "stage": "war",
+    "sample": "war_radio_shout_1",
+    "pan": -0.181,
+    "pitch": 0.14,
+    "gain": 0.626,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 44021,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": -0.167,
+    "pitch": -1.77,
+    "gain": 0.453,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 47872,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.283,
+    "pitch": -0.11,
+    "gain": 0.761,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 48152,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": 0.035,
+    "pitch": -1.35,
+    "gain": 0.659,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 49183,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.693,
+    "pitch": -0.02,
+    "gain": 0.939,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 51897,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.213,
+    "pitch": 0,
+    "gain": 0.79,
+    "role": "whistle"
+   },
+   {
+    "atMs": 53818,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": -0.44,
+    "pitch": -1.53,
+    "gain": 0.592,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 54039,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": 0.154,
+    "pitch": 2.09,
+    "gain": 0.585,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 54788,
+    "stage": "war",
+    "sample": "war_explosion_close_3",
+    "pan": -0.465,
+    "pitch": -2.22,
+    "gain": 0.914,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 55107,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": 0.817,
+    "pitch": 2.14,
+    "gain": 0.783,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 55199,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.695,
+    "pitch": -0.64,
+    "gain": 0.939,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 55318,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": -0.213,
+    "pitch": -1.37,
+    "gain": 0.987,
+    "role": "boom"
+   },
+   {
+    "atMs": 56615,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.881,
+    "pitch": 0.8,
+    "gain": 0.88,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 56778,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": 0.175,
+    "pitch": -0.76,
+    "gain": 0.793,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 58487,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.832,
+    "pitch": 0.71,
+    "gain": 0.907,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 58768,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.476,
+    "pitch": 2.26,
+    "gain": 0.672,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 60191,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.59,
+    "pitch": 0.97,
+    "gain": 0.517,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 61110,
+    "stage": "war",
+    "sample": "war_explosion_close_1",
+    "pan": -0.636,
+    "pitch": -1.02,
+    "gain": 0.894,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 62828,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.987,
+    "pitch": 0.63,
+    "gain": 0.75,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 63347,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.937,
+    "pitch": 0.69,
+    "gain": 0.64,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 63822,
+    "stage": "war",
+    "sample": "war_radio_shout_1",
+    "pan": -0.199,
+    "pitch": 0.58,
+    "gain": 0.708,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 63897,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.834,
+    "pitch": -1.31,
+    "gain": 0.659,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 66278,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.063,
+    "pitch": -2.76,
+    "gain": 0.735,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 67077,
+    "stage": "war",
+    "sample": "war_explosion_close_3",
+    "pan": 0.105,
+    "pitch": -2.4,
+    "gain": 0.925,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 68808,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": 0.463,
+    "pitch": -2.17,
+    "gain": 0.606,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 69484,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": 0.805,
+    "pitch": -1.07,
+    "gain": 0.777,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 70140,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.487,
+    "pitch": 2.96,
+    "gain": 0.714,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 70617,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.657,
+    "pitch": -0.95,
+    "gain": 0.433,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 71762,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.969,
+    "pitch": 1.09,
+    "gain": 0.729,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 72382,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": 0.887,
+    "pitch": -0.41,
+    "gain": 0.617,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 73084,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.447,
+    "pitch": 0,
+    "gain": 0.788,
+    "role": "whistle"
+   },
+   {
+    "atMs": 73714,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.679,
+    "pitch": 0.16,
+    "gain": 0.773,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 74230,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": -0.389,
+    "pitch": -2.16,
+    "gain": 0.578,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 76346,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.627,
+    "pitch": -1,
+    "gain": 0.902,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 76404,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": 0.447,
+    "pitch": -1.15,
+    "gain": 0.985,
+    "role": "boom"
+   },
+   {
+    "atMs": 77274,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.258,
+    "pitch": -2.32,
+    "gain": 0.631,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 77425,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": -0.393,
+    "pitch": -0.97,
+    "gain": 0.626,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 77586,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.082,
+    "pitch": -0.51,
+    "gain": 0.69,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 79418,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.293,
+    "pitch": -0.63,
+    "gain": 0.9,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 79603,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": -0.276,
+    "pitch": -0.97,
+    "gain": 0.627,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 79643,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.131,
+    "pitch": -2.19,
+    "gain": 0.565,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 80749,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.314,
+    "pitch": 0.7,
+    "gain": 0.69,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 82194,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.244,
+    "pitch": -3.8,
+    "gain": 0.605,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 83240,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.854,
+    "pitch": -0.98,
+    "gain": 0.794,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 85436,
+    "stage": "war",
+    "sample": "war_explosion_close_3",
+    "pan": 0.317,
+    "pitch": -0.51,
+    "gain": 0.956,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 86594,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.619,
+    "pitch": -0.04,
+    "gain": 0.651,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 86876,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": -0.121,
+    "pitch": -1.69,
+    "gain": 0.765,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 87028,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": 0.304,
+    "pitch": -0.32,
+    "gain": 0.68,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 88972,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.367,
+    "pitch": 0,
+    "gain": 0.773,
+    "role": "whistle"
+   },
+   {
+    "atMs": 91753,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": 0.952,
+    "pitch": -1.72,
+    "gain": 0.48,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 91954,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": -0.367,
+    "pitch": -1.38,
+    "gain": 0.966,
+    "role": "boom"
+   },
+   {
+    "atMs": 94258,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": -0.118,
+    "pitch": -1.79,
+    "gain": 0.807,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 95428,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": 0.247,
+    "pitch": -1.17,
+    "gain": 0.423,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 95640,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.095,
+    "pitch": 0.43,
+    "gain": 0.908,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 96621,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.686,
+    "pitch": -0.52,
+    "gain": 0.829,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 97578,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.824,
+    "pitch": -0.3,
+    "gain": 0.751,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 97716,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": 0.758,
+    "pitch": -2.63,
+    "gain": 0.695,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 101430,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.682,
+    "pitch": -0.27,
+    "gain": 0.668,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 101697,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.578,
+    "pitch": -0.8,
+    "gain": 0.649,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 101848,
+    "stage": "war",
+    "sample": "war_explosion_close_3",
+    "pan": -0.288,
+    "pitch": -2.69,
+    "gain": 0.954,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 102529,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": -0.36,
+    "pitch": -0.48,
+    "gain": 0.708,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 103343,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.885,
+    "pitch": 1.23,
+    "gain": 0.762,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 103723,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.173,
+    "pitch": 0,
+    "gain": 0.769,
+    "role": "whistle"
+   },
+   {
+    "atMs": 104373,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.633,
+    "pitch": 1.23,
+    "gain": 0.524,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 104529,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": -0.06,
+    "pitch": -2.56,
+    "gain": 0.579,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 104916,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": 0.373,
+    "pitch": -0.29,
+    "gain": 0.682,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 106588,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": -0.173,
+    "pitch": -0.3,
+    "gain": 0.961,
+    "role": "boom"
+   },
+   {
+    "atMs": 107743,
+    "stage": "war",
+    "sample": "war_explosion_close_2",
+    "pan": -0.48,
+    "pitch": 0.07,
+    "gain": 0.866,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 108211,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.762,
+    "pitch": -1.41,
+    "gain": 0.658,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 108624,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": 0.163,
+    "pitch": 0.34,
+    "gain": 0.743,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 109273,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.256,
+    "pitch": -0.11,
+    "gain": 0.833,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 111008,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": 0.093,
+    "pitch": -2.94,
+    "gain": 0.547,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 111362,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": -0.187,
+    "pitch": -3.68,
+    "gain": 0.536,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 111909,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": -0.405,
+    "pitch": -0.14,
+    "gain": 0.842,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 115300,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.07,
+    "pitch": -0.27,
+    "gain": 0.604,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 116352,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.652,
+    "pitch": -1.86,
+    "gain": 0.452,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 116571,
+    "stage": "war",
+    "sample": "war_explosion_close_2",
+    "pan": -0.141,
+    "pitch": -0.75,
+    "gain": 0.89,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 116612,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.211,
+    "pitch": 0.47,
+    "gain": 0.932,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 117895,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": 0.814,
+    "pitch": -3.24,
+    "gain": 0.452,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 118020,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.2,
+    "pitch": 0.92,
+    "gain": 0.78,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 118315,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.495,
+    "pitch": -2.75,
+    "gain": 0.507,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 119790,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.69,
+    "pitch": -0.15,
+    "gain": 0.865,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 119855,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.022,
+    "pitch": 0,
+    "gain": 0.768,
+    "role": "whistle"
+   },
+   {
+    "atMs": 121102,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": 0.892,
+    "pitch": -1.44,
+    "gain": 0.645,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 121744,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.061,
+    "pitch": -0.89,
+    "gain": 0.773,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 121873,
+    "stage": "war",
+    "sample": "war_explosion_close_3",
+    "pan": 0.461,
+    "pitch": 0.29,
+    "gain": 0.893,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 122598,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": 0.452,
+    "pitch": 2.78,
+    "gain": 0.581,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 122891,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": 0.022,
+    "pitch": -0.44,
+    "gain": 0.96,
+    "role": "boom"
+   },
+   {
+    "atMs": 123163,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.673,
+    "pitch": 0.06,
+    "gain": 0.797,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 123721,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": 0.122,
+    "pitch": -0.55,
+    "gain": 0.46,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 125316,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": -0.58,
+    "pitch": -2.3,
+    "gain": 0.668,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 127047,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.856,
+    "pitch": -0.96,
+    "gain": 0.509,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 127091,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.988,
+    "pitch": 0.75,
+    "gain": 0.698,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 128773,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": 0.82,
+    "pitch": -3.49,
+    "gain": 0.444,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 128940,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.753,
+    "pitch": -2.04,
+    "gain": 0.795,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 129231,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": -0.657,
+    "pitch": 0.88,
+    "gain": 0.911,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 130986,
+    "stage": "war",
+    "sample": "war_explosion_close_2",
+    "pan": -0.392,
+    "pitch": -0.92,
+    "gain": 0.959,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 131323,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.446,
+    "pitch": -0.31,
+    "gain": 0.765,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 132856,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.204,
+    "pitch": -0.9,
+    "gain": 0.691,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 132979,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.8,
+    "pitch": -0.92,
+    "gain": 0.563,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 133716,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.218,
+    "pitch": -1.19,
+    "gain": 0.767,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 135051,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.233,
+    "pitch": -0.16,
+    "gain": 0.92,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 135270,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": 0.088,
+    "pitch": 0.22,
+    "gain": 0.692,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 135608,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": -0.821,
+    "pitch": -2.13,
+    "gain": 0.76,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 138674,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.553,
+    "pitch": 0.86,
+    "gain": 0.947,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 138963,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": 0.656,
+    "pitch": 1.75,
+    "gain": 0.718,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 139451,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.499,
+    "pitch": -2.15,
+    "gain": 0.733,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 140746,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.076,
+    "pitch": -0.81,
+    "gain": 0.642,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 141930,
+    "stage": "war",
+    "sample": "war_explosion_close_1",
+    "pan": 0.23,
+    "pitch": -0.17,
+    "gain": 0.858,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 141981,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.274,
+    "pitch": 0.81,
+    "gain": 0.74,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 146428,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": 0.933,
+    "pitch": -0.52,
+    "gain": 0.795,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 146818,
+    "stage": "war",
+    "sample": "war_radio_shout_1",
+    "pan": 0.144,
+    "pitch": 0.27,
+    "gain": 0.612,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 146851,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.325,
+    "pitch": 0,
+    "gain": 0.798,
+    "role": "whistle"
+   },
+   {
+    "atMs": 147862,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.518,
+    "pitch": 0.66,
+    "gain": 0.948,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 148489,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": 0.056,
+    "pitch": 0.23,
+    "gain": 0.656,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 149040,
+    "stage": "war",
+    "sample": "war_explosion_close_2",
+    "pan": -0.281,
+    "pitch": -2.94,
+    "gain": 0.998,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 150359,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": -0.325,
+    "pitch": -0.05,
+    "gain": 0.998,
+    "role": "boom"
+   },
+   {
+    "atMs": 150469,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.883,
+    "pitch": -2.89,
+    "gain": 0.598,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 151654,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.322,
+    "pitch": -1.17,
+    "gain": 0.657,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 151896,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.763,
+    "pitch": -2.26,
+    "gain": 0.609,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 152357,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.59,
+    "pitch": -0.84,
+    "gain": 0.765,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 154383,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": -0.348,
+    "pitch": -2.75,
+    "gain": 0.487,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 154625,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.074,
+    "pitch": 0.02,
+    "gain": 0.89,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 155009,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.15,
+    "pitch": 1.22,
+    "gain": 0.688,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 156291,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": 0.417,
+    "pitch": -0.71,
+    "gain": 0.619,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 156417,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": 0.886,
+    "pitch": -0.85,
+    "gain": 0.69,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 157061,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.504,
+    "pitch": 0.47,
+    "gain": 0.664,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 158695,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": 0.556,
+    "pitch": -0.51,
+    "gain": 0.507,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 160334,
+    "stage": "war",
+    "sample": "war_explosion_close_2",
+    "pan": -0.446,
+    "pitch": -0.49,
+    "gain": 0.972,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 161235,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": 0.229,
+    "pitch": -0.04,
+    "gain": 0.545,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 161859,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": -0.187,
+    "pitch": -0.18,
+    "gain": 0.838,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 162142,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.222,
+    "pitch": 0,
+    "gain": 0.798,
+    "role": "whistle"
+   },
+   {
+    "atMs": 162388,
+    "stage": "war",
+    "sample": "war_radio_shout_1",
+    "pan": -0.268,
+    "pitch": -0.75,
+    "gain": 0.612,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 162450,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.574,
+    "pitch": 0.32,
+    "gain": 0.681,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 163522,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": -0.281,
+    "pitch": -3.65,
+    "gain": 0.472,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 163912,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.829,
+    "pitch": -0.72,
+    "gain": 0.7,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 163942,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.862,
+    "pitch": 0.91,
+    "gain": 0.793,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 164950,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.54,
+    "pitch": -2.55,
+    "gain": 0.547,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 165282,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": 0.222,
+    "pitch": -1.94,
+    "gain": 0.997,
+    "role": "boom"
+   },
+   {
+    "atMs": 165926,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.307,
+    "pitch": -0.84,
+    "gain": 0.665,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 167122,
+    "stage": "war",
+    "sample": "war_explosion_close_1",
+    "pan": 0.119,
+    "pitch": -2.55,
+    "gain": 0.905,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 168651,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.981,
+    "pitch": -0.94,
+    "gain": 0.757,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 169638,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.04,
+    "pitch": -0.16,
+    "gain": 0.705,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 169989,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.422,
+    "pitch": -0.54,
+    "gain": 0.749,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 171794,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": 0.337,
+    "pitch": 2.81,
+    "gain": 0.729,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 172858,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.547,
+    "pitch": -0.8,
+    "gain": 0.815,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 172892,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": -0.193,
+    "pitch": -0.83,
+    "gain": 0.672,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 176692,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": -0.56,
+    "pitch": -0.23,
+    "gain": 0.438,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 176920,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.747,
+    "pitch": -0.18,
+    "gain": 0.604,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 177277,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.331,
+    "pitch": 2.59,
+    "gain": 0.615,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 178656,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.079,
+    "pitch": 0.54,
+    "gain": 0.409,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 179215,
+    "stage": "war",
+    "sample": "war_explosion_close_2",
+    "pan": 0.08,
+    "pitch": -2.77,
+    "gain": 0.933,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 180031,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.262,
+    "pitch": 0.51,
+    "gain": 0.658,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 180155,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": 0.651,
+    "pitch": 0.49,
+    "gain": 0.618,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 180302,
+    "stage": "war",
+    "sample": "war_radio_shout_1",
+    "pan": 0.188,
+    "pitch": 0.22,
+    "gain": 0.625,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 182217,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.13,
+    "pitch": 0.82,
+    "gain": 0.631,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 182452,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": 0.468,
+    "pitch": -0.18,
+    "gain": 0.757,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 182910,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.254,
+    "pitch": 1.49,
+    "gain": 0.612,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 184156,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.402,
+    "pitch": -0.46,
+    "gain": 0.509,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 184834,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.581,
+    "pitch": 0,
+    "gain": 0.795,
+    "role": "whistle"
+   },
+   {
+    "atMs": 187167,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.496,
+    "pitch": 0.76,
+    "gain": 0.833,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 187751,
+    "stage": "war",
+    "sample": "war_explosion_close_3",
+    "pan": -0.687,
+    "pitch": -0.08,
+    "gain": 0.995,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 187796,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": 0.55,
+    "pitch": 0.62,
+    "gain": 0.79,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 187928,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": -0.581,
+    "pitch": -0.32,
+    "gain": 0.994,
+    "role": "boom"
+   },
+   {
+    "atMs": 188224,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": 0.016,
+    "pitch": -1,
+    "gain": 0.446,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 189149,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": 0.883,
+    "pitch": 1.4,
+    "gain": 0.891,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 190265,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.852,
+    "pitch": 0.6,
+    "gain": 0.776,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 190342,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.99,
+    "pitch": 0.28,
+    "gain": 0.622,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 192059,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.481,
+    "pitch": -0.98,
+    "gain": 0.788,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 192097,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": -0.899,
+    "pitch": -1.1,
+    "gain": 0.705,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 193110,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": 0.288,
+    "pitch": 2.09,
+    "gain": 0.782,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 194574,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": 0.493,
+    "pitch": -2.53,
+    "gain": 0.627,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 195026,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.128,
+    "pitch": -0.18,
+    "gain": 0.789,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 196133,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": 0.453,
+    "pitch": -2.25,
+    "gain": 0.476,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 197934,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": 0.46,
+    "pitch": -0.16,
+    "gain": 0.554,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 198301,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": -0.023,
+    "pitch": 1.04,
+    "gain": 0.63,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 198953,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": -0.593,
+    "pitch": -0.19,
+    "gain": 0.712,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 199252,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.057,
+    "pitch": 0,
+    "gain": 0.773,
+    "role": "whistle"
+   },
+   {
+    "atMs": 200253,
+    "stage": "war",
+    "sample": "war_explosion_close_1",
+    "pan": -0.742,
+    "pitch": -2.71,
+    "gain": 0.883,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 200511,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.192,
+    "pitch": 0.02,
+    "gain": 0.84,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 200776,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": 0.835,
+    "pitch": -1.01,
+    "gain": 0.798,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 201907,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": 0.477,
+    "pitch": -3.33,
+    "gain": 0.522,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 202392,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": -0.135,
+    "pitch": -2.41,
+    "gain": 0.531,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 202425,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": 0.057,
+    "pitch": -0.01,
+    "gain": 0.966,
+    "role": "boom"
+   },
+   {
+    "atMs": 202996,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.835,
+    "pitch": -0.52,
+    "gain": 0.869,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 203632,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": 0.014,
+    "pitch": -0.47,
+    "gain": 0.658,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 206092,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.068,
+    "pitch": -0.72,
+    "gain": 0.624,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 207526,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.378,
+    "pitch": 0.07,
+    "gain": 0.922,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 208501,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": -0.819,
+    "pitch": -1.23,
+    "gain": 0.578,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 208629,
+    "stage": "war",
+    "sample": "war_explosion_close_2",
+    "pan": -0.663,
+    "pitch": 0.82,
+    "gain": 0.956,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 209071,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": 0.367,
+    "pitch": -1.96,
+    "gain": 0.717,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 209924,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.228,
+    "pitch": 0.72,
+    "gain": 0.872,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 211600,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.384,
+    "pitch": 0,
+    "gain": 0.775,
+    "role": "whistle"
+   },
+   {
+    "atMs": 211707,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.779,
+    "pitch": -0.22,
+    "gain": 0.642,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 211997,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": 0.147,
+    "pitch": -1.91,
+    "gain": 0.501,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 213060,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": 0.971,
+    "pitch": -1.83,
+    "gain": 0.795,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 213636,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": -0.943,
+    "pitch": 0.39,
+    "gain": 0.62,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 214063,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": -0.133,
+    "pitch": 0.43,
+    "gain": 0.621,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 214459,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.429,
+    "pitch": 0.61,
+    "gain": 0.837,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 214505,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": -0.09,
+    "pitch": -1.11,
+    "gain": 0.794,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 214622,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": 0.384,
+    "pitch": -0.11,
+    "gain": 0.969,
+    "role": "boom"
+   },
+   {
+    "atMs": 215027,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": 0.36,
+    "pitch": -0.55,
+    "gain": 0.746,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 215473,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": -0.4,
+    "pitch": -1.03,
+    "gain": 0.676,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 215831,
+    "stage": "war",
+    "sample": "war_explosion_close_1",
+    "pan": -0.291,
+    "pitch": -0.07,
+    "gain": 0.887,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 217054,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.881,
+    "pitch": 2.77,
+    "gain": 0.623,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 217080,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.993,
+    "pitch": 0.25,
+    "gain": 0.632,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 218956,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.821,
+    "pitch": -2.34,
+    "gain": 0.662,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 219458,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.949,
+    "pitch": -1.11,
+    "gain": 0.799,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 219870,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.171,
+    "pitch": -0.39,
+    "gain": 0.885,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 220026,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.592,
+    "pitch": -2.45,
+    "gain": 0.556,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 221249,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.142,
+    "pitch": -0.72,
+    "gain": 0.615,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 221361,
+    "stage": "war",
+    "sample": "war_explosion_close_3",
+    "pan": -0.72,
+    "pitch": -0.43,
+    "gain": 0.942,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 221864,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": 0.078,
+    "pitch": -1.31,
+    "gain": 0.455,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 224053,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": -0.453,
+    "pitch": 2.64,
+    "gain": 0.651,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 224846,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.912,
+    "pitch": 0.69,
+    "gain": 0.801,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 225159,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.373,
+    "pitch": -1.52,
+    "gain": 0.644,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 226928,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.84,
+    "pitch": -0.18,
+    "gain": 0.836,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 227002,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": 0.966,
+    "pitch": 1.35,
+    "gain": 0.714,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 228369,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.22,
+    "pitch": -0.18,
+    "gain": 0.709,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 229240,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": 0.295,
+    "pitch": 1.49,
+    "gain": 0.582,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 229350,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.984,
+    "pitch": 0.82,
+    "gain": 0.881,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 230094,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": -0.075,
+    "pitch": -0.48,
+    "gain": 0.684,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 230365,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.462,
+    "pitch": -0.39,
+    "gain": 0.611,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 230921,
+    "stage": "war",
+    "sample": "war_explosion_close_3",
+    "pan": 0.042,
+    "pitch": -0.36,
+    "gain": 0.942,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 232001,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": -0.319,
+    "pitch": 0.61,
+    "gain": 0.516,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 232092,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.548,
+    "pitch": -0.27,
+    "gain": 0.846,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 232781,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": -0.444,
+    "pitch": -0.58,
+    "gain": 0.659,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 233344,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.836,
+    "pitch": 0.15,
+    "gain": 0.831,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 234895,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.132,
+    "pitch": -0.83,
+    "gain": 0.723,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 235668,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": 0.375,
+    "pitch": -2.34,
+    "gain": 0.518,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 236248,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.299,
+    "pitch": 0,
+    "gain": 0.775,
+    "role": "whistle"
+   },
+   {
+    "atMs": 237763,
+    "stage": "war",
+    "sample": "war_explosion_close_1",
+    "pan": -0.362,
+    "pitch": 0.59,
+    "gain": 0.86,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 239121,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": -0.299,
+    "pitch": -0.16,
+    "gain": 0.969,
+    "role": "boom"
+   },
+   {
+    "atMs": 241279,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.217,
+    "pitch": -0.01,
+    "gain": 0.715,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 242367,
+    "stage": "war",
+    "sample": "war_radio_shout_1",
+    "pan": 0.234,
+    "pitch": -0.92,
+    "gain": 0.749,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 243709,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.848,
+    "pitch": 0.89,
+    "gain": 0.693,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 243755,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.124,
+    "pitch": 0.15,
+    "gain": 0.648,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 244427,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.085,
+    "pitch": -2.65,
+    "gain": 0.7,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 245585,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": 0.846,
+    "pitch": -2.97,
+    "gain": 0.642,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 245811,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.376,
+    "pitch": -0.95,
+    "gain": 0.695,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 247103,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.246,
+    "pitch": -1.9,
+    "gain": 0.624,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 248119,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": -0.233,
+    "pitch": -0.61,
+    "gain": 0.669,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 248655,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.616,
+    "pitch": -0.1,
+    "gain": 0.92,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 249098,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.211,
+    "pitch": 0.9,
+    "gain": 0.525,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 249126,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.364,
+    "pitch": -1.46,
+    "gain": 0.463,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 249679,
+    "stage": "war",
+    "sample": "war_explosion_close_2",
+    "pan": -0.542,
+    "pitch": -1.56,
+    "gain": 0.906,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 251869,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": -0.611,
+    "pitch": -1.53,
+    "gain": 0.461,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 253038,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.305,
+    "pitch": -0.64,
+    "gain": 0.654,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 253919,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": 0.114,
+    "pitch": -3.06,
+    "gain": 0.431,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 255150,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.608,
+    "pitch": -0.09,
+    "gain": 0.502,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 255892,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": -0.051,
+    "pitch": -0.83,
+    "gain": 0.715,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 255981,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": 0.135,
+    "pitch": -0.18,
+    "gain": 0.572,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 256801,
+    "stage": "war",
+    "sample": "war_explosion_close_1",
+    "pan": 0.103,
+    "pitch": -2.05,
+    "gain": 0.857,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 257203,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": -0.615,
+    "pitch": -1.84,
+    "gain": 0.848,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 258273,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.095,
+    "pitch": -0.41,
+    "gain": 0.768,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 259546,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": -0.447,
+    "pitch": 0.08,
+    "gain": 0.547,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 259999,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.243,
+    "pitch": 0.41,
+    "gain": 0.602,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 260908,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": 0.055,
+    "pitch": 2.46,
+    "gain": 0.7,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 261246,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": -0.514,
+    "pitch": -1.45,
+    "gain": 0.469,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 262302,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": 0.216,
+    "pitch": -2.41,
+    "gain": 0.596,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 262624,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.356,
+    "pitch": -0.81,
+    "gain": 0.754,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 264231,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": -0.221,
+    "pitch": -0.23,
+    "gain": 0.676,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 264280,
+    "stage": "war",
+    "sample": "war_explosion_close_1",
+    "pan": -0.443,
+    "pitch": 0.9,
+    "gain": 0.953,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 264361,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": -0.135,
+    "pitch": -2.61,
+    "gain": 0.528,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 264627,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": 0.284,
+    "pitch": 0.89,
+    "gain": 0.67,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 264754,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.123,
+    "pitch": -0.87,
+    "gain": 0.832,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 265601,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.135,
+    "pitch": -2.95,
+    "gain": 0.658,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 266374,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.49,
+    "pitch": -2.94,
+    "gain": 0.895,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 266571,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": -0.06,
+    "pitch": -0.95,
+    "gain": 0.829,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 266811,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.032,
+    "pitch": 0,
+    "gain": 0.782,
+    "role": "whistle"
+   },
+   {
+    "atMs": 267361,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.107,
+    "pitch": -1.95,
+    "gain": 0.743,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 267864,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": 0.236,
+    "pitch": -2.64,
+    "gain": 0.504,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 268017,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.297,
+    "pitch": 0.45,
+    "gain": 0.861,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 269515,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": 0.463,
+    "pitch": -0.04,
+    "gain": 0.593,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 269609,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": 0.359,
+    "pitch": 1.78,
+    "gain": 0.786,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 269683,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.218,
+    "pitch": -1.98,
+    "gain": 0.686,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 270039,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.367,
+    "pitch": 0.05,
+    "gain": 0.814,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 270054,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": -0.032,
+    "pitch": -2,
+    "gain": 0.977,
+    "role": "boom"
+   },
+   {
+    "atMs": 271002,
+    "stage": "war",
+    "sample": "war_explosion_close_3",
+    "pan": -0.594,
+    "pitch": -1.64,
+    "gain": 0.968,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 273553,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": 0.452,
+    "pitch": -0.68,
+    "gain": 0.693,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 274372,
+    "stage": "war",
+    "sample": "war_radio_shout_1",
+    "pan": 0.25,
+    "pitch": -0.65,
+    "gain": 0.788,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 274716,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": 0.126,
+    "pitch": -0.4,
+    "gain": 0.652,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 276139,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.33,
+    "pitch": -0.14,
+    "gain": 0.689,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 276408,
+    "stage": "war",
+    "sample": "war_explosion_close_2",
+    "pan": 0.709,
+    "pitch": -2.15,
+    "gain": 0.861,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 276462,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.371,
+    "pitch": 0.36,
+    "gain": 0.783,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 278761,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.227,
+    "pitch": 1.46,
+    "gain": 0.716,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 278830,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.067,
+    "pitch": 0.81,
+    "gain": 0.705,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 280718,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": -0.983,
+    "pitch": -2.88,
+    "gain": 0.643,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 281141,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": 0.902,
+    "pitch": 2.19,
+    "gain": 0.645,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 281958,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": -0.02,
+    "pitch": -0.01,
+    "gain": 0.671,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 282785,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": 0.991,
+    "pitch": -1.77,
+    "gain": 0.552,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 282905,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": 0.971,
+    "pitch": 0.73,
+    "gain": 0.604,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 282978,
+    "stage": "war",
+    "sample": "war_explosion_close_2",
+    "pan": 0.13,
+    "pitch": -0.22,
+    "gain": 0.986,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 284493,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": 0.498,
+    "pitch": -2.2,
+    "gain": 0.731,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 286107,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.188,
+    "pitch": 1.74,
+    "gain": 0.72,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 286290,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.386,
+    "pitch": -2.98,
+    "gain": 0.661,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 286414,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": 0.34,
+    "pitch": -2.03,
+    "gain": 0.427,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 286554,
+    "stage": "war",
+    "sample": "war_radio_shout_1",
+    "pan": 0.169,
+    "pitch": 0.2,
+    "gain": 0.693,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 286875,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.144,
+    "pitch": 0,
+    "gain": 0.796,
+    "role": "whistle"
+   },
+   {
+    "atMs": 286925,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": -0.984,
+    "pitch": 0.14,
+    "gain": 0.907,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 288788,
+    "stage": "war",
+    "sample": "war_explosion_close_3",
+    "pan": -0.343,
+    "pitch": -1.11,
+    "gain": 0.903,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 288859,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.473,
+    "pitch": -2.63,
+    "gain": 0.614,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 289483,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.948,
+    "pitch": 2.95,
+    "gain": 0.705,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 289747,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.338,
+    "pitch": 0.73,
+    "gain": 0.797,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 290320,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": -0.144,
+    "pitch": -0.05,
+    "gain": 0.995,
+    "role": "boom"
+   },
+   {
+    "atMs": 290663,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": -0.292,
+    "pitch": 0.81,
+    "gain": 0.729,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 293857,
+    "stage": "war",
+    "sample": "war_ricochet_2",
+    "pan": -0.979,
+    "pitch": 0.84,
+    "gain": 0.668,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 295119,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": 0.246,
+    "pitch": 1.94,
+    "gain": 0.663,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 295935,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.008,
+    "pitch": -0.89,
+    "gain": 0.754,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 296222,
+    "stage": "war",
+    "sample": "war_explosion_close_2",
+    "pan": -0.223,
+    "pitch": 0.65,
+    "gain": 0.944,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 298149,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": 0.28,
+    "pitch": -2.15,
+    "gain": 0.403,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 298157,
+    "stage": "war",
+    "sample": "war_radio_shout_1",
+    "pan": -0.484,
+    "pitch": -0.16,
+    "gain": 0.689,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 299107,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.051,
+    "pitch": 0,
+    "gain": 0.798,
+    "role": "whistle"
+   },
+   {
+    "atMs": 299173,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.723,
+    "pitch": -0.76,
+    "gain": 0.83,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 301726,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.439,
+    "pitch": -1.53,
+    "gain": 0.529,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 301880,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.298,
+    "pitch": 0.69,
+    "gain": 0.756,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 302231,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": 0.051,
+    "pitch": -0.94,
+    "gain": 0.997,
+    "role": "boom"
+   },
+   {
+    "atMs": 303307,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": 0.262,
+    "pitch": -1.8,
+    "gain": 0.41,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 303405,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.166,
+    "pitch": -2.29,
+    "gain": 0.573,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 305368,
+    "stage": "war",
+    "sample": "war_radio_shout_1",
+    "pan": -0.04,
+    "pitch": 0.33,
+    "gain": 0.722,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 305470,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.864,
+    "pitch": -2.01,
+    "gain": 0.604,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 306221,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.779,
+    "pitch": -0.58,
+    "gain": 0.651,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 306525,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.66,
+    "pitch": -3.88,
+    "gain": 0.444,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 308095,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.859,
+    "pitch": 2.83,
+    "gain": 0.553,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 308213,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": 0.194,
+    "pitch": 1.37,
+    "gain": 0.882,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 308529,
+    "stage": "war",
+    "sample": "war_explosion_far_2",
+    "pan": -0.956,
+    "pitch": 0.2,
+    "gain": 0.663,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 310599,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": -0.634,
+    "pitch": -0.74,
+    "gain": 0.664,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 311996,
+    "stage": "war",
+    "sample": "war_explosion_close_1",
+    "pan": 0.567,
+    "pitch": 0.31,
+    "gain": 0.879,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 312200,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.811,
+    "pitch": 0.31,
+    "gain": 0.629,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 312675,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": -0.699,
+    "pitch": -3.84,
+    "gain": 0.597,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 314755,
+    "stage": "war",
+    "sample": "war_radio_shout_1",
+    "pan": -0.136,
+    "pitch": 0.74,
+    "gain": 0.601,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 316839,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": -0.949,
+    "pitch": -0.08,
+    "gain": 0.637,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 317648,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": 0.293,
+    "pitch": -0.3,
+    "gain": 0.605,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 318202,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.445,
+    "pitch": 2.15,
+    "gain": 0.762,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 318555,
+    "stage": "war",
+    "sample": "war_explosion_close_3",
+    "pan": 0.559,
+    "pitch": -0.6,
+    "gain": 0.907,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 319571,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.86,
+    "pitch": 0.37,
+    "gain": 0.618,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 320716,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.239,
+    "pitch": -1.02,
+    "gain": 0.735,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 321125,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": -0.09,
+    "pitch": -3.46,
+    "gain": 0.637,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 321904,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.36,
+    "pitch": 0,
+    "gain": 0.782,
+    "role": "whistle"
+   },
+   {
+    "atMs": 322253,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": -0.965,
+    "pitch": 1.59,
+    "gain": 0.645,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 322284,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.501,
+    "pitch": 0.61,
+    "gain": 0.679,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 323200,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": 0.697,
+    "pitch": 0.53,
+    "gain": 0.866,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 324849,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": -0.36,
+    "pitch": -1.53,
+    "gain": 0.977,
+    "role": "boom"
+   },
+   {
+    "atMs": 325598,
+    "stage": "war",
+    "sample": "war_explosion_close_3",
+    "pan": -0.581,
+    "pitch": -2.01,
+    "gain": 0.927,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 326270,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.978,
+    "pitch": -0.21,
+    "gain": 0.784,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 326481,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.903,
+    "pitch": -0.32,
+    "gain": 0.616,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 327564,
+    "stage": "war",
+    "sample": "war_radio_shout_1",
+    "pan": -0.019,
+    "pitch": -0.34,
+    "gain": 0.637,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 330292,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.829,
+    "pitch": -0.25,
+    "gain": 0.769,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 330910,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": 0.504,
+    "pitch": -1.8,
+    "gain": 0.526,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 331552,
+    "stage": "war",
+    "sample": "war_explosion_close_1",
+    "pan": 0.135,
+    "pitch": -1.68,
+    "gain": 0.875,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 331973,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.837,
+    "pitch": -0.32,
+    "gain": 0.855,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 333042,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.82,
+    "pitch": -1.43,
+    "gain": 0.613,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 335093,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": 0.364,
+    "pitch": -2.47,
+    "gain": 0.877,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 336029,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.424,
+    "pitch": 0,
+    "gain": 0.766,
+    "role": "whistle"
+   },
+   {
+    "atMs": 336162,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": 0.155,
+    "pitch": -0.09,
+    "gain": 0.852,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 336885,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": -0.622,
+    "pitch": -1.79,
+    "gain": 0.485,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 338395,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": 0.36,
+    "pitch": -0.73,
+    "gain": 0.908,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 338417,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.76,
+    "pitch": 2.09,
+    "gain": 0.503,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 338998,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": 0.424,
+    "pitch": -1.09,
+    "gain": 0.958,
+    "role": "boom"
+   },
+   {
+    "atMs": 339556,
+    "stage": "war",
+    "sample": "war_explosion_far_3",
+    "pan": 0.324,
+    "pitch": -2.53,
+    "gain": 0.625,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 339643,
+    "stage": "war",
+    "sample": "war_mg_burst_2",
+    "pan": -0.479,
+    "pitch": 0.1,
+    "gain": 0.894,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 339665,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": 0.648,
+    "pitch": -0.4,
+    "gain": 0.89,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 339948,
+    "stage": "war",
+    "sample": "war_explosion_close_3",
+    "pan": -0.187,
+    "pitch": 0.29,
+    "gain": 0.941,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 340561,
+    "stage": "war",
+    "sample": "war_radio_shout_2",
+    "pan": 0.208,
+    "pitch": -0.46,
+    "gain": 0.758,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 340904,
+    "stage": "war",
+    "sample": "war_mg_burst_1",
+    "pan": -0.905,
+    "pitch": 0.35,
+    "gain": 0.882,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 341773,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": -0.284,
+    "pitch": -1.76,
+    "gain": 0.588,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 344086,
+    "stage": "war",
+    "sample": "war_artillery_2",
+    "pan": 0.863,
+    "pitch": -0.58,
+    "gain": 0.694,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 347645,
+    "stage": "war",
+    "sample": "war_explosion_close_3",
+    "pan": -0.347,
+    "pitch": -1.49,
+    "gain": 0.964,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 348282,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.623,
+    "pitch": -1.5,
+    "gain": 0.557,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 349132,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": -0.45,
+    "pitch": 1.33,
+    "gain": 0.583,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 349712,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": 0.181,
+    "pitch": -2.02,
+    "gain": 0.469,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 349832,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": 0.61,
+    "pitch": 0.25,
+    "gain": 0.682,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 351589,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.254,
+    "pitch": 0,
+    "gain": 0.764,
+    "role": "whistle"
+   },
+   {
+    "atMs": 352585,
+    "stage": "war",
+    "sample": "war_ricochet_3",
+    "pan": -0.38,
+    "pitch": -1.57,
+    "gain": 0.577,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 352797,
+    "stage": "war",
+    "sample": "war_explosion_far_1",
+    "pan": -0.955,
+    "pitch": -0.05,
+    "gain": 0.413,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 353849,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.129,
+    "pitch": -0.71,
+    "gain": 0.583,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 354603,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": 0.254,
+    "pitch": -0.2,
+    "gain": 0.955,
+    "role": "boom"
+   },
+   {
+    "atMs": 355609,
+    "stage": "war",
+    "sample": "war_mg_burst_3",
+    "pan": -0.039,
+    "pitch": -0.8,
+    "gain": 0.885,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 357885,
+    "stage": "war",
+    "sample": "war_ricochet_1",
+    "pan": 0.052,
+    "pitch": -2.21,
+    "gain": 0.604,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 359175,
+    "stage": "war",
+    "sample": "war_artillery_1",
+    "pan": -0.618,
+    "pitch": 0.66,
+    "gain": 0.757,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 359206,
+    "stage": "war",
+    "sample": "war_explosion_close_1",
+    "pan": 0.187,
+    "pitch": -2.02,
+    "gain": 0.996,
+    "role": "oneshot"
+   }
+  ]
+ }
+}
