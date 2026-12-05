@@ -99,5 +99,7 @@ export function scheduleEvents(plan: EscalationPlan, untilMs: number): Scheduled
     events.push(...extra);
   }
 
-  return events.sort((a, b) => a.atMs - b.atMs || a.sample.localeCompare(b.sample));
+  // Plain code-unit comparison (not localeCompare) so Kotlin/Swift ports sort identically.
+  const cmp = (x: string, y: string) => (x < y ? -1 : x > y ? 1 : 0);
+  return events.sort((a, b) => a.atMs - b.atMs || cmp(a.sample, b.sample) || cmp(a.role, b.role));
 }

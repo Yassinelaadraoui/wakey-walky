@@ -1,0 +1,29 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.walkup'
+version = '0.1.0'
+
+android {
+  namespace "com.walkup.alarm"
+  defaultConfig {
+    minSdkVersion 26
+  }
+  sourceSets {
+    // Ship the repo's /assets folder so generated sounds are readable as "audio/<id>.wav".
+    main.assets.srcDirs += ["${projectDir}/../../../assets"]
+  }
+  testOptions {
+    unitTests.all {
+      systemProperty "vectorsDir", "${projectDir}/../../../test-vectors"
+    }
+  }
+}
+
+dependencies {
+  testImplementation "junit:junit:4.13.2"
+  // Android's org.json is a stub in local unit tests; use the real one.
+  testImplementation "org.json:json:20240303"
+}

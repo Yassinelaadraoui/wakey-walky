@@ -39,3 +39,8 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Gradle (standalone Kotlin core tests)
+modules/walkup/core-tests/build/
+modules/walkup/core-tests/.gradle/
+modules/walkup/core-tests/.kotlin/
