@@ -56,7 +56,24 @@ public final class AlarmStore {
     set { setJson("wu.alarms", newValue.map(\.dict)) }
   }
 
-  public func alarm(_ id: String) -> AlarmSpec? { alarms.first { $0.id == id } }
+  public func alarm(_ id: String) -> AlarmSpec? { alarms.first { $0.id == id } ?? testAlarm.flatMap { $0.id == id ? $0 : nil } }
+
+  /// One-shot "test alarm" from Settings, kept apart from the synced list.
+  public var testAlarm: AlarmSpec? {
+    get { (json("wu.testAlarm") as? [String: Any]).flatMap(AlarmSpec.init) }
+    set { setJson("wu.testAlarm", newValue?.dict) }
+  }
+
+  // Diagnostics log (last 300 lines), shown in Settings > Diagnostics.
+  public func diag(_ msg: String) {
+    let f = DateFormatter(); f.dateFormat = "yyyy-MM-dd HH:mm:ss"; f.locale = Locale(identifier: "en_US_POSIX")
+    var lines = defaults.stringArray(forKey: "wu.diag") ?? []
+    lines.append("\(f.string(from: Date())) \(msg)")
+    defaults.set(Array(lines.suffix(300)), forKey: "wu.diag")
+    NSLog("[WalkUp] %@", msg)
+  }
+  public var diagText: String { (defaults.stringArray(forKey: "wu.diag") ?? []).joined(separator: "\n") }
+  public func clearDiag() { defaults.removeObject(forKey: "wu.diag") }
 
   public var config: [String: Any] {
     get { json("wu.config") as? [String: Any] ?? [:] }

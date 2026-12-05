@@ -88,6 +88,17 @@ export class SimulatorNative implements WalkUpNative {
     return { remove: () => this.listeners.delete(listener) };
   }
 
+  async scheduleTestAlarm(spec: NativeAlarmSpec, config: NativeRingConfig, delayMs: number): Promise<number> {
+    setTimeout(() => this.begin(spec, config, false), delayMs);
+    return Date.now() + delayMs;
+  }
+
+  async getDiagnostics(): Promise<string> {
+    return 'Dev simulator: alarms only ring while the app is open. Install a development build for real alarms.';
+  }
+
+  async clearDiagnostics(): Promise<void> {}
+
   async consumeWakeLogs(): Promise<WakeLog[]> {
     const logs = this.pendingLogs;
     this.pendingLogs = [];

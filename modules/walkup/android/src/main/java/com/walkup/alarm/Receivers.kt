@@ -3,14 +3,19 @@ package com.walkup.alarm
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import android.util.Log
 
 /** AlarmManager fired: start the foreground ring service (allowed: setAlarmClock is FGS-start exempt). */
 class AlarmReceiver : BroadcastReceiver() {
   override fun onReceive(context: Context, intent: Intent) {
     val id = intent.getStringExtra(AlarmScheduler.EXTRA_ALARM_ID) ?: return
-    Log.i(AlarmScheduler.TAG, "Alarm fired: $id")
-    RingService.startRing(context, id)
+    DiagLog.i(context, "alarm fired: $id")
+    try {
+      RingService.startRing(context, id)
+    } catch (t: Throwable) {
+      // e.g. ForegroundServiceStartNotAllowedException. Last resort: the system alarm tone.
+      DiagLog.e(context, "could not start ring service", t)
+      FallbackAlarm.start(context)
+    }
   }
 }
 
@@ -22,7 +27,7 @@ class SystemEventReceiver : BroadcastReceiver() {
       if (AlarmStore(context).session()?.state?.active == true && RingService.instance == null) RingService.resume(context)
       return
     }
-    Log.i(AlarmScheduler.TAG, "Rescheduling after ${intent.action}")
+    DiagLog.i(context, "rescheduling after ${intent.action}")
     AlarmScheduler(context).rescheduleAll()
     // A session that was ringing when the phone rebooted resumes (counted from the original fire time).
     if (intent.action == Intent.ACTION_BOOT_COMPLETED || intent.action == Intent.ACTION_LOCKED_BOOT_COMPLETED) {

@@ -2,6 +2,9 @@ import CoreMotion
 import ExpoModulesCore
 import UIKit
 import UserNotifications
+#if canImport(AlarmKit)
+import AlarmKit
+#endif
 
 /// JS bridge. Implements the WalkUpNative contract in src/platform/types.ts. Registered as "WalkUp".
 public class WalkUpModule: Module {
@@ -25,8 +28,52 @@ public class WalkUpModule: Module {
       let store = AlarmStore.shared
       store.alarms = alarms.compactMap(AlarmSpec.init)
       store.config = config
-      return await WalkUpModule.resync()
+      let result = await WalkUpModule.resync()
+      store.diag("sync: \(alarms.count) alarm(s) -> " + result.map { "\($0["mechanism"] ?? "?")" }.joined(separator: ","))
+      return result
     }
+
+    AsyncFunction("scheduleTestAlarm") { (spec: [String: Any], config: [String: Any], delayMs: Double) async -> Double in
+      guard let s = AlarmSpec(spec) else { return 0 }
+      let store = AlarmStore.shared
+      store.config = config
+      store.testAlarm = s
+      let at = Date().addingTimeInterval(delayMs / 1000)
+      #if canImport(AlarmKit)
+      if #available(iOS 26.0, *), AlarmKitScheduler.authorizationState == "granted" {
+        let id = await AlarmKitScheduler.scheduleOneShot(s, at: at, stage: "gentle")
+        store.diag("test alarm via AlarmKit at \(at) id=\(id?.uuidString ?? "FAILED")")
+        return at.timeIntervalSince1970 * 1000
+      }
+      #endif
+      if let plan = s.plan {
+        await NotificationScheduler.scheduleChain(s, plan: plan, start: at, count: 6, offsetSeconds: 0)
+        store.diag("test alarm via notifications at \(at)")
+      }
+      return at.timeIntervalSince1970 * 1000
+    }
+
+    AsyncFunction("getDiagnostics") { () async -> String in
+      let perms = await WalkUpModule.permissions()
+      let pending = await UNUserNotificationCenter.current().pendingNotificationRequests().filter { $0.identifier.hasPrefix("wu|") }.count
+      var lines = [
+        "device: \(UIDevice.current.model), iOS \(UIDevice.current.systemVersion)",
+        "permissions: " + perms.sorted { $0.key < $1.key }.map { "\($0.key)=\($0.value)" }.joined(separator: ", "),
+        "pending Walk-Up notifications: \(pending)",
+        "native alarms: " + AlarmStore.shared.alarms.map { "\($0.id.prefix(8)) \($0.hour):\(String(format: "%02d", $0.minute)) days=\($0.days)" }.joined(separator: ", "),
+      ]
+      #if canImport(AlarmKit)
+      if #available(iOS 26.0, *) {
+        let alarms = (try? AlarmManager.shared.alarms) ?? []
+        lines.append("AlarmKit alarms: \(alarms.count) [" + alarms.map { "\($0.state)" }.joined(separator: ", ") + "]")
+      }
+      #endif
+      lines.append("--- log ---")
+      lines.append(AlarmStore.shared.diagText)
+      return lines.joined(separator: "\n")
+    }
+
+    AsyncFunction("clearDiagnostics") { AlarmStore.shared.clearDiag() }
 
     AsyncFunction("getActiveSession") { () async -> [String: Any]? in
       await MainActor.run {

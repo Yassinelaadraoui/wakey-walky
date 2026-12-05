@@ -27,6 +27,7 @@ import com.walkup.core.EscalationPlan
 import com.walkup.core.RingEvent
 import com.walkup.core.RingReducer
 import com.walkup.core.RingState
+import com.walkup.core.Safety
 import com.walkup.core.SafetyConfig
 import com.walkup.core.StepCounts
 import com.walkup.core.Timeline
@@ -70,6 +71,7 @@ class RingService : Service() {
 
   override fun onCreate() {
     super.onCreate()
+    installCrashLogger(applicationContext)
     store = AlarmStore(this)
     audio = AudioEngine(this)
     haptics = Haptics(this)
@@ -80,23 +82,37 @@ class RingService : Service() {
 
   override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
     // Must call startForeground within a few seconds of startForegroundService().
-    goForeground()
-    when (intent?.action) {
-      ACTION_RING -> {
-        val id = intent.getStringExtra(AlarmScheduler.EXTRA_ALARM_ID)
-        val alarm = id?.let { store.alarm(it) }
-        AlarmScheduler(this).let { s -> id?.let(s::onRung) }
-        if (state?.active == true) Log.w(AlarmScheduler.TAG, "Alarm $id fired during an active session; ignored")
-        else if (alarm != null) begin(alarm, preview = false)
-        else stopIfIdle()
+    try {
+      goForeground()
+    } catch (t: Throwable) {
+      DiagLog.e(this, "startForeground failed", t)
+    }
+    DiagLog.i(this, "service command: ${intent?.action ?: "sticky restart"}")
+    try {
+      when (intent?.action) {
+        ACTION_RING -> {
+          val id = intent.getStringExtra(AlarmScheduler.EXTRA_ALARM_ID)
+          val alarm = id?.let { store.alarm(it) }
+          runCatching { AlarmScheduler(this).let { s -> id?.let(s::onRung) } }.onFailure { DiagLog.e(this, "reschedule after ring failed", it) }
+          if (state?.active == true) DiagLog.i(this, "alarm $id fired during an active session; ignored")
+          else if (alarm != null) begin(alarm, preview = false)
+          else {
+            // The native list didn't know this alarm: ring anyway with the system tone rather than stay silent.
+            DiagLog.e(this, "alarm $id fired but its spec is missing; using the system alarm tone")
+            FallbackAlarm.start(this, Safety.autoStopMs(store.safety()))
+          }
+        }
+        ACTION_START_SPEC -> {
+          val alarm = AlarmSpec.fromJson(JSONObject(intent.getStringExtra(EXTRA_SPEC)!!))
+          intent.getStringExtra(EXTRA_CONFIG)?.let { store.saveConfig(JSONObject(it)) }
+          if (state?.active != true) begin(alarm, preview = intent.getBooleanExtra(EXTRA_PREVIEW, false))
+        }
+        ACTION_REPOST -> if (state?.active == true) postNotification(force = true)
+        else -> if (state?.active != true) restoreOrStop() // ACTION_RESUME or sticky restart (null intent)
       }
-      ACTION_START_SPEC -> {
-        val alarm = AlarmSpec.fromJson(JSONObject(intent.getStringExtra(EXTRA_SPEC)!!))
-        intent.getStringExtra(EXTRA_CONFIG)?.let { store.saveConfig(JSONObject(it)) }
-        if (state?.active != true) begin(alarm, preview = intent.getBooleanExtra(EXTRA_PREVIEW, false))
-      }
-      ACTION_REPOST -> if (state?.active == true) postNotification(force = true)
-      else -> if (state?.active != true) restoreOrStop() // ACTION_RESUME or sticky restart (null intent)
+    } catch (t: Throwable) {
+      DiagLog.e(this, "ring start failed (${intent?.action})", t)
+      if (intent?.action == ACTION_RING || intent?.action == ACTION_RESUME) FallbackAlarm.start(this)
     }
     return START_STICKY
   }
@@ -112,8 +128,9 @@ class RingService : Service() {
     startedAtElapsed = SystemClock.elapsedRealtime()
     lastCumulative = null
     state = RingState.start(alarm.id, firedAt, alarm.stepGoal, alarm.dismissMethod, p, preview)
+    DiagLog.i(this, "ring session started: ${alarm.id}${if (preview) " (preview)" else ""}")
+    persist() // before anything that could fail, so a restart resumes this session
     startEngines(0.0, null)
-    persist()
     emit()
   }
 
@@ -136,21 +153,28 @@ class RingService : Service() {
 
   private fun startEngines(elapsedMs: Double, restore: Pair<Long?, StepCounts>?) {
     val p = plan ?: return
-    acquireWakeLock()
-    requestFocus()
-    am.registerAudioDeviceCallback(deviceCallback, handler)
-    audio.start(p, elapsedMs)
+    // Each part is isolated: a sensor or audio failure must never leave the alarm silent.
+    step("wake lock") { acquireWakeLock() }
+    step("audio focus") { requestFocus() }
+    step("route callback") { am.registerAudioDeviceCallback(deviceCallback, handler) }
+    val audioOk = step("audio engine") { audio.start(p, elapsedMs) }
+    if (audioOk) FallbackAlarm.stop() else FallbackAlarm.start(this, Safety.autoStopMs(safety))
     val s = state!!
     if (s.dismissMethod == "steps") {
-      steps = StepSensor(this, store.stepFilterConfig()) { counts, cumulative ->
-        lastCumulative = cumulative
-        handler.post { dispatch(RingEvent.Steps(counts.accepted, counts.rejected)) }
-      }.also { it.start(restore) }
+      step("step sensor") {
+        steps = StepSensor(this, store.stepFilterConfig()) { counts, cumulative ->
+          lastCumulative = cumulative
+          handler.post { dispatch(RingEvent.Steps(counts.accepted, counts.rejected)) }
+        }.also { it.start(restore) }
+      }
     }
     handler.removeCallbacks(ticker)
     handler.post(ticker)
-    postNotification(force = true)
+    step("notification") { postNotification(force = true) }
   }
+
+  private inline fun step(name: String, block: () -> Unit): Boolean =
+    try { block(); true } catch (t: Throwable) { DiagLog.e(this, "$name failed", t); false }
 
   private val ticker = object : Runnable {
     override fun run() {
@@ -190,6 +214,8 @@ class RingService : Service() {
   }
 
   private fun finish(s: RingState) {
+    DiagLog.i(this, "ring session ended: ${s.alarmId} status=${s.status}")
+    FallbackAlarm.stop()
     handler.removeCallbacks(ticker)
     audio.stop()
     haptics.stop()
@@ -369,6 +395,19 @@ class RingService : Service() {
   }
 
   companion object {
+    @Volatile private var crashLoggerInstalled = false
+
+    /** Records an uncaught crash in the diagnostics log, then lets the default handler run. */
+    fun installCrashLogger(context: Context) {
+      if (crashLoggerInstalled) return
+      crashLoggerInstalled = true
+      val previous = Thread.getDefaultUncaughtExceptionHandler()
+      Thread.setDefaultUncaughtExceptionHandler { thread, t ->
+        DiagLog.e(context, "CRASH in ${thread.name}", t)
+        previous?.uncaughtException(thread, t)
+      }
+    }
+
     const val ACTION_RING = "com.walkup.alarm.RING"
     const val ACTION_START_SPEC = "com.walkup.alarm.START_SPEC"
     const val ACTION_RESUME = "com.walkup.alarm.RESUME"

@@ -56,15 +56,23 @@ class AlarmStore(context: Context) {
     .getSharedPreferences("walkup_native", Context.MODE_PRIVATE)
 
   fun saveAlarms(alarms: List<AlarmSpec>) =
-    prefs.edit().putString(KEY_ALARMS, JSONArray(alarms.map { it.toJson() }).toString()).apply()
+    prefs.edit().putString(KEY_ALARMS, JSONArray(alarms.map { it.toJson() }).toString()).commit()
 
   fun alarms(): List<AlarmSpec> = prefs.getString(KEY_ALARMS, null)?.let { s ->
     JSONArray(s).let { a -> (0 until a.length()).map { AlarmSpec.fromJson(a.getJSONObject(it)) } }
   } ?: emptyList()
 
-  fun alarm(id: String) = alarms().firstOrNull { it.id == id }
+  fun alarm(id: String) = alarms().firstOrNull { it.id == id } ?: testAlarm()?.takeIf { it.id == id }
 
-  fun saveConfig(config: JSONObject) = prefs.edit().putString(KEY_CONFIG, config.toString()).apply()
+  /** One-shot "test alarm" (Settings > Test alarm). Kept apart so rescheduling never touches it. */
+  fun saveTestAlarm(spec: AlarmSpec?) {
+    if (spec == null) prefs.edit().remove(KEY_TEST_ALARM).commit()
+    else prefs.edit().putString(KEY_TEST_ALARM, spec.toJson().toString()).commit()
+  }
+
+  fun testAlarm(): AlarmSpec? = prefs.getString(KEY_TEST_ALARM, null)?.let { runCatching { AlarmSpec.fromJson(JSONObject(it)) }.getOrNull() }
+
+  fun saveConfig(config: JSONObject) = prefs.edit().putString(KEY_CONFIG, config.toString()).commit()
 
   fun safety(): SafetyConfig = config()?.optJSONObject("safety")?.let(SafetyConfig::fromJson) ?: SafetyConfig()
 
@@ -117,6 +125,7 @@ class AlarmStore(context: Context) {
 
   companion object {
     private const val KEY_ALARMS = "alarms"
+    private const val KEY_TEST_ALARM = "test_alarm"
     private const val KEY_CONFIG = "config"
     private const val KEY_SESSION = "session"
     private const val KEY_LOGS = "wake_logs"

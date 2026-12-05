@@ -29,7 +29,15 @@ class AlarmScheduler(private val context: Context) {
     val previous = store.alarms().map { it.id }.toSet()
     store.saveAlarms(alarms)
     (previous - alarms.map { it.id }.toSet()).forEach { cancel(it) }
-    return rescheduleAll()
+    val result = rescheduleAll()
+    DiagLog.i(context, "sync: ${alarms.size} enabled alarm(s), exactAllowed=${canScheduleExact()}, scheduled=${result.size}")
+    return result
+  }
+
+  /** Settings > Test alarm: a one-shot through the exact same AlarmManager path as real alarms. */
+  fun scheduleTest(spec: AlarmSpec, delayMs: Long): ScheduledAlarm {
+    store.saveTestAlarm(spec)
+    return schedule(spec, System.currentTimeMillis() + delayMs)
   }
 
   fun rescheduleAll(now: Instant = Instant.now()): List<ScheduledAlarm> {
@@ -46,6 +54,7 @@ class AlarmScheduler(private val context: Context) {
 
   /** After a one-time alarm rings it is removed from the native list (JS disables it on next launch). */
   fun onRung(alarmId: String) {
+    if (store.testAlarm()?.id == alarmId) { store.saveTestAlarm(null); return }
     val spec = store.alarm(alarmId) ?: return
     if (spec.days.isEmpty()) {
       store.saveAlarms(store.alarms().filter { it.id != alarmId })
@@ -63,10 +72,11 @@ class AlarmScheduler(private val context: Context) {
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
       )
       am.setAlarmClock(AlarmManager.AlarmClockInfo(at, show), fire)
+      DiagLog.i(context, "scheduled ${spec.id} (exact) for ${java.util.Date(at)}")
       ScheduledAlarm(spec.id, at, true)
     } else {
       // Permission revoked: best effort, may be delayed by Doze. Onboarding/settings warn the user.
-      Log.w(TAG, "Exact alarms not permitted; scheduling inexact alarm for ${spec.id}")
+      DiagLog.e(context, "Exact alarms NOT permitted; inexact alarm for ${spec.id} at ${java.util.Date(at)}")
       am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, fire)
       ScheduledAlarm(spec.id, at, false)
     }

@@ -64,6 +64,7 @@ public final class RingController {
   }
 
   private func begin(_ spec: AlarmSpec, firedAt: Double, preview: Bool) {
+    AlarmStore.shared.diag("ring session started: \(spec.id)\(preview ? " (preview)" : "")")
     guard var p = spec.plan else { return }
     p.seed = UInt32(truncatingIfNeeded: Int64(firedAt))
     var dict = spec.planDict
@@ -137,6 +138,7 @@ public final class RingController {
   }
 
   private func finish(_ s: RingState) {
+    AlarmStore.shared.diag("ring session ended: \(s.alarmId) status=\(s.status)")
     timer?.invalidate(); timer = nil
     audio.stop()
     stopHaptics(); setTorch(false)

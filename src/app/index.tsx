@@ -4,6 +4,7 @@ import { Alert, FlatList, Pressable, StyleSheet, Switch, Text, View } from 'reac
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { describeRepeat, formatCountdown, nextAlarm } from '../domain/alarm/schedule';
 import { Alarm } from '../domain/alarm/types';
+import { getDeps } from '../presentation/deps';
 import { useNow } from '../presentation/hooks/useNow';
 import { useAppStore } from '../presentation/stores/appStore';
 import { colors, formatTime, radius, space, type } from '../presentation/theme';
@@ -15,10 +16,16 @@ export default function AlarmList() {
   const duplicate = useAppStore((s) => s.duplicate);
   const deleteAlarm = useAppStore((s) => s.deleteAlarm);
   const now = useNow();
+  const scheduled = useAppStore((s) => s.scheduled);
+  const syncError = useAppStore((s) => s.syncError);
+  const isNative = getDeps().native.kind === 'native';
 
   if (!onboardingDone) return <Redirect href="/onboarding" />;
 
   const next = nextAlarm(alarms, new Date(now));
+  // The OS didn't accept some enabled alarm: say so loudly instead of showing a countdown that lies.
+  const unscheduled = isNative ? alarms.filter((a) => a.enabled && !scheduled[a.id]) : [];
+  const scheduleProblem = syncError ?? (unscheduled.length ? `${unscheduled.length} alarm(s) not scheduled with the system` : null);
 
   const onToggle = async (a: Alarm, enabled: boolean) => {
     const result = await toggle(a.id, enabled);
@@ -56,6 +63,13 @@ export default function AlarmList() {
         contentContainerStyle={{ padding: space(5), gap: space(3), paddingBottom: 120 }}
         ListHeaderComponent={
           <View style={styles.hero}>
+            {scheduleProblem ? (
+              <Pressable onPress={() => router.push('/settings')} accessibilityRole="button"
+                style={{ backgroundColor: colors.danger, borderRadius: 12, padding: space(3), marginBottom: space(3) }}>
+                <Text style={[type.small, { color: '#fff', fontWeight: '700' }]}>⚠ Alarms may not ring: {scheduleProblem}</Text>
+                <Text style={[type.small, { color: '#fff' }]}>Tap for diagnostics and a test alarm.</Text>
+              </Pressable>
+            ) : null}
             {next ? (
               <>
                 <Text style={[type.label, { color: colors.primary }]}>Next alarm</Text>

@@ -92,6 +92,13 @@ export interface WalkUpNative {
   /** Wake logs written natively while JS wasn't running. Returned once, then cleared. */
   consumeWakeLogs(): Promise<WakeLog[]>;
 
+  // Diagnostics
+  /** Schedules a one-shot alarm `delayMs` from now through the real OS alarm path. Returns the fire time (ms). */
+  scheduleTestAlarm(spec: NativeAlarmSpec, config: NativeRingConfig, delayMs: number): Promise<number>;
+  /** Device state plus the native event log (scheduling, firing, errors, crashes). */
+  getDiagnostics(): Promise<string>;
+  clearDiagnostics(): Promise<void>;
+
   // Permissions and device
   getDeviceInfo(): Promise<DeviceInfo>;
   getPermissions(): Promise<PermissionStatus>;

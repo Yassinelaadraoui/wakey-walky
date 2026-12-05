@@ -87,4 +87,23 @@ describe('app store', () => {
     await store().init();
     expect(store().settings).toMatchObject({ globalMaxVolume: 0.4, onboardingDone: true });
   });
+
+  it('surfaces a native scheduling failure instead of failing silently', async () => {
+    await store().requestPermission('motion');
+    jest.spyOn(sim, 'syncAlarms').mockRejectedValueOnce(new Error('boom'));
+    const a = { ...store().newAlarm(), hour: 6, minute: 30, repeat: RepeatPresets.daily };
+    await store().saveAlarm(a);
+    expect(store().syncError).toBe('boom');
+    expect(store().scheduled).toEqual({});
+    await store().toggle(a.id, true);
+    expect(store().syncError).toBeNull();
+  });
+
+  it('schedules a test alarm through the native layer', async () => {
+    const spy = jest.spyOn(sim, 'scheduleTestAlarm');
+    const at = await store().scheduleTestAlarm(60_000);
+    expect(at).toBeGreaterThan(0);
+    expect(spy.mock.calls[0][0]).toMatchObject({ id: 'test-alarm', stepGoal: 20 });
+    expect(spy.mock.calls[0][2]).toBe(60_000);
+  });
 });

@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
-import React from 'react';
-import { Alert, Text } from 'react-native';
+import React, { useState } from 'react';
+import { Alert, Share, Text } from 'react-native';
 import {
   AUTO_STOP_MAX_MINUTES,
   AUTO_STOP_MIN_MINUTES,
@@ -16,6 +16,8 @@ export default function Settings() {
   const settings = useAppStore((s) => s.settings);
   const device = useAppStore((s) => s.device);
   const update = useAppStore((s) => s.updateSettings);
+  const scheduleTest = useAppStore((s) => s.scheduleTestAlarm);
+  const [diag, setDiag] = useState<string | null>(null);
   const ceiling = settings.fullVolumeOptIn ? 100 : Math.round(SAFE_VOLUME_CEILING * 100);
 
   const setFullVolume = (on: boolean) => {
@@ -30,8 +32,33 @@ export default function Settings() {
     );
   };
 
+  const runTest = async () => {
+    try {
+      const at = await scheduleTest(60_000);
+      Alert.alert('Test alarm set', `It will ring at ${new Date(at).toLocaleTimeString()}. Lock the phone (or close the app) and wait. Walk 20 steps to stop it.`);
+    } catch (e) {
+      Alert.alert('Could not set the test alarm', e instanceof Error ? e.message : String(e));
+    }
+  };
+
+  const loadDiag = async () => setDiag(await getDeps().native.getDiagnostics());
+
   return (
     <Screen>
+      <Card>
+        <Label>Test and diagnostics</Label>
+        <Body dim>Check that alarms really ring on this phone: the test uses the same system alarm as your real alarms.</Body>
+        <Button title="Ring a test alarm in 1 minute" onPress={runTest} />
+        <Button variant="ghost" title={diag === null ? 'Show diagnostics' : 'Refresh diagnostics'} onPress={loadDiag} />
+        {diag !== null ? (
+          <>
+            <Text selectable style={[type.small, { color: colors.textDim, fontFamily: 'monospace', fontSize: 11 }]}>{diag || '(empty)'}</Text>
+            <Button variant="ghost" title="Share diagnostics" onPress={() => Share.share({ message: diag })} />
+            <Button variant="ghost" title="Clear log" onPress={async () => { await getDeps().native.clearDiagnostics(); await loadDiag(); }} />
+          </>
+        ) : null}
+      </Card>
+
       <Card>
         <Label>Hearing safety</Label>
         <Row label="Volume cap" hint="No alarm can go louder than this">

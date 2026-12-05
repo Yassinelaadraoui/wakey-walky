@@ -20,6 +20,8 @@ interface AppState {
   settings: AppSettings;
   logs: WakeLog[];
   scheduled: Record<string, ScheduledInfo>;
+  /** Set when handing alarms to the native scheduler failed. Shown on the alarm list. */
+  syncError: string | null;
   permissions: PermissionStatus | null;
   device: DeviceInfo | null;
 
@@ -29,6 +31,8 @@ interface AppState {
   requestPermission(kind: PermissionKind): Promise<PermissionState>;
 
   newAlarm(): Alarm;
+  /** Rings a short test alarm in `delayMs` through the real OS alarm path. Returns the fire time. */
+  scheduleTestAlarm(delayMs: number): Promise<number>;
   saveAlarm(alarm: Alarm): Promise<SaveResult>;
   deleteAlarm(id: string): Promise<void>;
   duplicate(id: string): Promise<void>;
@@ -44,8 +48,13 @@ export const useAppStore = create<AppState>((set, get) => {
     const { native } = getDeps();
     const { alarms, settings } = get();
     const specs = alarms.filter((a) => a.enabled).map((a) => specFor(a, settings));
-    const infos = await native.syncAlarms(specs, ringConfig(settings));
-    set({ scheduled: Object.fromEntries(infos.map((i) => [i.alarmId, i])) });
+    try {
+      const infos = await native.syncAlarms(specs, ringConfig(settings));
+      set({ scheduled: Object.fromEntries(infos.map((i) => [i.alarmId, i])), syncError: null });
+    } catch (e) {
+      // Never fail silently: an alarm that isn't scheduled must be visible to the user.
+      set({ scheduled: {}, syncError: e instanceof Error ? e.message : String(e) });
+    }
   }
 
   async function importNativeLogs() {
@@ -73,6 +82,7 @@ export const useAppStore = create<AppState>((set, get) => {
     settings: DEFAULT_APP_SETTINGS,
     logs: [],
     scheduled: {},
+    syncError: null,
     permissions: null,
     device: null,
 
@@ -111,6 +121,15 @@ export const useAppStore = create<AppState>((set, get) => {
       const alarm = createAlarm(newId(), now(), { maxVolume: Math.min(0.7, get().settings.globalMaxVolume) });
       // Never default to a method the device can't satisfy.
       return checkDismissable(alarm, caps).ok ? alarm : { ...alarm, dismissMethod: 'math' };
+    },
+
+    async scheduleTestAlarm(delayMs) {
+      const { native, now } = getDeps();
+      const { settings } = get();
+      const base = get().newAlarm();
+      const at = new Date(now() + delayMs);
+      const test: Alarm = { ...base, id: 'test-alarm', label: 'Test alarm', hour: at.getHours(), minute: at.getMinutes(), stepGoal: 20 };
+      return native.scheduleTestAlarm(specFor(test, settings), ringConfig(settings), delayMs);
     },
 
     async saveAlarm(alarm) {

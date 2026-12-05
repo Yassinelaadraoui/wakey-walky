@@ -54,6 +54,34 @@ class WalkUpModule : Module() {
       }
     }
 
+    AsyncFunction("scheduleTestAlarm") { spec: Map<String, Any?>, config: Map<String, Any?>, delayMs: Double ->
+      AlarmStore(context).saveConfig(JSONObject(config))
+      val s = AlarmScheduler(context).scheduleTest(AlarmSpec.fromJson(JSONObject(spec)), delayMs.toLong())
+      DiagLog.i(context, "test alarm scheduled in ${delayMs.toLong() / 1000}s (exact=${s.exact})")
+      s.nextFireAt.toDouble()
+    }
+
+    AsyncFunction("getDiagnostics") {
+      val sched = AlarmScheduler(context)
+      val am = context.service<android.app.AlarmManager>()
+      val next = am.nextAlarmClock
+      val pm = context.service<PowerManager>()
+      val nm = context.service<NotificationManager>()
+      buildString {
+        appendLine("device: ${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
+        appendLine("exact alarms allowed: ${sched.canScheduleExact()}")
+        appendLine("next system alarm clock: ${next?.let { java.util.Date(it.triggerTime) } ?: "none"}")
+        appendLine("notifications enabled: ${nm.areNotificationsEnabled()}")
+        if (Build.VERSION.SDK_INT >= 34) appendLine("full-screen intents allowed: ${nm.canUseFullScreenIntent()}")
+        appendLine("battery optimization ignored: ${pm.isIgnoringBatteryOptimizations(context.packageName)}")
+        appendLine("native alarms: ${AlarmStore(context).alarms().joinToString { "${it.id.take(8)} ${it.hour}:${"%02d".format(it.minute)} days=${it.days}" }.ifEmpty { "none" }}")
+        appendLine("--- log ---")
+        append(DiagLog.read(context))
+      }
+    }
+
+    AsyncFunction("clearDiagnostics") { DiagLog.clear(context) }
+
     AsyncFunction("getActiveSession") {
       val snap = RingService.lastSnapshot ?: AlarmStore(context).session()?.state?.toJson(0.0)?.also {
         // Session persisted but service not running (e.g. killed): bring it back.
