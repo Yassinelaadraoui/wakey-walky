@@ -55,7 +55,7 @@ public enum NotificationScheduler {
     let pending = await center.pendingNotificationRequests()
     // Keep any chain belonging to an occurrence that is ringing right now; rebuild the rest.
     let ringing = await MainActor.run { RingController.shared.state.flatMap { $0.active ? $0.alarmId : nil } }
-    let removable = pending.map(\.identifier).filter { $0.hasPrefix("wu|") && !(ringing.map { r in $0.hasPrefix("wu|\(r)|") } ?? false) }
+    let removable = pending.map(\.identifier).filter { id in id.hasPrefix("wu|") && !(ringing.map { r in id.hasPrefix("wu|\(r)|") } ?? false) }
     center.removePendingNotificationRequests(withIdentifiers: removable)
     var budget = maxPending - (pending.count - removable.count)
 

@@ -20,6 +20,7 @@ const {
   withXcodeProject,
   withDangerousMod,
   withPodfileProperties,
+  withGradleProperties,
   IOSConfig,
 } = require('expo/config-plugins');
 
@@ -108,12 +109,27 @@ const withIntentsFile = (config) => {
   });
 };
 
+// Android 8.0 (API 26) is the floor: the native module uses API 26 alarm/notification APIs.
+const ANDROID_MIN_SDK = 26;
+const withAndroidMinSdk = (config) =>
+  withGradleProperties(config, (cfg) => {
+    const key = 'android.minSdkVersion';
+    const entry = cfg.modResults.find((p) => p.type === 'property' && p.key === key);
+    if (entry) {
+      if (Number(entry.value) < ANDROID_MIN_SDK) entry.value = String(ANDROID_MIN_SDK);
+    } else {
+      cfg.modResults.push({ type: 'property', key, value: String(ANDROID_MIN_SDK) });
+    }
+    return cfg;
+  });
+
 module.exports = function withWalkUp(config, props = {}) {
   const options = { criticalAlerts: Boolean(props.criticalAlerts) };
   config = withWalkUpInfoPlist(config);
   config = withWalkUpEntitlements(config, options);
   config = withDeploymentTarget(config);
   config = withIntentsFile(config);
+  config = withAndroidMinSdk(config);
   return config;
 };
 module.exports.INTENTS_SOURCE = INTENTS_SOURCE;
