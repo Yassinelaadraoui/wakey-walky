@@ -248,6 +248,32 @@ export const RECIPES = {
   war_bomb_boom_1: (rnd) => ({ loop: false, data: trimTail(reverb(explosion(rnd, { seconds: 3.5, close: true, sub: 42, cutoff: 2600 }), { wet: 0.3, tail: 1.5 })) }),
   war_bomb_boom_2: (rnd) => ({ loop: false, data: trimTail(reverb(explosion(rnd, { seconds: 3.8, close: true, sub: 36, cutoff: 3200 }), { wet: 0.32, tail: 1.5 })) }),
 
+  war_bomb_boom_3(rnd) {
+    // The big one: close impact, a second delayed blast, and a long ground rumble.
+    const out = buf(6.5);
+    mixInto(out, explosion(rnd, { seconds: 4.5, close: true, sub: 32, cutoff: 3800 }), 0, 1);
+    mixInto(out, explosion(rnd, { seconds: 3.5, close: false, sub: 40, cutoff: 1200 }), len(0.35), 0.7);
+    const rumble = env(biquad(noise(6.5, rnd, 'brown'), 'bandpass', 280, 0.7), (t) => Math.min(1, t / 0.3) * Math.exp(-t / 2.2));
+    mixInto(out, rumble, 0, 1.2);
+    return { loop: false, data: trimTail(reverb(drive(out, 1.6), { wet: 0.32, tail: 1.6 })) };
+  },
+
+  war_carpet_bomb_1: (rnd) => ({ loop: false, data: carpetBomb(rnd, 6, 0.42) }),
+  war_carpet_bomb_2: (rnd) => ({ loop: false, data: carpetBomb(rnd, 8, 0.33) }),
+
+  war_jet_flyby_1(rnd) {
+    const seconds = 4.5, peak = 2.0;
+    const prox = (t) => 1 / (1 + Math.pow((t - peak) / 0.7, 2)); // closest at `peak`
+    const roar = biquad(noise(seconds, rnd, 'pink'), 'lowpass', (t) => 900 + 5000 * prox(t), 0.8);
+    env(roar, (t) => 0.08 + prox(t));
+    // Turbine whine with Doppler: pitch drops as it passes overhead.
+    const whine = osc(seconds, (t) => 2600 * (1 + 0.12 * Math.tanh((peak - t) * 2.5)), { amp: (t) => 0.15 * prox(t) ** 1.5 });
+    const out = buf(seconds);
+    mixInto(out, roar, 0, 1);
+    mixInto(out, whine, 0, 1);
+    return { loop: false, data: fadeEdges(reverb(drive(out, 1.4), { wet: 0.25, tail: 0.5 }), 0.3, 0.4) };
+  },
+
   victory_chime(rnd) {
     const out = buf(2.6);
     [72, 76, 79, 84].forEach((n, i) => mixInto(out, bell(midi(n), 2.2 - i * 0.2, rnd, 0.5), len(i * 0.14), 0.5));
@@ -255,6 +281,19 @@ export const RECIPES = {
     return { loop: false, data: trimTail(reverb(out, { wet: 0.3 })) };
   },
 };
+
+/** A stick of bombs rolling across: distance goes far -> close -> far. */
+function carpetBomb(rnd, count, spacing) {
+  const out = buf(count * spacing + 3.5);
+  for (let k = 0; k < count; k++) {
+    const closeness = Math.sin(Math.PI * ((k + 0.5) / count)); // 0 far .. 1 close
+    const close = closeness > 0.6;
+    const e = explosion(rnd, { seconds: 2.2 + closeness, close, sub: 38 + rnd() * 20, cutoff: close ? 3000 : 1200 });
+    const at = k * spacing + (rnd() - 0.5) * 0.08;
+    mixInto(out, close ? e : biquad(e, 'lowpass', 1800), len(at), 0.45 + 0.55 * closeness);
+  }
+  return trimTail(reverb(drive(out, 1.5), { wet: 0.35, tail: 1.5 }));
+}
 
 function rooster(rnd, pitch) {
   // "cock-a-doodle-doo": four syllables, the last long and falling.

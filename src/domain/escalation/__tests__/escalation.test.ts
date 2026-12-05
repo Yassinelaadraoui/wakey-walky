@@ -80,7 +80,7 @@ describe('gain ramp', () => {
     const p = plan();
     expect(gainAt(p, 0)).toBeCloseTo(0.1);
     expect(gainAt(p, MIN)).toBeCloseTo(0.35);
-    expect(gainAt(p, 3 * MIN)).toBeCloseTo(0.85);
+    expect(gainAt(p, 3 * MIN)).toBeCloseTo(0.95);
     expect(gainAt(p, 4 * MIN)).toBeCloseTo(1);
     expect(gainAt(p, 30 * MIN)).toBeCloseTo(1);
   });

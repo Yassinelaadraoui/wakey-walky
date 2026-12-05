@@ -14,7 +14,7 @@ import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SR, len, mixInto, normalize, biquad, resample, fadeEdges, mulberry32, buf, loopProcess } from './dsp.mjs';
+import { SR, len, mixInto, normalize, biquad, resample, fadeEdges, mulberry32, buf, loopProcess, maximize } from './dsp.mjs';
 import { encodeCaf, encodeWav } from './encode.mjs';
 import { RECIPES } from './sounds.mjs';
 
@@ -42,7 +42,14 @@ function render(id) {
   const loop = raw.loop;
   // DC blocker / subsonic cut (25 Hz); circular for loops so the seam stays clean.
   const hp = (x) => biquad(x, 'highpass', 25, 0.707);
-  const data = loop ? loopProcess(raw.data, hp) : fadeEdges(hp(raw.data), 0, 0.01);
+  let data = loop ? loopProcess(raw.data, hp) : fadeEdges(hp(raw.data), 0, 0.01);
+  // War mode is pushed hard: a look-ahead limiter adds loudness without raising peaks.
+  // (The user's volume cap still applies on top, in the native engines.)
+  if (id.startsWith('war_') && id !== 'war_bomb_whistle') {
+    normalize(data, -1);
+    const lim = (x) => maximize(x, { driveDb: loop ? 6 : 9 });
+    data = loop ? loopProcess(data, lim) : lim(data);
+  }
   // Beds sit under the one-shots, so they get less headroom.
   normalize(data, loop ? -3 : -1);
   return { data, loop };
@@ -88,8 +95,11 @@ function stageMixes(s) {
   mixInto(war, tile(s.war_static_loop.data, T), 0, 0.12);
   [[1.5, 'war_explosion_far_1'], [4, 'war_mg_burst_2'], [6, 'war_explosion_close_1'], [9, 'war_ricochet_1'],
     [10, 'war_artillery_1'], [12.5, 'war_mg_burst_3'], [15, 'war_radio_shout_1'], [17, 'war_bomb_whistle'],
-    [19.2, 'war_bomb_boom_1'], [22, 'war_explosion_close_2'], [24, 'war_mg_burst_1'], [25.5, 'war_explosion_far_2']]
+    [19.2, 'war_bomb_boom_1'], [22, 'war_explosion_close_2'], [24, 'war_mg_burst_1'], [25.5, 'war_explosion_far_2'],
+    [0.5, 'war_jet_flyby_1'], [2.3, 'war_carpet_bomb_1'], [7.5, 'war_bomb_whistle'], [10.4, 'war_bomb_boom_3'],
+    [13.5, 'war_jet_flyby_1'], [15.5, 'war_carpet_bomb_2'], [21, 'war_bomb_boom_2'], [23.2, 'war_carpet_bomb_1']]
     .forEach(([t, id]) => at(war, id, t, 0.85));
+  const warLoud = maximize(normalize(war, -1), { driveDb: 11 });
 
   // AlarmKit's first alert: a 28 s ramp from gentle to alarmed (later re-arms use the stage files).
   const alarm = buf(T);
@@ -99,7 +109,7 @@ function stageMixes(s) {
     const fadeGentle = 1 - g2(i) * 0.8;
     alarm[i] = gentle[i] * (0.3 + 0.7 * g1(i)) * fadeGentle + annoyed[i] * g2(i) * (1 - g3(i) * 0.5) + alarmed[i] * g3(i);
   }
-  return { gentle, annoyed, alarmed, war, alarm };
+  return { gentle, annoyed, alarmed, war: warLoud, alarm };
 }
 
 function toCaf(x) {

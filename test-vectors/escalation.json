@@ -183,7 +183,7 @@
     {
      "id": "war",
      "gain": {
-      "from": 0.85,
+      "from": 0.95,
       "to": 1,
       "curve": "linear",
       "rampMs": 60000
@@ -191,12 +191,12 @@
      "beds": [
       {
        "sample": "war_airraid_loop",
-       "gain": 0.7,
+       "gain": 0.85,
        "pan": 0
       },
       {
        "sample": "war_rotor_loop",
-       "gain": 0.5,
+       "gain": 0.6,
        "pan": -0.3
       },
       {
@@ -334,9 +334,10 @@
       {
        "samples": [
         "war_bomb_boom_1",
-        "war_bomb_boom_2"
+        "war_bomb_boom_2",
+        "war_bomb_boom_3"
        ],
-       "ratePerMin": 2,
+       "ratePerMin": 4,
        "pan": [
         -0.6,
         0.6
@@ -349,9 +350,49 @@
         0.95,
         1
        ],
-       "minGapMs": 12000,
+       "minGapMs": 7000,
        "sequence": "bomb_drop",
        "near": true
+      },
+      {
+       "samples": [
+        "war_carpet_bomb_1",
+        "war_carpet_bomb_2"
+       ],
+       "ratePerMin": 2,
+       "pan": [
+        -0.8,
+        0.8
+       ],
+       "pitch": [
+        -2,
+        1
+       ],
+       "gain": [
+        0.9,
+        1
+       ],
+       "minGapMs": 15000,
+       "near": true
+      },
+      {
+       "samples": [
+        "war_jet_flyby_1"
+       ],
+       "ratePerMin": 1.5,
+       "pan": [
+        -1,
+        1
+       ],
+       "pitch": [
+        -1,
+        1
+       ],
+       "gain": [
+        0.7,
+        0.9
+       ],
+       "minGapMs": 15000
       }
      ],
      "haptics": {
@@ -418,19 +459,19 @@
    ],
    [
     180000,
-    0.595
+    0.665
    ],
    [
     195000,
-    0.62125
+    0.67375
    ],
    [
     210000,
-    0.6475
+    0.6825
    ],
    [
     225000,
-    0.67375
+    0.69125
    ],
    [
     240000,
@@ -787,6 +828,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 187361,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.479,
+    "pitch": 0,
+    "gain": 0.794,
+    "role": "whistle"
+   },
+   {
     "atMs": 187534,
     "stage": "war",
     "sample": "war_explosion_far_3",
@@ -830,6 +880,15 @@
     "pitch": -0.53,
     "gain": 0.52,
     "role": "oneshot"
+   },
+   {
+    "atMs": 190717,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": -0.479,
+    "pitch": -1.52,
+    "gain": 0.993,
+    "role": "boom"
    },
    {
     "atMs": 191191,
@@ -877,15 +936,6 @@
     "role": "oneshot"
    },
    {
-    "atMs": 192813,
-    "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": -0.479,
-    "pitch": 0,
-    "gain": 0.794,
-    "role": "whistle"
-   },
-   {
     "atMs": 193151,
     "stage": "war",
     "sample": "war_radio_shout_1",
@@ -913,15 +963,6 @@
     "role": "oneshot"
    },
    {
-    "atMs": 196169,
-    "stage": "war",
-    "sample": "war_bomb_boom_2",
-    "pan": -0.479,
-    "pitch": -1.52,
-    "gain": 0.993,
-    "role": "boom"
-   },
-   {
     "atMs": 196182,
     "stage": "war",
     "sample": "war_explosion_far_1",
@@ -946,6 +987,15 @@
     "pan": 0.771,
     "pitch": 0,
     "gain": 0.936,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 199636,
+    "stage": "war",
+    "sample": "war_carpet_bomb_1",
+    "pan": -0.539,
+    "pitch": 0.26,
+    "gain": 0.947,
     "role": "oneshot"
    },
    {
@@ -985,6 +1035,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 203416,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.57,
+    "pitch": 0,
+    "gain": 0.794,
+    "role": "whistle"
+   },
+   {
     "atMs": 205609,
     "stage": "war",
     "sample": "war_mg_burst_1",
@@ -1003,6 +1062,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 206927,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": -0.57,
+    "pitch": -0.32,
+    "gain": 0.992,
+    "role": "boom"
+   },
+   {
     "atMs": 207488,
     "stage": "war",
     "sample": "war_mg_burst_1",
@@ -1018,6 +1086,15 @@
     "pan": -0.008,
     "pitch": 0.8,
     "gain": 0.648,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 209802,
+    "stage": "war",
+    "sample": "war_jet_flyby_1",
+    "pan": 0.802,
+    "pitch": 0.36,
+    "gain": 0.721,
     "role": "oneshot"
    },
    {
@@ -1066,6 +1143,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 217674,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.288,
+    "pitch": 0,
+    "gain": 0.777,
+    "role": "whistle"
+   },
+   {
     "atMs": 219407,
     "stage": "war",
     "sample": "war_explosion_close_3",
@@ -1102,6 +1188,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 221061,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": 0.288,
+    "pitch": -1.87,
+    "gain": 0.971,
+    "role": "boom"
+   },
+   {
     "atMs": 223622,
     "stage": "war",
     "sample": "war_mg_burst_1",
@@ -1118,15 +1213,6 @@
     "pitch": -1.85,
     "gain": 0.454,
     "role": "oneshot"
-   },
-   {
-    "atMs": 224567,
-    "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": -0.57,
-    "pitch": 0,
-    "gain": 0.794,
-    "role": "whistle"
    },
    {
     "atMs": 224803,
@@ -1165,13 +1251,13 @@
     "role": "oneshot"
    },
    {
-    "atMs": 228078,
+    "atMs": 228814,
     "stage": "war",
-    "sample": "war_bomb_boom_1",
-    "pan": -0.57,
-    "pitch": -0.32,
-    "gain": 0.992,
-    "role": "boom"
+    "sample": "war_jet_flyby_1",
+    "pan": 0.301,
+    "pitch": 0.06,
+    "gain": 0.725,
+    "role": "oneshot"
    },
    {
     "atMs": 229161,
@@ -1201,6 +1287,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 231751,
+    "stage": "war",
+    "sample": "war_carpet_bomb_2",
+    "pan": 0.099,
+    "pitch": -0.13,
+    "gain": 0.917,
+    "role": "oneshot"
+   },
+   {
     "atMs": 232547,
     "stage": "war",
     "sample": "war_mg_burst_2",
@@ -1208,6 +1303,15 @@
     "pitch": -0.89,
     "gain": 0.733,
     "role": "oneshot"
+   },
+   {
+    "atMs": 232933,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.364,
+    "pitch": 0,
+    "gain": 0.791,
+    "role": "whistle"
    },
    {
     "atMs": 234585,
@@ -1255,6 +1359,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 236067,
+    "stage": "war",
+    "sample": "war_bomb_boom_3",
+    "pan": -0.364,
+    "pitch": -1.78,
+    "gain": 0.989,
+    "role": "boom"
+   },
+   {
     "atMs": 236199,
     "stage": "war",
     "sample": "war_mg_burst_3",
@@ -1291,6 +1404,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 241429,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.552,
+    "pitch": 0,
+    "gain": 0.785,
+    "role": "whistle"
+   },
+   {
     "atMs": 242542,
     "stage": "war",
     "sample": "war_artillery_1",
@@ -1325,6 +1447,15 @@
     "pitch": -2.88,
     "gain": 0.581,
     "role": "oneshot"
+   },
+   {
+    "atMs": 244408,
+    "stage": "war",
+    "sample": "war_bomb_boom_3",
+    "pan": 0.552,
+    "pitch": -0.29,
+    "gain": 0.981,
+    "role": "boom"
    },
    {
     "atMs": 244716,
@@ -1372,12 +1503,12 @@
     "role": "oneshot"
    },
    {
-    "atMs": 251050,
+    "atMs": 251034,
     "stage": "war",
     "sample": "war_bomb_whistle",
-    "pan": 0.288,
+    "pan": -0.116,
     "pitch": 0,
-    "gain": 0.777,
+    "gain": 0.782,
     "role": "whistle"
    },
    {
@@ -1408,13 +1539,31 @@
     "role": "oneshot"
    },
    {
-    "atMs": 254437,
+    "atMs": 252278,
     "stage": "war",
-    "sample": "war_bomb_boom_2",
-    "pan": 0.288,
-    "pitch": -1.87,
-    "gain": 0.971,
+    "sample": "war_carpet_bomb_1",
+    "pan": -0.235,
+    "pitch": -1.83,
+    "gain": 0.91,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 254325,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": -0.116,
+    "pitch": -1.45,
+    "gain": 0.977,
     "role": "boom"
+   },
+   {
+    "atMs": 256197,
+    "stage": "war",
+    "sample": "war_jet_flyby_1",
+    "pan": -0.205,
+    "pitch": 0.49,
+    "gain": 0.779,
+    "role": "oneshot"
    },
    {
     "atMs": 256436,
@@ -1480,6 +1629,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 260446,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.167,
+    "pitch": 0,
+    "gain": 0.779,
+    "role": "whistle"
+   },
+   {
     "atMs": 261104,
     "stage": "war",
     "sample": "war_explosion_close_1",
@@ -1496,6 +1654,15 @@
     "pitch": 0.16,
     "gain": 0.815,
     "role": "oneshot"
+   },
+   {
+    "atMs": 263496,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": -0.167,
+    "pitch": -0.7,
+    "gain": 0.974,
+    "role": "boom"
    },
    {
     "atMs": 263654,
@@ -1516,6 +1683,24 @@
     "role": "oneshot"
    },
    {
+    "atMs": 267821,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.371,
+    "pitch": 0,
+    "gain": 0.786,
+    "role": "whistle"
+   },
+   {
+    "atMs": 269291,
+    "stage": "war",
+    "sample": "war_carpet_bomb_1",
+    "pan": 0.18,
+    "pitch": 0.83,
+    "gain": 0.924,
+    "role": "oneshot"
+   },
+   {
     "atMs": 270645,
     "stage": "war",
     "sample": "war_ricochet_3",
@@ -1523,6 +1708,15 @@
     "pitch": -0.05,
     "gain": 0.742,
     "role": "oneshot"
+   },
+   {
+    "atMs": 271027,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": -0.371,
+    "pitch": -1.85,
+    "gain": 0.983,
+    "role": "boom"
    },
    {
     "atMs": 271173,
@@ -1606,15 +1800,6 @@
     "role": "oneshot"
    },
    {
-    "atMs": 278484,
-    "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": -0.364,
-    "pitch": 0,
-    "gain": 0.791,
-    "role": "whistle"
-   },
-   {
     "atMs": 279463,
     "stage": "war",
     "sample": "war_radio_shout_1",
@@ -1640,15 +1825,6 @@
     "pitch": -2.79,
     "gain": 0.646,
     "role": "oneshot"
-   },
-   {
-    "atMs": 281618,
-    "stage": "war",
-    "sample": "war_bomb_boom_2",
-    "pan": -0.364,
-    "pitch": -1.78,
-    "gain": 0.989,
-    "role": "boom"
    },
    {
     "atMs": 282679,
@@ -1687,6 +1863,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 286668,
+    "stage": "war",
+    "sample": "war_jet_flyby_1",
+    "pan": -0.066,
+    "pitch": -0.96,
+    "gain": 0.864,
+    "role": "oneshot"
+   },
+   {
     "atMs": 286826,
     "stage": "war",
     "sample": "war_radio_shout_2",
@@ -1703,6 +1888,15 @@
     "pitch": 0.63,
     "gain": 0.708,
     "role": "oneshot"
+   },
+   {
+    "atMs": 287603,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.595,
+    "pitch": 0,
+    "gain": 0.766,
+    "role": "whistle"
    },
    {
     "atMs": 289946,
@@ -1723,6 +1917,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 290731,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": 0.595,
+    "pitch": -0.98,
+    "gain": 0.957,
+    "role": "boom"
+   },
+   {
     "atMs": 291861,
     "stage": "war",
     "sample": "war_ricochet_2",
@@ -1741,13 +1944,13 @@
     "role": "oneshot"
    },
    {
-    "atMs": 293106,
+    "atMs": 292458,
     "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": 0.552,
-    "pitch": 0,
-    "gain": 0.785,
-    "role": "whistle"
+    "sample": "war_carpet_bomb_1",
+    "pan": 0.623,
+    "pitch": -1.44,
+    "gain": 0.928,
+    "role": "oneshot"
    },
    {
     "atMs": 293527,
@@ -1786,13 +1989,13 @@
     "role": "oneshot"
    },
    {
-    "atMs": 296085,
+    "atMs": 295784,
     "stage": "war",
-    "sample": "war_bomb_boom_2",
-    "pan": 0.552,
-    "pitch": -0.29,
-    "gain": 0.981,
-    "role": "boom"
+    "sample": "war_bomb_whistle",
+    "pan": -0.242,
+    "pitch": 0,
+    "gain": 0.77,
+    "role": "whistle"
    },
    {
     "atMs": 296508,
@@ -1840,6 +2043,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 298920,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": -0.242,
+    "pitch": -0.19,
+    "gain": 0.963,
+    "role": "boom"
+   },
+   {
     "atMs": 301426,
     "stage": "war",
     "sample": "war_mg_burst_2",
@@ -1855,6 +2067,15 @@
     "pan": -0.01,
     "pitch": -0.74,
     "gain": 0.609,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 302080,
+    "stage": "war",
+    "sample": "war_jet_flyby_1",
+    "pan": -0.808,
+    "pitch": 0.16,
+    "gain": 0.885,
     "role": "oneshot"
    },
    {
@@ -1885,6 +2106,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 304872,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.211,
+    "pitch": 0,
+    "gain": 0.769,
+    "role": "whistle"
+   },
+   {
     "atMs": 305067,
     "stage": "war",
     "sample": "war_explosion_close_3",
@@ -1912,6 +2142,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 307737,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": 0.211,
+    "pitch": -0.08,
+    "gain": 0.961,
+    "role": "boom"
+   },
+   {
     "atMs": 307746,
     "stage": "war",
     "sample": "war_radio_shout_1",
@@ -1930,6 +2169,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 308794,
+    "stage": "war",
+    "sample": "war_carpet_bomb_2",
+    "pan": 0.078,
+    "pitch": -0.52,
+    "gain": 0.924,
+    "role": "oneshot"
+   },
+   {
     "atMs": 308963,
     "stage": "war",
     "sample": "war_artillery_2",
@@ -1937,15 +2185,6 @@
     "pitch": -2.8,
     "gain": 0.672,
     "role": "oneshot"
-   },
-   {
-    "atMs": 309527,
-    "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": -0.116,
-    "pitch": 0,
-    "gain": 0.782,
-    "role": "whistle"
    },
    {
     "atMs": 310956,
@@ -1993,15 +2232,6 @@
     "role": "oneshot"
    },
    {
-    "atMs": 312818,
-    "stage": "war",
-    "sample": "war_bomb_boom_1",
-    "pan": -0.116,
-    "pitch": -1.45,
-    "gain": 0.977,
-    "role": "boom"
-   },
-   {
     "atMs": 314198,
     "stage": "war",
     "sample": "war_mg_burst_1",
@@ -2047,6 +2277,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 317536,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.59,
+    "pitch": 0,
+    "gain": 0.767,
+    "role": "whistle"
+   },
+   {
     "atMs": 317566,
     "stage": "war",
     "sample": "war_explosion_far_3",
@@ -2072,6 +2311,15 @@
     "pitch": 1.23,
     "gain": 0.678,
     "role": "oneshot"
+   },
+   {
+    "atMs": 320372,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": 0.59,
+    "pitch": -0.76,
+    "gain": 0.959,
+    "role": "boom"
    },
    {
     "atMs": 322534,
@@ -2119,6 +2367,24 @@
     "role": "oneshot"
    },
    {
+    "atMs": 324794,
+    "stage": "war",
+    "sample": "war_jet_flyby_1",
+    "pan": 0.711,
+    "pitch": -0.18,
+    "gain": 0.781,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 324875,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.341,
+    "pitch": 0,
+    "gain": 0.786,
+    "role": "whistle"
+   },
+   {
     "atMs": 325019,
     "stage": "war",
     "sample": "war_ricochet_3",
@@ -2146,15 +2412,6 @@
     "role": "oneshot"
    },
    {
-    "atMs": 325747,
-    "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": -0.167,
-    "pitch": 0,
-    "gain": 0.779,
-    "role": "whistle"
-   },
-   {
     "atMs": 327406,
     "stage": "war",
     "sample": "war_explosion_far_2",
@@ -2162,6 +2419,15 @@
     "pitch": -2.39,
     "gain": 0.602,
     "role": "oneshot"
+   },
+   {
+    "atMs": 327686,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": -0.341,
+    "pitch": -1.89,
+    "gain": 0.983,
+    "role": "boom"
    },
    {
     "atMs": 328075,
@@ -2180,15 +2446,6 @@
     "pitch": 2.45,
     "gain": 0.692,
     "role": "oneshot"
-   },
-   {
-    "atMs": 328797,
-    "stage": "war",
-    "sample": "war_bomb_boom_1",
-    "pan": -0.167,
-    "pitch": -0.7,
-    "gain": 0.974,
-    "role": "boom"
    },
    {
     "atMs": 328821,
@@ -2218,6 +2475,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 330534,
+    "stage": "war",
+    "sample": "war_carpet_bomb_2",
+    "pan": 0.303,
+    "pitch": -1.73,
+    "gain": 0.978,
+    "role": "oneshot"
+   },
+   {
     "atMs": 332793,
     "stage": "war",
     "sample": "war_mg_burst_1",
@@ -2234,6 +2500,15 @@
     "pitch": -2.21,
     "gain": 0.998,
     "role": "oneshot"
+   },
+   {
+    "atMs": 333337,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.195,
+    "pitch": 0,
+    "gain": 0.797,
+    "role": "whistle"
    },
    {
     "atMs": 333465,
@@ -2281,6 +2556,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 336621,
+    "stage": "war",
+    "sample": "war_bomb_boom_3",
+    "pan": 0.195,
+    "pitch": -1.3,
+    "gain": 0.996,
+    "role": "boom"
+   },
+   {
     "atMs": 337932,
     "stage": "war",
     "sample": "war_radio_shout_2",
@@ -2297,15 +2581,6 @@
     "pitch": -0.34,
     "gain": 0.756,
     "role": "oneshot"
-   },
-   {
-    "atMs": 338454,
-    "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": -0.371,
-    "pitch": 0,
-    "gain": 0.786,
-    "role": "whistle"
    },
    {
     "atMs": 338468,
@@ -2326,13 +2601,13 @@
     "role": "oneshot"
    },
    {
-    "atMs": 341660,
+    "atMs": 340426,
     "stage": "war",
-    "sample": "war_bomb_boom_1",
-    "pan": -0.371,
-    "pitch": -1.85,
-    "gain": 0.983,
-    "role": "boom"
+    "sample": "war_bomb_whistle",
+    "pan": -0.428,
+    "pitch": 0,
+    "gain": 0.797,
+    "role": "whistle"
    },
    {
     "atMs": 341956,
@@ -2342,6 +2617,15 @@
     "pitch": -2.99,
     "gain": 0.82,
     "role": "oneshot"
+   },
+   {
+    "atMs": 343568,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": -0.428,
+    "pitch": -0.31,
+    "gain": 0.996,
+    "role": "boom"
    },
    {
     "atMs": 343841,
@@ -2368,6 +2652,15 @@
     "pan": -0.807,
     "pitch": -0.77,
     "gain": 0.886,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 345881,
+    "stage": "war",
+    "sample": "war_carpet_bomb_2",
+    "pan": 0.529,
+    "pitch": 0.33,
+    "gain": 0.976,
     "role": "oneshot"
    },
    {
@@ -2407,6 +2700,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 349359,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.386,
+    "pitch": 0,
+    "gain": 0.764,
+    "role": "whistle"
+   },
+   {
     "atMs": 350410,
     "stage": "war",
     "sample": "war_artillery_1",
@@ -2432,6 +2734,15 @@
     "pitch": 0.92,
     "gain": 0.86,
     "role": "oneshot"
+   },
+   {
+    "atMs": 352281,
+    "stage": "war",
+    "sample": "war_bomb_boom_3",
+    "pan": -0.386,
+    "pitch": -0.25,
+    "gain": 0.955,
+    "role": "boom"
    },
    {
     "atMs": 352659,
@@ -2461,6 +2772,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 354379,
+    "stage": "war",
+    "sample": "war_jet_flyby_1",
+    "pan": 0.982,
+    "pitch": 0.12,
+    "gain": 0.799,
+    "role": "oneshot"
+   },
+   {
     "atMs": 355226,
     "stage": "war",
     "sample": "war_mg_burst_2",
@@ -2468,6 +2788,15 @@
     "pitch": 0.49,
     "gain": 0.775,
     "role": "oneshot"
+   },
+   {
+    "atMs": 356366,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.439,
+    "pitch": 0,
+    "gain": 0.786,
+    "role": "whistle"
    },
    {
     "atMs": 357255,
@@ -2495,6 +2824,15 @@
     "pitch": 0.5,
     "gain": 0.529,
     "role": "oneshot"
+   },
+   {
+    "atMs": 359435,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": 0.439,
+    "pitch": -1.48,
+    "gain": 0.983,
+    "role": "boom"
    },
    {
     "atMs": 359542,
@@ -2691,7 +3029,7 @@
     {
      "id": "war",
      "gain": {
-      "from": 0.85,
+      "from": 0.95,
       "to": 1,
       "curve": "linear",
       "rampMs": 60000
@@ -2699,12 +3037,12 @@
      "beds": [
       {
        "sample": "war_airraid_loop",
-       "gain": 0.7,
+       "gain": 0.85,
        "pan": 0
       },
       {
        "sample": "war_rotor_loop",
-       "gain": 0.5,
+       "gain": 0.6,
        "pan": -0.3
       },
       {
@@ -2842,9 +3180,10 @@
       {
        "samples": [
         "war_bomb_boom_1",
-        "war_bomb_boom_2"
+        "war_bomb_boom_2",
+        "war_bomb_boom_3"
        ],
-       "ratePerMin": 2,
+       "ratePerMin": 4,
        "pan": [
         -0.6,
         0.6
@@ -2857,9 +3196,49 @@
         0.95,
         1
        ],
-       "minGapMs": 12000,
+       "minGapMs": 7000,
        "sequence": "bomb_drop",
        "near": true
+      },
+      {
+       "samples": [
+        "war_carpet_bomb_1",
+        "war_carpet_bomb_2"
+       ],
+       "ratePerMin": 2,
+       "pan": [
+        -0.8,
+        0.8
+       ],
+       "pitch": [
+        -2,
+        1
+       ],
+       "gain": [
+        0.9,
+        1
+       ],
+       "minGapMs": 15000,
+       "near": true
+      },
+      {
+       "samples": [
+        "war_jet_flyby_1"
+       ],
+       "ratePerMin": 1.5,
+       "pan": [
+        -1,
+        1
+       ],
+       "pitch": [
+        -1,
+        1
+       ],
+       "gain": [
+        0.7,
+        0.9
+       ],
+       "minGapMs": 15000
       }
      ],
      "haptics": {
@@ -2902,19 +3281,19 @@
    ],
    [
     90000,
-    0.85
+    0.95
    ],
    [
     105000,
-    0.8875
+    0.9625
    ],
    [
     120000,
-    0.925
+    0.975
    ],
    [
     135000,
-    0.9625
+    0.9875
    ],
    [
     150000,
@@ -3205,6 +3584,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 103653,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.202,
+    "pitch": 0,
+    "gain": 0.784,
+    "role": "whistle"
+   },
+   {
     "atMs": 104446,
     "stage": "war",
     "sample": "war_ricochet_2",
@@ -3230,6 +3618,15 @@
     "pitch": 0.28,
     "gain": 0.684,
     "role": "oneshot"
+   },
+   {
+    "atMs": 106527,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": -0.202,
+    "pitch": -1.47,
+    "gain": 0.98,
+    "role": "boom"
    },
    {
     "atMs": 107196,
@@ -3295,12 +3692,12 @@
     "role": "oneshot"
    },
    {
-    "atMs": 116969,
+    "atMs": 117784,
     "stage": "war",
     "sample": "war_bomb_whistle",
-    "pan": -0.202,
+    "pan": -0.188,
     "pitch": 0,
-    "gain": 0.784,
+    "gain": 0.778,
     "role": "whistle"
    },
    {
@@ -3313,13 +3710,13 @@
     "role": "oneshot"
    },
    {
-    "atMs": 119843,
+    "atMs": 119550,
     "stage": "war",
-    "sample": "war_bomb_boom_1",
-    "pan": -0.202,
-    "pitch": -1.47,
-    "gain": 0.98,
-    "role": "boom"
+    "sample": "war_jet_flyby_1",
+    "pan": -0.033,
+    "pitch": 0.1,
+    "gain": 0.823,
+    "role": "oneshot"
    },
    {
     "atMs": 120415,
@@ -3338,6 +3735,15 @@
     "pitch": 0.66,
     "gain": 0.705,
     "role": "oneshot"
+   },
+   {
+    "atMs": 120974,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": -0.188,
+    "pitch": -1.17,
+    "gain": 0.972,
+    "role": "boom"
    },
    {
     "atMs": 121671,
@@ -3448,6 +3854,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 136881,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.413,
+    "pitch": 0,
+    "gain": 0.767,
+    "role": "whistle"
+   },
+   {
     "atMs": 137272,
     "stage": "war",
     "sample": "war_ricochet_3",
@@ -3493,6 +3908,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 140014,
+    "stage": "war",
+    "sample": "war_bomb_boom_3",
+    "pan": -0.413,
+    "pitch": -1.04,
+    "gain": 0.959,
+    "role": "boom"
+   },
+   {
     "atMs": 140316,
     "stage": "war",
     "sample": "war_artillery_1",
@@ -3518,15 +3942,6 @@
     "pitch": -1.35,
     "gain": 0.642,
     "role": "oneshot"
-   },
-   {
-    "atMs": 143810,
-    "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": -0.188,
-    "pitch": 0,
-    "gain": 0.778,
-    "role": "whistle"
    },
    {
     "atMs": 144835,
@@ -3556,15 +3971,6 @@
     "role": "oneshot"
    },
    {
-    "atMs": 147000,
-    "stage": "war",
-    "sample": "war_bomb_boom_2",
-    "pan": -0.188,
-    "pitch": -1.17,
-    "gain": 0.972,
-    "role": "boom"
-   },
-   {
     "atMs": 147183,
     "stage": "war",
     "sample": "war_radio_shout_2",
@@ -3572,6 +3978,15 @@
     "pitch": -0.52,
     "gain": 0.66,
     "role": "oneshot"
+   },
+   {
+    "atMs": 148096,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.002,
+    "pitch": 0,
+    "gain": 0.79,
+    "role": "whistle"
    },
    {
     "atMs": 149312,
@@ -3592,6 +4007,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 150142,
+    "stage": "war",
+    "sample": "war_jet_flyby_1",
+    "pan": 0.016,
+    "pitch": -0.08,
+    "gain": 0.875,
+    "role": "oneshot"
+   },
+   {
     "atMs": 150197,
     "stage": "war",
     "sample": "war_mg_burst_3",
@@ -3599,6 +4023,15 @@
     "pitch": 0.68,
     "gain": 0.751,
     "role": "oneshot"
+   },
+   {
+    "atMs": 151353,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": -0.002,
+    "pitch": -1.02,
+    "gain": 0.988,
+    "role": "boom"
    },
    {
     "atMs": 152215,
@@ -3637,6 +4070,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 155669,
+    "stage": "war",
+    "sample": "war_carpet_bomb_1",
+    "pan": 0.008,
+    "pitch": -1.69,
+    "gain": 0.998,
+    "role": "oneshot"
+   },
+   {
     "atMs": 156063,
     "stage": "war",
     "sample": "war_explosion_far_1",
@@ -3662,6 +4104,15 @@
     "pitch": 0.75,
     "gain": 0.894,
     "role": "oneshot"
+   },
+   {
+    "atMs": 157259,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.134,
+    "pitch": 0,
+    "gain": 0.773,
+    "role": "whistle"
    },
    {
     "atMs": 158403,
@@ -3698,6 +4149,15 @@
     "pitch": -0.55,
     "gain": 0.69,
     "role": "oneshot"
+   },
+   {
+    "atMs": 160827,
+    "stage": "war",
+    "sample": "war_bomb_boom_3",
+    "pan": 0.134,
+    "pitch": -0.13,
+    "gain": 0.966,
+    "role": "boom"
    },
    {
     "atMs": 161205,
@@ -3853,6 +4313,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 174504,
+    "stage": "war",
+    "sample": "war_carpet_bomb_1",
+    "pan": 0.318,
+    "pitch": -0.87,
+    "gain": 0.991,
+    "role": "oneshot"
+   },
+   {
     "atMs": 174639,
     "stage": "war",
     "sample": "war_ricochet_3",
@@ -3860,6 +4329,15 @@
     "pitch": 1.19,
     "gain": 0.678,
     "role": "oneshot"
+   },
+   {
+    "atMs": 174846,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.307,
+    "pitch": 0,
+    "gain": 0.782,
+    "role": "whistle"
    },
    {
     "atMs": 176371,
@@ -3889,6 +4367,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 177874,
+    "stage": "war",
+    "sample": "war_bomb_boom_3",
+    "pan": -0.307,
+    "pitch": -0.37,
+    "gain": 0.977,
+    "role": "boom"
+   },
+   {
     "atMs": 178488,
     "stage": "war",
     "sample": "war_explosion_close_3",
@@ -3905,15 +4392,6 @@
     "pitch": -0.58,
     "gain": 0.841,
     "role": "oneshot"
-   },
-   {
-    "atMs": 179289,
-    "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": -0.413,
-    "pitch": 0,
-    "gain": 0.767,
-    "role": "whistle"
    },
    {
     "atMs": 179863,
@@ -3934,13 +4412,13 @@
     "role": "oneshot"
    },
    {
-    "atMs": 182422,
+    "atMs": 182325,
     "stage": "war",
-    "sample": "war_bomb_boom_2",
-    "pan": -0.413,
-    "pitch": -1.04,
-    "gain": 0.959,
-    "role": "boom"
+    "sample": "war_bomb_whistle",
+    "pan": 0.007,
+    "pitch": 0,
+    "gain": 0.775,
+    "role": "whistle"
    },
    {
     "atMs": 183081,
@@ -3988,6 +4466,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 185678,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": 0.007,
+    "pitch": -0.83,
+    "gain": 0.969,
+    "role": "boom"
+   },
+   {
     "atMs": 186486,
     "stage": "war",
     "sample": "war_ricochet_3",
@@ -4012,6 +4499,15 @@
     "pan": -0.299,
     "pitch": 0.25,
     "gain": 0.601,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 189060,
+    "stage": "war",
+    "sample": "war_jet_flyby_1",
+    "pan": 0.293,
+    "pitch": -0.88,
+    "gain": 0.772,
     "role": "oneshot"
    },
    {
@@ -4049,6 +4545,15 @@
     "pitch": -0.98,
     "gain": 0.692,
     "role": "oneshot"
+   },
+   {
+    "atMs": 193069,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.224,
+    "pitch": 0,
+    "gain": 0.782,
+    "role": "whistle"
    },
    {
     "atMs": 193931,
@@ -4096,6 +4601,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 196568,
+    "stage": "war",
+    "sample": "war_bomb_boom_3",
+    "pan": 0.224,
+    "pitch": -0.24,
+    "gain": 0.978,
+    "role": "boom"
+   },
+   {
     "atMs": 198455,
     "stage": "war",
     "sample": "war_explosion_far_3",
@@ -4112,15 +4626,6 @@
     "pitch": 0.58,
     "gain": 0.864,
     "role": "oneshot"
-   },
-   {
-    "atMs": 198782,
-    "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": -0.002,
-    "pitch": 0,
-    "gain": 0.79,
-    "role": "whistle"
    },
    {
     "atMs": 200209,
@@ -4150,15 +4655,6 @@
     "role": "oneshot"
    },
    {
-    "atMs": 202039,
-    "stage": "war",
-    "sample": "war_bomb_boom_1",
-    "pan": -0.002,
-    "pitch": -1.02,
-    "gain": 0.988,
-    "role": "boom"
-   },
-   {
     "atMs": 202750,
     "stage": "war",
     "sample": "war_mg_burst_1",
@@ -4177,12 +4673,48 @@
     "role": "oneshot"
    },
    {
+    "atMs": 203584,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.061,
+    "pitch": 0,
+    "gain": 0.772,
+    "role": "whistle"
+   },
+   {
     "atMs": 204151,
     "stage": "war",
     "sample": "war_artillery_1",
     "pan": 0.014,
     "pitch": -2.67,
     "gain": 0.87,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 207099,
+    "stage": "war",
+    "sample": "war_bomb_boom_3",
+    "pan": -0.061,
+    "pitch": -0.54,
+    "gain": 0.965,
+    "role": "boom"
+   },
+   {
+    "atMs": 207205,
+    "stage": "war",
+    "sample": "war_jet_flyby_1",
+    "pan": 0.736,
+    "pitch": -0.31,
+    "gain": 0.765,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 207436,
+    "stage": "war",
+    "sample": "war_carpet_bomb_2",
+    "pan": -0.15,
+    "pitch": -0.69,
+    "gain": 0.979,
     "role": "oneshot"
    },
    {
@@ -4249,6 +4781,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 212411,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.086,
+    "pitch": 0,
+    "gain": 0.79,
+    "role": "whistle"
+   },
+   {
     "atMs": 213218,
     "stage": "war",
     "sample": "war_mg_burst_2",
@@ -4256,15 +4797,6 @@
     "pitch": -0.5,
     "gain": 0.725,
     "role": "oneshot"
-   },
-   {
-    "atMs": 214464,
-    "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": 0.134,
-    "pitch": 0,
-    "gain": 0.773,
-    "role": "whistle"
    },
    {
     "atMs": 214702,
@@ -4294,6 +4826,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 215860,
+    "stage": "war",
+    "sample": "war_bomb_boom_3",
+    "pan": 0.086,
+    "pitch": -1.11,
+    "gain": 0.987,
+    "role": "boom"
+   },
+   {
     "atMs": 217423,
     "stage": "war",
     "sample": "war_mg_burst_3",
@@ -4312,15 +4853,6 @@
     "role": "oneshot"
    },
    {
-    "atMs": 218032,
-    "stage": "war",
-    "sample": "war_bomb_boom_2",
-    "pan": 0.134,
-    "pitch": -0.13,
-    "gain": 0.966,
-    "role": "boom"
-   },
-   {
     "atMs": 218893,
     "stage": "war",
     "sample": "war_radio_shout_1",
@@ -4337,6 +4869,15 @@
     "pitch": -0.33,
     "gain": 0.939,
     "role": "oneshot"
+   },
+   {
+    "atMs": 219489,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.484,
+    "pitch": 0,
+    "gain": 0.796,
+    "role": "whistle"
    },
    {
     "atMs": 220506,
@@ -4375,6 +4916,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 222761,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": -0.484,
+    "pitch": -0.13,
+    "gain": 0.995,
+    "role": "boom"
+   },
+   {
     "atMs": 223587,
     "stage": "war",
     "sample": "war_mg_burst_3",
@@ -4390,6 +4940,15 @@
     "pan": -0.261,
     "pitch": -2.35,
     "gain": 0.588,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 224229,
+    "stage": "war",
+    "sample": "war_carpet_bomb_2",
+    "pan": -0.009,
+    "pitch": -0.14,
+    "gain": 0.948,
     "role": "oneshot"
    },
    {
@@ -4456,6 +5015,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 231453,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.434,
+    "pitch": 0,
+    "gain": 0.765,
+    "role": "whistle"
+   },
+   {
     "atMs": 231727,
     "stage": "war",
     "sample": "war_ricochet_1",
@@ -4490,6 +5058,15 @@
     "pitch": -1.39,
     "gain": 0.974,
     "role": "oneshot"
+   },
+   {
+    "atMs": 234837,
+    "stage": "war",
+    "sample": "war_bomb_boom_3",
+    "pan": -0.434,
+    "pitch": -0.27,
+    "gain": 0.956,
+    "role": "boom"
    },
    {
     "atMs": 235124,
@@ -4537,12 +5114,30 @@
     "role": "oneshot"
    },
    {
+    "atMs": 238654,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.386,
+    "pitch": 0,
+    "gain": 0.772,
+    "role": "whistle"
+   },
+   {
     "atMs": 239084,
     "stage": "war",
     "sample": "war_radio_shout_1",
     "pan": 0.204,
     "pitch": -0.19,
     "gain": 0.625,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 239341,
+    "stage": "war",
+    "sample": "war_jet_flyby_1",
+    "pan": 0.985,
+    "pitch": -0.21,
+    "gain": 0.829,
     "role": "oneshot"
    },
    {
@@ -4553,6 +5148,15 @@
     "pitch": -3.32,
     "gain": 0.539,
     "role": "oneshot"
+   },
+   {
+    "atMs": 241795,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": 0.386,
+    "pitch": -1.58,
+    "gain": 0.965,
+    "role": "boom"
    },
    {
     "atMs": 242924,
@@ -4571,15 +5175,6 @@
     "pitch": -0.93,
     "gain": 0.805,
     "role": "oneshot"
-   },
-   {
-    "atMs": 244422,
-    "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": -0.307,
-    "pitch": 0,
-    "gain": 0.782,
-    "role": "whistle"
    },
    {
     "atMs": 246041,
@@ -4609,6 +5204,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 247005,
+    "stage": "war",
+    "sample": "war_carpet_bomb_2",
+    "pan": -0.261,
+    "pitch": -1.18,
+    "gain": 0.979,
+    "role": "oneshot"
+   },
+   {
     "atMs": 247374,
     "stage": "war",
     "sample": "war_mg_burst_2",
@@ -4618,15 +5222,6 @@
     "role": "oneshot"
    },
    {
-    "atMs": 247450,
-    "stage": "war",
-    "sample": "war_bomb_boom_2",
-    "pan": -0.307,
-    "pitch": -0.37,
-    "gain": 0.977,
-    "role": "boom"
-   },
-   {
     "atMs": 247570,
     "stage": "war",
     "sample": "war_ricochet_2",
@@ -4634,6 +5229,15 @@
     "pitch": -0.97,
     "gain": 0.655,
     "role": "oneshot"
+   },
+   {
+    "atMs": 247591,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.579,
+    "pitch": 0,
+    "gain": 0.77,
+    "role": "whistle"
    },
    {
     "atMs": 249019,
@@ -4661,6 +5265,15 @@
     "pitch": -1.34,
     "gain": 0.621,
     "role": "oneshot"
+   },
+   {
+    "atMs": 250938,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": 0.579,
+    "pitch": -0.05,
+    "gain": 0.962,
+    "role": "boom"
    },
    {
     "atMs": 251768,
@@ -4726,13 +5339,13 @@
     "role": "oneshot"
    },
    {
-    "atMs": 257361,
+    "atMs": 257509,
     "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": 0.007,
-    "pitch": 0,
-    "gain": 0.775,
-    "role": "whistle"
+    "sample": "war_jet_flyby_1",
+    "pan": -0.989,
+    "pitch": -0.33,
+    "gain": 0.857,
+    "role": "oneshot"
    },
    {
     "atMs": 257624,
@@ -4769,15 +5382,6 @@
     "pitch": 1.53,
     "gain": 0.788,
     "role": "oneshot"
-   },
-   {
-    "atMs": 260714,
-    "stage": "war",
-    "sample": "war_bomb_boom_1",
-    "pan": 0.007,
-    "pitch": -0.83,
-    "gain": 0.969,
-    "role": "boom"
    },
    {
     "atMs": 261123,
@@ -4822,6 +5426,15 @@
     "pan": -0.307,
     "pitch": -0.69,
     "gain": 0.87,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 266820,
+    "stage": "war",
+    "sample": "war_carpet_bomb_2",
+    "pan": 0.358,
+    "pitch": 0.51,
+    "gain": 0.914,
     "role": "oneshot"
    },
    {
@@ -4888,6 +5501,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 272805,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.263,
+    "pitch": 0,
+    "gain": 0.786,
+    "role": "whistle"
+   },
+   {
     "atMs": 273196,
     "stage": "war",
     "sample": "war_artillery_2",
@@ -4924,6 +5546,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 275647,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": -0.263,
+    "pitch": -0.92,
+    "gain": 0.982,
+    "role": "boom"
+   },
+   {
     "atMs": 276112,
     "stage": "war",
     "sample": "war_explosion_far_2",
@@ -4942,13 +5573,13 @@
     "role": "oneshot"
    },
    {
-    "atMs": 277176,
+    "atMs": 278638,
     "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": 0.224,
-    "pitch": 0,
-    "gain": 0.782,
-    "role": "whistle"
+    "sample": "war_jet_flyby_1",
+    "pan": 0.703,
+    "pitch": -0.66,
+    "gain": 0.834,
+    "role": "oneshot"
    },
    {
     "atMs": 278643,
@@ -4987,13 +5618,13 @@
     "role": "oneshot"
    },
    {
-    "atMs": 280675,
+    "atMs": 280262,
     "stage": "war",
-    "sample": "war_bomb_boom_2",
-    "pan": 0.224,
-    "pitch": -0.24,
-    "gain": 0.978,
-    "role": "boom"
+    "sample": "war_bomb_whistle",
+    "pan": 0.597,
+    "pitch": 0,
+    "gain": 0.767,
+    "role": "whistle"
    },
    {
     "atMs": 282584,
@@ -5030,6 +5661,15 @@
     "pitch": 1.67,
     "gain": 0.675,
     "role": "oneshot"
+   },
+   {
+    "atMs": 283146,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": 0.597,
+    "pitch": -1.23,
+    "gain": 0.959,
+    "role": "boom"
    },
    {
     "atMs": 284996,
@@ -5077,6 +5717,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 287866,
+    "stage": "war",
+    "sample": "war_carpet_bomb_1",
+    "pan": 0.221,
+    "pitch": 0.35,
+    "gain": 0.949,
+    "role": "oneshot"
+   },
+   {
     "atMs": 289208,
     "stage": "war",
     "sample": "war_ricochet_3",
@@ -5113,6 +5762,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 291476,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.517,
+    "pitch": 0,
+    "gain": 0.78,
+    "role": "whistle"
+   },
+   {
     "atMs": 292574,
     "stage": "war",
     "sample": "war_mg_burst_1",
@@ -5120,6 +5778,15 @@
     "pitch": 0.19,
     "gain": 0.664,
     "role": "oneshot"
+   },
+   {
+    "atMs": 294353,
+    "stage": "war",
+    "sample": "war_bomb_boom_3",
+    "pan": -0.517,
+    "pitch": -1.84,
+    "gain": 0.975,
+    "role": "boom"
    },
    {
     "atMs": 294838,
@@ -5137,6 +5804,15 @@
     "pan": 0.817,
     "pitch": -0.83,
     "gain": 0.74,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 296005,
+    "stage": "war",
+    "sample": "war_jet_flyby_1",
+    "pan": 0.386,
+    "pitch": 0.92,
+    "gain": 0.798,
     "role": "oneshot"
    },
    {
@@ -5167,12 +5843,12 @@
     "role": "oneshot"
    },
    {
-    "atMs": 297225,
+    "atMs": 299563,
     "stage": "war",
     "sample": "war_bomb_whistle",
-    "pan": -0.061,
+    "pan": 0.091,
     "pitch": 0,
-    "gain": 0.772,
+    "gain": 0.795,
     "role": "whistle"
    },
    {
@@ -5203,15 +5879,6 @@
     "role": "oneshot"
    },
    {
-    "atMs": 300740,
-    "stage": "war",
-    "sample": "war_bomb_boom_2",
-    "pan": -0.061,
-    "pitch": -0.54,
-    "gain": 0.965,
-    "role": "boom"
-   },
-   {
     "atMs": 301153,
     "stage": "war",
     "sample": "war_explosion_far_1",
@@ -5228,6 +5895,15 @@
     "pitch": 0.15,
     "gain": 0.762,
     "role": "oneshot"
+   },
+   {
+    "atMs": 302782,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": 0.091,
+    "pitch": -0.55,
+    "gain": 0.994,
+    "role": "boom"
    },
    {
     "atMs": 303863,
@@ -5338,6 +6014,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 309533,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.315,
+    "pitch": 0,
+    "gain": 0.77,
+    "role": "whistle"
+   },
+   {
     "atMs": 310575,
     "stage": "war",
     "sample": "war_artillery_1",
@@ -5365,6 +6050,24 @@
     "role": "oneshot"
    },
    {
+    "atMs": 312352,
+    "stage": "war",
+    "sample": "war_carpet_bomb_2",
+    "pan": -0.503,
+    "pitch": -1.01,
+    "gain": 0.993,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 312483,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": 0.315,
+    "pitch": -0.97,
+    "gain": 0.962,
+    "role": "boom"
+   },
+   {
     "atMs": 313249,
     "stage": "war",
     "sample": "war_mg_burst_2",
@@ -5381,15 +6084,6 @@
     "pitch": -2.34,
     "gain": 0.404,
     "role": "oneshot"
-   },
-   {
-    "atMs": 313817,
-    "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": 0.086,
-    "pitch": 0,
-    "gain": 0.79,
-    "role": "whistle"
    },
    {
     "atMs": 314748,
@@ -5446,12 +6140,21 @@
     "role": "oneshot"
    },
    {
-    "atMs": 317266,
+    "atMs": 317041,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.551,
+    "pitch": 0,
+    "gain": 0.782,
+    "role": "whistle"
+   },
+   {
+    "atMs": 319842,
     "stage": "war",
     "sample": "war_bomb_boom_2",
-    "pan": 0.086,
-    "pitch": -1.11,
-    "gain": 0.987,
+    "pan": 0.551,
+    "pitch": -0.96,
+    "gain": 0.977,
     "role": "boom"
    },
    {
@@ -5518,6 +6221,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 325417,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.092,
+    "pitch": 0,
+    "gain": 0.776,
+    "role": "whistle"
+   },
+   {
     "atMs": 326001,
     "stage": "war",
     "sample": "war_explosion_far_3",
@@ -5525,15 +6237,6 @@
     "pitch": 0.88,
     "gain": 0.606,
     "role": "oneshot"
-   },
-   {
-    "atMs": 326028,
-    "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": -0.484,
-    "pitch": 0,
-    "gain": 0.796,
-    "role": "whistle"
    },
    {
     "atMs": 326481,
@@ -5572,12 +6275,12 @@
     "role": "oneshot"
    },
    {
-    "atMs": 329300,
+    "atMs": 328944,
     "stage": "war",
-    "sample": "war_bomb_boom_2",
-    "pan": -0.484,
-    "pitch": -0.13,
-    "gain": 0.995,
+    "sample": "war_bomb_boom_3",
+    "pan": 0.092,
+    "pitch": -0.14,
+    "gain": 0.97,
     "role": "boom"
    },
    {
@@ -5608,6 +6311,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 332449,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.456,
+    "pitch": 0,
+    "gain": 0.764,
+    "role": "whistle"
+   },
+   {
     "atMs": 332771,
     "stage": "war",
     "sample": "war_mg_burst_3",
@@ -5623,6 +6335,15 @@
     "pan": 0.73,
     "pitch": -1.71,
     "gain": 0.9,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 333195,
+    "stage": "war",
+    "sample": "war_jet_flyby_1",
+    "pan": -0.042,
+    "pitch": 0.11,
+    "gain": 0.756,
     "role": "oneshot"
    },
    {
@@ -5653,12 +6374,30 @@
     "role": "oneshot"
    },
    {
+    "atMs": 335769,
+    "stage": "war",
+    "sample": "war_bomb_boom_3",
+    "pan": -0.456,
+    "pitch": -1.41,
+    "gain": 0.955,
+    "role": "boom"
+   },
+   {
     "atMs": 336511,
     "stage": "war",
     "sample": "war_mg_burst_3",
     "pan": 0.367,
     "pitch": 0.23,
     "gain": 0.774,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 337157,
+    "stage": "war",
+    "sample": "war_carpet_bomb_1",
+    "pan": -0.691,
+    "pitch": 0.9,
+    "gain": 0.962,
     "role": "oneshot"
    },
    {
@@ -5698,6 +6437,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 340683,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.58,
+    "pitch": 0,
+    "gain": 0.778,
+    "role": "whistle"
+   },
+   {
     "atMs": 340800,
     "stage": "war",
     "sample": "war_explosion_far_2",
@@ -5714,6 +6462,15 @@
     "pitch": 1.14,
     "gain": 0.55,
     "role": "oneshot"
+   },
+   {
+    "atMs": 344030,
+    "stage": "war",
+    "sample": "war_bomb_boom_3",
+    "pan": 0.58,
+    "pitch": -1.06,
+    "gain": 0.973,
+    "role": "boom"
    },
    {
     "atMs": 344745,
@@ -5779,6 +6536,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 348771,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.038,
+    "pitch": 0,
+    "gain": 0.783,
+    "role": "whistle"
+   },
+   {
     "atMs": 349200,
     "stage": "war",
     "sample": "war_radio_shout_2",
@@ -5806,13 +6572,13 @@
     "role": "oneshot"
    },
    {
-    "atMs": 351263,
+    "atMs": 351852,
     "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": -0.434,
-    "pitch": 0,
-    "gain": 0.765,
-    "role": "whistle"
+    "sample": "war_bomb_boom_1",
+    "pan": 0.038,
+    "pitch": -0.18,
+    "gain": 0.979,
+    "role": "boom"
    },
    {
     "atMs": 352915,
@@ -5842,15 +6608,6 @@
     "role": "oneshot"
    },
    {
-    "atMs": 354647,
-    "stage": "war",
-    "sample": "war_bomb_boom_2",
-    "pan": -0.434,
-    "pitch": -0.27,
-    "gain": 0.956,
-    "role": "boom"
-   },
-   {
     "atMs": 354724,
     "stage": "war",
     "sample": "war_mg_burst_1",
@@ -5876,6 +6633,15 @@
     "pitch": 0.19,
     "gain": 0.684,
     "role": "oneshot"
+   },
+   {
+    "atMs": 357285,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.222,
+    "pitch": 0,
+    "gain": 0.79,
+    "role": "whistle"
    },
    {
     "atMs": 357591,
@@ -5908,7 +6674,7 @@
     {
      "id": "war",
      "gain": {
-      "from": 0.85,
+      "from": 0.95,
       "to": 1,
       "curve": "linear",
       "rampMs": 60000
@@ -5916,12 +6682,12 @@
      "beds": [
       {
        "sample": "war_airraid_loop",
-       "gain": 0.7,
+       "gain": 0.85,
        "pan": 0
       },
       {
        "sample": "war_rotor_loop",
-       "gain": 0.5,
+       "gain": 0.6,
        "pan": -0.3
       },
       {
@@ -6059,9 +6825,10 @@
       {
        "samples": [
         "war_bomb_boom_1",
-        "war_bomb_boom_2"
+        "war_bomb_boom_2",
+        "war_bomb_boom_3"
        ],
-       "ratePerMin": 2,
+       "ratePerMin": 4,
        "pan": [
         -0.6,
         0.6
@@ -6074,9 +6841,49 @@
         0.95,
         1
        ],
-       "minGapMs": 12000,
+       "minGapMs": 7000,
        "sequence": "bomb_drop",
        "near": true
+      },
+      {
+       "samples": [
+        "war_carpet_bomb_1",
+        "war_carpet_bomb_2"
+       ],
+       "ratePerMin": 2,
+       "pan": [
+        -0.8,
+        0.8
+       ],
+       "pitch": [
+        -2,
+        1
+       ],
+       "gain": [
+        0.9,
+        1
+       ],
+       "minGapMs": 15000,
+       "near": true
+      },
+      {
+       "samples": [
+        "war_jet_flyby_1"
+       ],
+       "ratePerMin": 1.5,
+       "pan": [
+        -1,
+        1
+       ],
+       "pitch": [
+        -1,
+        1
+       ],
+       "gain": [
+        0.7,
+        0.9
+       ],
+       "minGapMs": 15000
       }
      ],
      "haptics": {
@@ -6099,15 +6906,15 @@
    ],
    [
     15000,
-    0.71
+    0.77
    ],
    [
     30000,
-    0.74
+    0.78
    ],
    [
     45000,
-    0.77
+    0.79
    ],
    [
     60000,
@@ -6314,6 +7121,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 8246,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.399,
+    "pitch": 0,
+    "gain": 0.776,
+    "role": "whistle"
+   },
+   {
     "atMs": 9239,
     "stage": "war",
     "sample": "war_mg_burst_2",
@@ -6330,6 +7146,15 @@
     "pitch": -1.88,
     "gain": 0.565,
     "role": "oneshot"
+   },
+   {
+    "atMs": 11093,
+    "stage": "war",
+    "sample": "war_bomb_boom_3",
+    "pan": 0.399,
+    "pitch": -0.72,
+    "gain": 0.97,
+    "role": "boom"
    },
    {
     "atMs": 11584,
@@ -6359,15 +7184,6 @@
     "role": "oneshot"
    },
    {
-    "atMs": 14804,
-    "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": 0.399,
-    "pitch": 0,
-    "gain": 0.776,
-    "role": "whistle"
-   },
-   {
     "atMs": 14959,
     "stage": "war",
     "sample": "war_ricochet_1",
@@ -6375,15 +7191,6 @@
     "pitch": 0.62,
     "gain": 0.741,
     "role": "oneshot"
-   },
-   {
-    "atMs": 17651,
-    "stage": "war",
-    "sample": "war_bomb_boom_2",
-    "pan": 0.399,
-    "pitch": -0.72,
-    "gain": 0.97,
-    "role": "boom"
    },
    {
     "atMs": 17916,
@@ -6422,12 +7229,39 @@
     "role": "oneshot"
    },
    {
+    "atMs": 19331,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.502,
+    "pitch": 0,
+    "gain": 0.773,
+    "role": "whistle"
+   },
+   {
+    "atMs": 22196,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": 0.502,
+    "pitch": -1.96,
+    "gain": 0.966,
+    "role": "boom"
+   },
+   {
     "atMs": 22998,
     "stage": "war",
     "sample": "war_artillery_1",
     "pan": 0.176,
     "pitch": 0.32,
     "gain": 0.707,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 24353,
+    "stage": "war",
+    "sample": "war_carpet_bomb_2",
+    "pan": -0.282,
+    "pitch": -0.83,
+    "gain": 0.956,
     "role": "oneshot"
    },
    {
@@ -6476,6 +7310,24 @@
     "role": "oneshot"
    },
    {
+    "atMs": 28398,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.213,
+    "pitch": 0,
+    "gain": 0.79,
+    "role": "whistle"
+   },
+   {
+    "atMs": 29238,
+    "stage": "war",
+    "sample": "war_jet_flyby_1",
+    "pan": 0.113,
+    "pitch": -0.96,
+    "gain": 0.812,
+    "role": "oneshot"
+   },
+   {
     "atMs": 29987,
     "stage": "war",
     "sample": "war_ricochet_2",
@@ -6503,6 +7355,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 31819,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": -0.213,
+    "pitch": -1.37,
+    "gain": 0.987,
+    "role": "boom"
+   },
+   {
     "atMs": 32021,
     "stage": "war",
     "sample": "war_explosion_far_2",
@@ -6528,15 +7389,6 @@
     "pitch": 0.19,
     "gain": 0.618,
     "role": "oneshot"
-   },
-   {
-    "atMs": 35656,
-    "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": 0.502,
-    "pitch": 0,
-    "gain": 0.773,
-    "role": "whistle"
    },
    {
     "atMs": 35978,
@@ -6575,15 +7427,6 @@
     "role": "oneshot"
    },
    {
-    "atMs": 38521,
-    "stage": "war",
-    "sample": "war_bomb_boom_1",
-    "pan": 0.502,
-    "pitch": -1.96,
-    "gain": 0.966,
-    "role": "boom"
-   },
-   {
     "atMs": 39449,
     "stage": "war",
     "sample": "war_explosion_close_3",
@@ -6602,6 +7445,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 40049,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.447,
+    "pitch": 0,
+    "gain": 0.788,
+    "role": "whistle"
+   },
+   {
     "atMs": 40942,
     "stage": "war",
     "sample": "war_artillery_2",
@@ -6609,6 +7461,15 @@
     "pitch": 1.54,
     "gain": 0.837,
     "role": "oneshot"
+   },
+   {
+    "atMs": 43369,
+    "stage": "war",
+    "sample": "war_bomb_boom_3",
+    "pan": 0.447,
+    "pitch": -1.15,
+    "gain": 0.985,
+    "role": "boom"
    },
    {
     "atMs": 44016,
@@ -6647,6 +7508,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 49119,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.367,
+    "pitch": 0,
+    "gain": 0.773,
+    "role": "whistle"
+   },
+   {
     "atMs": 49183,
     "stage": "war",
     "sample": "war_mg_burst_1",
@@ -6656,13 +7526,22 @@
     "role": "oneshot"
    },
    {
-    "atMs": 51897,
+    "atMs": 52101,
     "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": -0.213,
-    "pitch": 0,
-    "gain": 0.79,
-    "role": "whistle"
+    "sample": "war_bomb_boom_2",
+    "pan": -0.367,
+    "pitch": -1.38,
+    "gain": 0.966,
+    "role": "boom"
+   },
+   {
+    "atMs": 53719,
+    "stage": "war",
+    "sample": "war_carpet_bomb_2",
+    "pan": -0.653,
+    "pitch": 0.08,
+    "gain": 0.972,
+    "role": "oneshot"
    },
    {
     "atMs": 53818,
@@ -6671,6 +7550,15 @@
     "pan": -0.44,
     "pitch": -1.53,
     "gain": 0.592,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 53853,
+    "stage": "war",
+    "sample": "war_jet_flyby_1",
+    "pan": 0.003,
+    "pitch": 0.36,
+    "gain": 0.857,
     "role": "oneshot"
    },
    {
@@ -6710,15 +7598,6 @@
     "role": "oneshot"
    },
    {
-    "atMs": 55318,
-    "stage": "war",
-    "sample": "war_bomb_boom_1",
-    "pan": -0.213,
-    "pitch": -1.37,
-    "gain": 0.987,
-    "role": "boom"
-   },
-   {
     "atMs": 56615,
     "stage": "war",
     "sample": "war_mg_burst_3",
@@ -6735,6 +7614,15 @@
     "pitch": -0.76,
     "gain": 0.793,
     "role": "oneshot"
+   },
+   {
+    "atMs": 57637,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.173,
+    "pitch": 0,
+    "gain": 0.769,
+    "role": "whistle"
    },
    {
     "atMs": 58487,
@@ -6762,6 +7650,15 @@
     "pitch": 0.97,
     "gain": 0.517,
     "role": "oneshot"
+   },
+   {
+    "atMs": 60502,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": -0.173,
+    "pitch": -0.3,
+    "gain": 0.961,
+    "role": "boom"
    },
    {
     "atMs": 61110,
@@ -6818,6 +7715,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 66990,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.022,
+    "pitch": 0,
+    "gain": 0.768,
+    "role": "whistle"
+   },
+   {
     "atMs": 67077,
     "stage": "war",
     "sample": "war_explosion_close_3",
@@ -6843,6 +7749,15 @@
     "pitch": -1.07,
     "gain": 0.777,
     "role": "oneshot"
+   },
+   {
+    "atMs": 70026,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": 0.022,
+    "pitch": -0.44,
+    "gain": 0.96,
+    "role": "boom"
    },
    {
     "atMs": 70140,
@@ -6881,15 +7796,6 @@
     "role": "oneshot"
    },
    {
-    "atMs": 73084,
-    "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": 0.447,
-    "pitch": 0,
-    "gain": 0.788,
-    "role": "whistle"
-   },
-   {
     "atMs": 73714,
     "stage": "war",
     "sample": "war_mg_burst_3",
@@ -6917,15 +7823,6 @@
     "role": "oneshot"
    },
    {
-    "atMs": 76404,
-    "stage": "war",
-    "sample": "war_bomb_boom_2",
-    "pan": 0.447,
-    "pitch": -1.15,
-    "gain": 0.985,
-    "role": "boom"
-   },
-   {
     "atMs": 77274,
     "stage": "war",
     "sample": "war_ricochet_1",
@@ -6941,6 +7838,15 @@
     "pan": -0.393,
     "pitch": -0.97,
     "gain": 0.626,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 77476,
+    "stage": "war",
+    "sample": "war_jet_flyby_1",
+    "pan": -0.12,
+    "pitch": 0.28,
+    "gain": 0.809,
     "role": "oneshot"
    },
    {
@@ -6980,6 +7886,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 80570,
+    "stage": "war",
+    "sample": "war_carpet_bomb_1",
+    "pan": -0.274,
+    "pitch": 0.68,
+    "gain": 0.969,
+    "role": "oneshot"
+   },
+   {
     "atMs": 80749,
     "stage": "war",
     "sample": "war_mg_burst_3",
@@ -6998,6 +7913,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 82841,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.325,
+    "pitch": 0,
+    "gain": 0.798,
+    "role": "whistle"
+   },
+   {
     "atMs": 83240,
     "stage": "war",
     "sample": "war_mg_burst_3",
@@ -7014,6 +7938,15 @@
     "pitch": -0.51,
     "gain": 0.956,
     "role": "oneshot"
+   },
+   {
+    "atMs": 86349,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": -0.325,
+    "pitch": -0.05,
+    "gain": 0.998,
+    "role": "boom"
    },
    {
     "atMs": 86594,
@@ -7043,12 +7976,12 @@
     "role": "oneshot"
    },
    {
-    "atMs": 88972,
+    "atMs": 91548,
     "stage": "war",
     "sample": "war_bomb_whistle",
-    "pan": -0.367,
+    "pan": 0.222,
     "pitch": 0,
-    "gain": 0.773,
+    "gain": 0.798,
     "role": "whistle"
    },
    {
@@ -7061,13 +7994,13 @@
     "role": "oneshot"
    },
    {
-    "atMs": 91954,
+    "atMs": 92730,
     "stage": "war",
-    "sample": "war_bomb_boom_2",
-    "pan": -0.367,
-    "pitch": -1.38,
-    "gain": 0.966,
-    "role": "boom"
+    "sample": "war_jet_flyby_1",
+    "pan": 0.797,
+    "pitch": 0.68,
+    "gain": 0.729,
+    "role": "oneshot"
    },
    {
     "atMs": 94258,
@@ -7077,6 +8010,15 @@
     "pitch": -1.79,
     "gain": 0.807,
     "role": "oneshot"
+   },
+   {
+    "atMs": 94688,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": 0.222,
+    "pitch": -1.94,
+    "gain": 0.997,
+    "role": "boom"
    },
    {
     "atMs": 95428,
@@ -7121,6 +8063,15 @@
     "pan": 0.758,
     "pitch": -2.63,
     "gain": 0.695,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 98791,
+    "stage": "war",
+    "sample": "war_carpet_bomb_1",
+    "pan": -0.682,
+    "pitch": -1.97,
+    "gain": 0.966,
     "role": "oneshot"
    },
    {
@@ -7169,12 +8120,12 @@
     "role": "oneshot"
    },
    {
-    "atMs": 103723,
+    "atMs": 103705,
     "stage": "war",
     "sample": "war_bomb_whistle",
-    "pan": -0.173,
+    "pan": -0.581,
     "pitch": 0,
-    "gain": 0.769,
+    "gain": 0.795,
     "role": "whistle"
    },
    {
@@ -7205,12 +8156,12 @@
     "role": "oneshot"
    },
    {
-    "atMs": 106588,
+    "atMs": 106799,
     "stage": "war",
-    "sample": "war_bomb_boom_1",
-    "pan": -0.173,
-    "pitch": -0.3,
-    "gain": 0.961,
+    "sample": "war_bomb_boom_2",
+    "pan": -0.581,
+    "pitch": -0.32,
+    "gain": 0.994,
     "role": "boom"
    },
    {
@@ -7268,6 +8219,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 111755,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.057,
+    "pitch": 0,
+    "gain": 0.773,
+    "role": "whistle"
+   },
+   {
     "atMs": 111909,
     "stage": "war",
     "sample": "war_artillery_1",
@@ -7275,6 +8235,15 @@
     "pitch": -0.14,
     "gain": 0.842,
     "role": "oneshot"
+   },
+   {
+    "atMs": 114928,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": 0.057,
+    "pitch": -0.01,
+    "gain": 0.966,
+    "role": "boom"
    },
    {
     "atMs": 115300,
@@ -7340,6 +8309,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 118896,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.384,
+    "pitch": 0,
+    "gain": 0.775,
+    "role": "whistle"
+   },
+   {
     "atMs": 119790,
     "stage": "war",
     "sample": "war_mg_burst_1",
@@ -7347,15 +8325,6 @@
     "pitch": -0.15,
     "gain": 0.865,
     "role": "oneshot"
-   },
-   {
-    "atMs": 119855,
-    "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": 0.022,
-    "pitch": 0,
-    "gain": 0.768,
-    "role": "whistle"
    },
    {
     "atMs": 121102,
@@ -7385,6 +8354,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 121918,
+    "stage": "war",
+    "sample": "war_bomb_boom_3",
+    "pan": 0.384,
+    "pitch": -0.11,
+    "gain": 0.969,
+    "role": "boom"
+   },
+   {
     "atMs": 122598,
     "stage": "war",
     "sample": "war_ricochet_3",
@@ -7394,21 +8372,21 @@
     "role": "oneshot"
    },
    {
-    "atMs": 122891,
-    "stage": "war",
-    "sample": "war_bomb_boom_1",
-    "pan": 0.022,
-    "pitch": -0.44,
-    "gain": 0.96,
-    "role": "boom"
-   },
-   {
     "atMs": 123163,
     "stage": "war",
     "sample": "war_mg_burst_3",
     "pan": 0.673,
     "pitch": 0.06,
     "gain": 0.797,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 123391,
+    "stage": "war",
+    "sample": "war_carpet_bomb_2",
+    "pan": 0.739,
+    "pitch": -1.75,
+    "gain": 0.914,
     "role": "oneshot"
    },
    {
@@ -7448,6 +8426,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 128075,
+    "stage": "war",
+    "sample": "war_jet_flyby_1",
+    "pan": -0.508,
+    "pitch": 0.93,
+    "gain": 0.832,
+    "role": "oneshot"
+   },
+   {
     "atMs": 128773,
     "stage": "war",
     "sample": "war_explosion_far_2",
@@ -7473,6 +8460,15 @@
     "pitch": 0.88,
     "gain": 0.911,
     "role": "oneshot"
+   },
+   {
+    "atMs": 130687,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.299,
+    "pitch": 0,
+    "gain": 0.775,
+    "role": "whistle"
    },
    {
     "atMs": 130986,
@@ -7509,6 +8505,15 @@
     "pitch": -0.92,
     "gain": 0.563,
     "role": "oneshot"
+   },
+   {
+    "atMs": 133560,
+    "stage": "war",
+    "sample": "war_bomb_boom_3",
+    "pan": -0.299,
+    "pitch": -0.16,
+    "gain": 0.969,
+    "role": "boom"
    },
    {
     "atMs": 133716,
@@ -7601,12 +8606,30 @@
     "role": "oneshot"
    },
    {
+    "atMs": 144648,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.032,
+    "pitch": 0,
+    "gain": 0.782,
+    "role": "whistle"
+   },
+   {
     "atMs": 146428,
     "stage": "war",
     "sample": "war_ricochet_3",
     "pan": 0.933,
     "pitch": -0.52,
     "gain": 0.795,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 146474,
+    "stage": "war",
+    "sample": "war_carpet_bomb_2",
+    "pan": -0.272,
+    "pitch": -1.83,
+    "gain": 0.931,
     "role": "oneshot"
    },
    {
@@ -7619,15 +8642,6 @@
     "role": "oneshot"
    },
    {
-    "atMs": 146851,
-    "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": -0.325,
-    "pitch": 0,
-    "gain": 0.798,
-    "role": "whistle"
-   },
-   {
     "atMs": 147862,
     "stage": "war",
     "sample": "war_mg_burst_3",
@@ -7635,6 +8649,15 @@
     "pitch": 0.66,
     "gain": 0.948,
     "role": "oneshot"
+   },
+   {
+    "atMs": 147891,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": -0.032,
+    "pitch": -2,
+    "gain": 0.977,
+    "role": "boom"
    },
    {
     "atMs": 148489,
@@ -7653,15 +8676,6 @@
     "pitch": -2.94,
     "gain": 0.998,
     "role": "oneshot"
-   },
-   {
-    "atMs": 150359,
-    "stage": "war",
-    "sample": "war_bomb_boom_1",
-    "pan": -0.325,
-    "pitch": -0.05,
-    "gain": 0.998,
-    "role": "boom"
    },
    {
     "atMs": 150469,
@@ -7718,6 +8732,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 154672,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.144,
+    "pitch": 0,
+    "gain": 0.796,
+    "role": "whistle"
+   },
+   {
     "atMs": 155009,
     "stage": "war",
     "sample": "war_ricochet_1",
@@ -7754,12 +8777,30 @@
     "role": "oneshot"
    },
    {
+    "atMs": 158117,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": -0.144,
+    "pitch": -0.05,
+    "gain": 0.995,
+    "role": "boom"
+   },
+   {
     "atMs": 158695,
     "stage": "war",
     "sample": "war_ricochet_3",
     "pan": 0.556,
     "pitch": -0.51,
     "gain": 0.507,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 159048,
+    "stage": "war",
+    "sample": "war_jet_flyby_1",
+    "pan": 0.387,
+    "pitch": -0.47,
+    "gain": 0.825,
     "role": "oneshot"
    },
    {
@@ -7781,6 +8822,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 161759,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.051,
+    "pitch": 0,
+    "gain": 0.798,
+    "role": "whistle"
+   },
+   {
     "atMs": 161859,
     "stage": "war",
     "sample": "war_artillery_1",
@@ -7788,15 +8838,6 @@
     "pitch": -0.18,
     "gain": 0.838,
     "role": "oneshot"
-   },
-   {
-    "atMs": 162142,
-    "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": 0.222,
-    "pitch": 0,
-    "gain": 0.798,
-    "role": "whistle"
    },
    {
     "atMs": 162388,
@@ -7844,6 +8885,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 164883,
+    "stage": "war",
+    "sample": "war_bomb_boom_3",
+    "pan": 0.051,
+    "pitch": -0.94,
+    "gain": 0.997,
+    "role": "boom"
+   },
+   {
     "atMs": 164950,
     "stage": "war",
     "sample": "war_ricochet_3",
@@ -7851,15 +8901,6 @@
     "pitch": -2.55,
     "gain": 0.547,
     "role": "oneshot"
-   },
-   {
-    "atMs": 165282,
-    "stage": "war",
-    "sample": "war_bomb_boom_2",
-    "pan": 0.222,
-    "pitch": -1.94,
-    "gain": 0.997,
-    "role": "boom"
    },
    {
     "atMs": 165926,
@@ -7916,6 +8957,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 172808,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.36,
+    "pitch": 0,
+    "gain": 0.782,
+    "role": "whistle"
+   },
+   {
     "atMs": 172858,
     "stage": "war",
     "sample": "war_mg_burst_2",
@@ -7932,6 +8982,24 @@
     "pitch": -0.83,
     "gain": 0.672,
     "role": "oneshot"
+   },
+   {
+    "atMs": 173631,
+    "stage": "war",
+    "sample": "war_carpet_bomb_1",
+    "pan": -0.343,
+    "pitch": -0.42,
+    "gain": 0.952,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 175753,
+    "stage": "war",
+    "sample": "war_bomb_boom_3",
+    "pan": -0.36,
+    "pitch": -1.53,
+    "gain": 0.977,
+    "role": "boom"
    },
    {
     "atMs": 176692,
@@ -8006,6 +9074,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 180605,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.424,
+    "pitch": 0,
+    "gain": 0.766,
+    "role": "whistle"
+   },
+   {
     "atMs": 182217,
     "stage": "war",
     "sample": "war_mg_burst_3",
@@ -8033,6 +9110,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 183574,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": 0.424,
+    "pitch": -1.09,
+    "gain": 0.958,
+    "role": "boom"
+   },
+   {
     "atMs": 184156,
     "stage": "war",
     "sample": "war_ricochet_3",
@@ -8040,15 +9126,6 @@
     "pitch": -0.46,
     "gain": 0.509,
     "role": "oneshot"
-   },
-   {
-    "atMs": 184834,
-    "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": -0.581,
-    "pitch": 0,
-    "gain": 0.795,
-    "role": "whistle"
    },
    {
     "atMs": 187167,
@@ -8078,15 +9155,6 @@
     "role": "oneshot"
    },
    {
-    "atMs": 187928,
-    "stage": "war",
-    "sample": "war_bomb_boom_2",
-    "pan": -0.581,
-    "pitch": -0.32,
-    "gain": 0.994,
-    "role": "boom"
-   },
-   {
     "atMs": 188224,
     "stage": "war",
     "sample": "war_explosion_far_1",
@@ -8096,12 +9164,30 @@
     "role": "oneshot"
    },
    {
+    "atMs": 188940,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.254,
+    "pitch": 0,
+    "gain": 0.764,
+    "role": "whistle"
+   },
+   {
     "atMs": 189149,
     "stage": "war",
     "sample": "war_artillery_2",
     "pan": 0.883,
     "pitch": 1.4,
     "gain": 0.891,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 189154,
+    "stage": "war",
+    "sample": "war_carpet_bomb_2",
+    "pan": -0.373,
+    "pitch": 0.83,
+    "gain": 0.98,
     "role": "oneshot"
    },
    {
@@ -8121,6 +9207,15 @@
     "pitch": 0.28,
     "gain": 0.622,
     "role": "oneshot"
+   },
+   {
+    "atMs": 191954,
+    "stage": "war",
+    "sample": "war_bomb_boom_3",
+    "pan": 0.254,
+    "pitch": -0.2,
+    "gain": 0.955,
+    "role": "boom"
    },
    {
     "atMs": 192059,
@@ -8177,6 +9272,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 196661,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.594,
+    "pitch": 0,
+    "gain": 0.795,
+    "role": "whistle"
+   },
+   {
     "atMs": 197934,
     "stage": "war",
     "sample": "war_explosion_far_2",
@@ -8204,13 +9308,13 @@
     "role": "oneshot"
    },
    {
-    "atMs": 199252,
+    "atMs": 199472,
     "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": 0.057,
-    "pitch": 0,
-    "gain": 0.773,
-    "role": "whistle"
+    "sample": "war_bomb_boom_1",
+    "pan": 0.594,
+    "pitch": -0.9,
+    "gain": 0.994,
+    "role": "boom"
    },
    {
     "atMs": 200253,
@@ -8240,6 +9344,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 201873,
+    "stage": "war",
+    "sample": "war_jet_flyby_1",
+    "pan": -0.805,
+    "pitch": -0.63,
+    "gain": 0.794,
+    "role": "oneshot"
+   },
+   {
     "atMs": 201907,
     "stage": "war",
     "sample": "war_explosion_far_1",
@@ -8256,15 +9369,6 @@
     "pitch": -2.41,
     "gain": 0.531,
     "role": "oneshot"
-   },
-   {
-    "atMs": 202425,
-    "stage": "war",
-    "sample": "war_bomb_boom_1",
-    "pan": 0.057,
-    "pitch": -0.01,
-    "gain": 0.966,
-    "role": "boom"
    },
    {
     "atMs": 202996,
@@ -8292,6 +9396,24 @@
     "pitch": -0.72,
     "gain": 0.624,
     "role": "oneshot"
+   },
+   {
+    "atMs": 206531,
+    "stage": "war",
+    "sample": "war_carpet_bomb_1",
+    "pan": 0.385,
+    "pitch": -0.25,
+    "gain": 0.936,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 207175,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.101,
+    "pitch": 0,
+    "gain": 0.792,
+    "role": "whistle"
    },
    {
     "atMs": 207526,
@@ -8339,13 +9461,13 @@
     "role": "oneshot"
    },
    {
-    "atMs": 211600,
+    "atMs": 210088,
     "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": 0.384,
-    "pitch": 0,
-    "gain": 0.775,
-    "role": "whistle"
+    "sample": "war_bomb_boom_2",
+    "pan": 0.101,
+    "pitch": -0.44,
+    "gain": 0.99,
+    "role": "boom"
    },
    {
     "atMs": 211707,
@@ -8411,15 +9533,6 @@
     "role": "oneshot"
    },
    {
-    "atMs": 214622,
-    "stage": "war",
-    "sample": "war_bomb_boom_2",
-    "pan": 0.384,
-    "pitch": -0.11,
-    "gain": 0.969,
-    "role": "boom"
-   },
-   {
     "atMs": 215027,
     "stage": "war",
     "sample": "war_ricochet_2",
@@ -8427,6 +9540,15 @@
     "pitch": -0.55,
     "gain": 0.746,
     "role": "oneshot"
+   },
+   {
+    "atMs": 215260,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.197,
+    "pitch": 0,
+    "gain": 0.785,
+    "role": "whistle"
    },
    {
     "atMs": 215473,
@@ -8463,6 +9585,24 @@
     "pitch": 0.25,
     "gain": 0.632,
     "role": "oneshot"
+   },
+   {
+    "atMs": 218269,
+    "stage": "war",
+    "sample": "war_jet_flyby_1",
+    "pan": 0.447,
+    "pitch": -0.42,
+    "gain": 0.878,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 218557,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": 0.197,
+    "pitch": -0.41,
+    "gain": 0.981,
+    "role": "boom"
    },
    {
     "atMs": 218956,
@@ -8528,6 +9668,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 222724,
+    "stage": "war",
+    "sample": "war_carpet_bomb_2",
+    "pan": -0.107,
+    "pitch": -0.59,
+    "gain": 0.943,
+    "role": "oneshot"
+   },
+   {
     "atMs": 224053,
     "stage": "war",
     "sample": "war_ricochet_2",
@@ -8535,6 +9684,15 @@
     "pitch": 2.64,
     "gain": 0.651,
     "role": "oneshot"
+   },
+   {
+    "atMs": 224359,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.444,
+    "pitch": 0,
+    "gain": 0.795,
+    "role": "whistle"
    },
    {
     "atMs": 224846,
@@ -8571,6 +9729,15 @@
     "pitch": 1.35,
     "gain": 0.714,
     "role": "oneshot"
+   },
+   {
+    "atMs": 227821,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": -0.444,
+    "pitch": -0.83,
+    "gain": 0.994,
+    "role": "boom"
    },
    {
     "atMs": 228369,
@@ -8654,6 +9821,24 @@
     "role": "oneshot"
    },
    {
+    "atMs": 232871,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.289,
+    "pitch": 0,
+    "gain": 0.777,
+    "role": "whistle"
+   },
+   {
+    "atMs": 233297,
+    "stage": "war",
+    "sample": "war_jet_flyby_1",
+    "pan": -0.202,
+    "pitch": 0.61,
+    "gain": 0.78,
+    "role": "oneshot"
+   },
+   {
     "atMs": 233344,
     "stage": "war",
     "sample": "war_mg_burst_3",
@@ -8681,13 +9866,13 @@
     "role": "oneshot"
    },
    {
-    "atMs": 236248,
+    "atMs": 236378,
     "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": -0.299,
-    "pitch": 0,
-    "gain": 0.775,
-    "role": "whistle"
+    "sample": "war_bomb_boom_3",
+    "pan": -0.289,
+    "pitch": -0.1,
+    "gain": 0.971,
+    "role": "boom"
    },
    {
     "atMs": 237763,
@@ -8699,13 +9884,13 @@
     "role": "oneshot"
    },
    {
-    "atMs": 239121,
+    "atMs": 237925,
     "stage": "war",
-    "sample": "war_bomb_boom_2",
-    "pan": -0.299,
-    "pitch": -0.16,
-    "gain": 0.969,
-    "role": "boom"
+    "sample": "war_carpet_bomb_2",
+    "pan": 0.357,
+    "pitch": 0.5,
+    "gain": 0.939,
+    "role": "oneshot"
    },
    {
     "atMs": 241279,
@@ -8789,6 +9974,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 248333,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.381,
+    "pitch": 0,
+    "gain": 0.777,
+    "role": "whistle"
+   },
+   {
     "atMs": 248655,
     "stage": "war",
     "sample": "war_mg_burst_1",
@@ -8825,6 +10019,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 251438,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": -0.381,
+    "pitch": -0.03,
+    "gain": 0.971,
+    "role": "boom"
+   },
+   {
     "atMs": 251869,
     "stage": "war",
     "sample": "war_explosion_far_2",
@@ -8849,6 +10052,15 @@
     "pan": 0.114,
     "pitch": -3.06,
     "gain": 0.431,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 254092,
+    "stage": "war",
+    "sample": "war_carpet_bomb_1",
+    "pan": -0.18,
+    "pitch": -1.4,
+    "gain": 0.917,
     "role": "oneshot"
    },
    {
@@ -8877,6 +10089,15 @@
     "pitch": -0.18,
     "gain": 0.572,
     "role": "oneshot"
+   },
+   {
+    "atMs": 256468,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.286,
+    "pitch": 0,
+    "gain": 0.761,
+    "role": "whistle"
    },
    {
     "atMs": 256801,
@@ -8913,6 +10134,15 @@
     "pitch": 0.08,
     "gain": 0.547,
     "role": "oneshot"
+   },
+   {
+    "atMs": 259812,
+    "stage": "war",
+    "sample": "war_bomb_boom_3",
+    "pan": 0.286,
+    "pitch": -1.19,
+    "gain": 0.951,
+    "role": "boom"
    },
    {
     "atMs": 259999,
@@ -8958,6 +10188,24 @@
     "pitch": -0.81,
     "gain": 0.754,
     "role": "oneshot"
+   },
+   {
+    "atMs": 263687,
+    "stage": "war",
+    "sample": "war_jet_flyby_1",
+    "pan": 0.631,
+    "pitch": 0.68,
+    "gain": 0.787,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 263782,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.237,
+    "pitch": 0,
+    "gain": 0.793,
+    "role": "whistle"
    },
    {
     "atMs": 264231,
@@ -9032,13 +10280,13 @@
     "role": "oneshot"
    },
    {
-    "atMs": 266811,
+    "atMs": 267011,
     "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": -0.032,
-    "pitch": 0,
-    "gain": 0.782,
-    "role": "whistle"
+    "sample": "war_bomb_boom_3",
+    "pan": 0.237,
+    "pitch": -0.15,
+    "gain": 0.991,
+    "role": "boom"
    },
    {
     "atMs": 267361,
@@ -9077,6 +10325,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 269549,
+    "stage": "war",
+    "sample": "war_carpet_bomb_1",
+    "pan": -0.133,
+    "pitch": -0.01,
+    "gain": 0.95,
+    "role": "oneshot"
+   },
+   {
     "atMs": 269609,
     "stage": "war",
     "sample": "war_ricochet_2",
@@ -9104,15 +10361,6 @@
     "role": "oneshot"
    },
    {
-    "atMs": 270054,
-    "stage": "war",
-    "sample": "war_bomb_boom_1",
-    "pan": -0.032,
-    "pitch": -2,
-    "gain": 0.977,
-    "role": "boom"
-   },
-   {
     "atMs": 271002,
     "stage": "war",
     "sample": "war_explosion_close_3",
@@ -9120,6 +10368,15 @@
     "pitch": -1.64,
     "gain": 0.968,
     "role": "oneshot"
+   },
+   {
+    "atMs": 272049,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.583,
+    "pitch": 0,
+    "gain": 0.788,
+    "role": "whistle"
    },
    {
     "atMs": 273553,
@@ -9147,6 +10404,15 @@
     "pitch": -0.4,
     "gain": 0.652,
     "role": "oneshot"
+   },
+   {
+    "atMs": 275456,
+    "stage": "war",
+    "sample": "war_bomb_boom_3",
+    "pan": -0.583,
+    "pitch": -1.75,
+    "gain": 0.985,
+    "role": "boom"
    },
    {
     "atMs": 276139,
@@ -9212,6 +10478,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 281245,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.038,
+    "pitch": 0,
+    "gain": 0.774,
+    "role": "whistle"
+   },
+   {
     "atMs": 281958,
     "stage": "war",
     "sample": "war_ricochet_2",
@@ -9257,6 +10532,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 284838,
+    "stage": "war",
+    "sample": "war_bomb_boom_3",
+    "pan": -0.038,
+    "pitch": -1.66,
+    "gain": 0.968,
+    "role": "boom"
+   },
+   {
     "atMs": 286107,
     "stage": "war",
     "sample": "war_ricochet_1",
@@ -9293,21 +10577,21 @@
     "role": "oneshot"
    },
    {
-    "atMs": 286875,
-    "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": -0.144,
-    "pitch": 0,
-    "gain": 0.796,
-    "role": "whistle"
-   },
-   {
     "atMs": 286925,
     "stage": "war",
     "sample": "war_mg_burst_2",
     "pan": -0.984,
     "pitch": 0.14,
     "gain": 0.907,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 288159,
+    "stage": "war",
+    "sample": "war_carpet_bomb_2",
+    "pan": -0.365,
+    "pitch": -0.96,
+    "gain": 0.962,
     "role": "oneshot"
    },
    {
@@ -9347,13 +10631,13 @@
     "role": "oneshot"
    },
    {
-    "atMs": 290320,
+    "atMs": 290416,
     "stage": "war",
-    "sample": "war_bomb_boom_2",
-    "pan": -0.144,
-    "pitch": -0.05,
-    "gain": 0.995,
-    "role": "boom"
+    "sample": "war_bomb_whistle",
+    "pan": 0.333,
+    "pitch": 0,
+    "gain": 0.771,
+    "role": "whistle"
    },
    {
     "atMs": 290663,
@@ -9363,6 +10647,15 @@
     "pitch": 0.81,
     "gain": 0.729,
     "role": "oneshot"
+   },
+   {
+    "atMs": 293378,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": 0.333,
+    "pitch": -0.27,
+    "gain": 0.964,
+    "role": "boom"
    },
    {
     "atMs": 293857,
@@ -9401,6 +10694,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 297493,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.41,
+    "pitch": 0,
+    "gain": 0.787,
+    "role": "whistle"
+   },
+   {
     "atMs": 298149,
     "stage": "war",
     "sample": "war_explosion_far_3",
@@ -9419,15 +10721,6 @@
     "role": "oneshot"
    },
    {
-    "atMs": 299107,
-    "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": 0.051,
-    "pitch": 0,
-    "gain": 0.798,
-    "role": "whistle"
-   },
-   {
     "atMs": 299173,
     "stage": "war",
     "sample": "war_mg_burst_1",
@@ -9435,6 +10728,24 @@
     "pitch": -0.76,
     "gain": 0.83,
     "role": "oneshot"
+   },
+   {
+    "atMs": 300782,
+    "stage": "war",
+    "sample": "war_jet_flyby_1",
+    "pan": 0.985,
+    "pitch": 0.86,
+    "gain": 0.855,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 300811,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": 0.41,
+    "pitch": -1.42,
+    "gain": 0.984,
+    "role": "boom"
    },
    {
     "atMs": 301726,
@@ -9455,15 +10766,6 @@
     "role": "oneshot"
    },
    {
-    "atMs": 302231,
-    "stage": "war",
-    "sample": "war_bomb_boom_2",
-    "pan": 0.051,
-    "pitch": -0.94,
-    "gain": 0.997,
-    "role": "boom"
-   },
-   {
     "atMs": 303307,
     "stage": "war",
     "sample": "war_explosion_far_3",
@@ -9480,6 +10782,24 @@
     "pitch": -2.29,
     "gain": 0.573,
     "role": "oneshot"
+   },
+   {
+    "atMs": 304219,
+    "stage": "war",
+    "sample": "war_carpet_bomb_2",
+    "pan": 0.378,
+    "pitch": 0.48,
+    "gain": 0.938,
+    "role": "oneshot"
+   },
+   {
+    "atMs": 304760,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.196,
+    "pitch": 0,
+    "gain": 0.794,
+    "role": "whistle"
    },
    {
     "atMs": 305368,
@@ -9516,6 +10836,15 @@
     "pitch": -3.88,
     "gain": 0.444,
     "role": "oneshot"
+   },
+   {
+    "atMs": 307896,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": -0.196,
+    "pitch": -1.03,
+    "gain": 0.992,
+    "role": "boom"
    },
    {
     "atMs": 308095,
@@ -9599,6 +10928,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 317550,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": -0.395,
+    "pitch": 0,
+    "gain": 0.794,
+    "role": "whistle"
+   },
+   {
     "atMs": 317648,
     "stage": "war",
     "sample": "war_artillery_2",
@@ -9626,6 +10964,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 319464,
+    "stage": "war",
+    "sample": "war_carpet_bomb_2",
+    "pan": -0.356,
+    "pitch": -1.04,
+    "gain": 0.918,
+    "role": "oneshot"
+   },
+   {
     "atMs": 319571,
     "stage": "war",
     "sample": "war_mg_burst_3",
@@ -9644,6 +10991,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 321062,
+    "stage": "war",
+    "sample": "war_bomb_boom_2",
+    "pan": -0.395,
+    "pitch": -1.96,
+    "gain": 0.992,
+    "role": "boom"
+   },
+   {
     "atMs": 321125,
     "stage": "war",
     "sample": "war_explosion_far_1",
@@ -9651,15 +11007,6 @@
     "pitch": -3.46,
     "gain": 0.637,
     "role": "oneshot"
-   },
-   {
-    "atMs": 321904,
-    "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": -0.36,
-    "pitch": 0,
-    "gain": 0.782,
-    "role": "whistle"
    },
    {
     "atMs": 322253,
@@ -9689,13 +11036,13 @@
     "role": "oneshot"
    },
    {
-    "atMs": 324849,
+    "atMs": 323725,
     "stage": "war",
-    "sample": "war_bomb_boom_2",
-    "pan": -0.36,
-    "pitch": -1.53,
-    "gain": 0.977,
-    "role": "boom"
+    "sample": "war_jet_flyby_1",
+    "pan": -0.433,
+    "pitch": 0.13,
+    "gain": 0.891,
+    "role": "oneshot"
    },
    {
     "atMs": 325598,
@@ -9705,6 +11052,15 @@
     "pitch": -2.01,
     "gain": 0.927,
     "role": "oneshot"
+   },
+   {
+    "atMs": 325643,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0.012,
+    "pitch": 0,
+    "gain": 0.766,
+    "role": "whistle"
    },
    {
     "atMs": 326270,
@@ -9732,6 +11088,15 @@
     "pitch": -0.34,
     "gain": 0.637,
     "role": "oneshot"
+   },
+   {
+    "atMs": 329226,
+    "stage": "war",
+    "sample": "war_bomb_boom_3",
+    "pan": 0.012,
+    "pitch": -1.59,
+    "gain": 0.958,
+    "role": "boom"
    },
    {
     "atMs": 330292,
@@ -9770,6 +11135,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 333010,
+    "stage": "war",
+    "sample": "war_bomb_whistle",
+    "pan": 0,
+    "pitch": 0,
+    "gain": 0.769,
+    "role": "whistle"
+   },
+   {
     "atMs": 333042,
     "stage": "war",
     "sample": "war_ricochet_3",
@@ -9788,13 +11162,13 @@
     "role": "oneshot"
    },
    {
-    "atMs": 336029,
+    "atMs": 335755,
     "stage": "war",
-    "sample": "war_bomb_whistle",
-    "pan": 0.424,
-    "pitch": 0,
-    "gain": 0.766,
-    "role": "whistle"
+    "sample": "war_carpet_bomb_1",
+    "pan": -0.486,
+    "pitch": -0.81,
+    "gain": 0.962,
+    "role": "oneshot"
    },
    {
     "atMs": 336162,
@@ -9804,6 +11178,15 @@
     "pitch": -0.09,
     "gain": 0.852,
     "role": "oneshot"
+   },
+   {
+    "atMs": 336531,
+    "stage": "war",
+    "sample": "war_bomb_boom_1",
+    "pan": 0,
+    "pitch": -0.51,
+    "gain": 0.961,
+    "role": "boom"
    },
    {
     "atMs": 336885,
@@ -9831,15 +11214,6 @@
     "pitch": 2.09,
     "gain": 0.503,
     "role": "oneshot"
-   },
-   {
-    "atMs": 338998,
-    "stage": "war",
-    "sample": "war_bomb_boom_1",
-    "pan": 0.424,
-    "pitch": -1.09,
-    "gain": 0.958,
-    "role": "boom"
    },
    {
     "atMs": 339556,
@@ -9941,6 +11315,15 @@
     "role": "oneshot"
    },
    {
+    "atMs": 349585,
+    "stage": "war",
+    "sample": "war_jet_flyby_1",
+    "pan": -0.111,
+    "pitch": -0.05,
+    "gain": 0.712,
+    "role": "oneshot"
+   },
+   {
     "atMs": 349712,
     "stage": "war",
     "sample": "war_explosion_far_1",
@@ -9959,13 +11342,22 @@
     "role": "oneshot"
    },
    {
-    "atMs": 351589,
+    "atMs": 351717,
     "stage": "war",
     "sample": "war_bomb_whistle",
-    "pan": 0.254,
+    "pan": 0.293,
     "pitch": 0,
-    "gain": 0.764,
+    "gain": 0.78,
     "role": "whistle"
+   },
+   {
+    "atMs": 352249,
+    "stage": "war",
+    "sample": "war_carpet_bomb_2",
+    "pan": 0.031,
+    "pitch": -0.04,
+    "gain": 0.973,
+    "role": "oneshot"
    },
    {
     "atMs": 352585,
@@ -9995,12 +11387,12 @@
     "role": "oneshot"
    },
    {
-    "atMs": 354603,
+    "atMs": 354572,
     "stage": "war",
     "sample": "war_bomb_boom_2",
-    "pan": 0.254,
-    "pitch": -0.2,
-    "gain": 0.955,
+    "pan": 0.293,
+    "pitch": -1.9,
+    "gain": 0.975,
     "role": "boom"
    },
    {

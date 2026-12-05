@@ -81,97 +81,97 @@
     "war_airraid_loop": {
       "durationMs": 12000,
       "loop": true,
-      "sha256": "10786ab868289b11080c816306d3522e2e4a760b4df0784afed14935351b6648"
+      "sha256": "a3a95fd79ef8b1527fbc3ce3750ad35bb2f945d8a190f1a0b0dd3fb3f0c595cd"
     },
     "war_rotor_loop": {
       "durationMs": 4000,
       "loop": true,
-      "sha256": "17891e061baedf8a42bfc7b7c8f6c291a12dd68cfc55182d837c91325869333e"
+      "sha256": "4d158201611f4fcdd630729451519b3cb37f26790514927bb14180ca14730858"
     },
     "war_static_loop": {
       "durationMs": 6000,
       "loop": true,
-      "sha256": "1a975e2b0a55da417077a3cdc84967b361b197ba96d5f3168c19a7e7668a8b8b"
+      "sha256": "e6893462d391c9d14873efa12cadea273ad06632a3132cdff40e2610fd823d94"
     },
     "war_explosion_far_1": {
       "durationMs": 4174,
       "loop": false,
-      "sha256": "a7f9ed822cd936d60e8678bf4309bf3784a51fac4b6fa64120d1af570c8d7f4f"
+      "sha256": "569ae3425f84b2ac5d38d29647468313ae8cd4435875c0913b990cda6706a492"
     },
     "war_explosion_far_2": {
       "durationMs": 4592,
       "loop": false,
-      "sha256": "d416b2ff9df51d372651fb5fd2d0033b638c2bed46678e49a8c130fa497f7743"
+      "sha256": "638aa40348d26f01f7b599f981c84305477c1a361d1271f94dea639a731b5925"
     },
     "war_explosion_far_3": {
       "durationMs": 3600,
       "loop": false,
-      "sha256": "b23e59ab714532f03edb5029485181dc355b51be76a6b959d977baeab0d69346"
+      "sha256": "313a8e52912183e2a6f3b56ae1d11f330ca05a2638e848a688386cfcc9095004"
     },
     "war_explosion_close_1": {
       "durationMs": 3200,
       "loop": false,
-      "sha256": "fc0af4266512390f350583da6ca37822b03918fb774db07e265f1a51a2e1a38f"
+      "sha256": "5c2ae0a9551b47959b96bc39a3ba9d6b0fb6f317d36637c19887a0e36fa45402"
     },
     "war_explosion_close_2": {
       "durationMs": 3600,
       "loop": false,
-      "sha256": "49751aa2d507fd7e95b9abab0597c83b36ac5458a8fced840f8734f87b5c4f26"
+      "sha256": "447401d9b496f40ab45c9e222fbeb680e0f0b22db99da09d517f378f917ce246"
     },
     "war_explosion_close_3": {
       "durationMs": 3000,
       "loop": false,
-      "sha256": "446d2351ca23d893ffbbf86190789f41607a90a4e53533b8176909916bfdbe12"
+      "sha256": "a96cb8be1f17ce71b2159c0e385a67b40cc5d23b3f15dacc1bcc79ef12c9fb38"
     },
     "war_artillery_1": {
       "durationMs": 3634,
       "loop": false,
-      "sha256": "34851e3527145d32c8f1403fc8010c8bcc78088ca5d3c2348e1aa8604e55ff29"
+      "sha256": "fda3e8c5ea5307552d454d7da252103820b4ec037fb2ff07e2108f87fa560bbf"
     },
     "war_artillery_2": {
       "durationMs": 3572,
       "loop": false,
-      "sha256": "d51480c9f974534cc17622cbd5a7a5a44db788586b745ea40b8e80b1a9ec95cc"
+      "sha256": "b896c6a00bda28b53b2ceda4401259133219b6f002c3b6e44a0583f106ed5de2"
     },
     "war_mg_burst_1": {
       "durationMs": 1817,
       "loop": false,
-      "sha256": "a49793cea05dcc84296d88f205e16ec7b9ced9932ac05e5322d886d0f244c1a9"
+      "sha256": "468e2f279b773c12d02570ad0e7b1de4482a7791cc10b829f619955b8961dece"
     },
     "war_mg_burst_2": {
       "durationMs": 2233,
       "loop": false,
-      "sha256": "fcd8c3c2ecf94a9f11e66e21038204aba7ab9fadd05f3c97ccf875b58297f520"
+      "sha256": "7e69d4903f66788c5a310816d7ccbf725ef5969cf9341b4d2478771483c7efd0"
     },
     "war_mg_burst_3": {
       "durationMs": 2900,
       "loop": false,
-      "sha256": "df8bb988bab0b806bbc15ed7e48219b697cc63fdc1afc6afa305c3ad69f92e82"
+      "sha256": "f560853d494455566d9e94b4214d390555143c4ec06298268310863f7f669372"
     },
     "war_ricochet_1": {
       "durationMs": 850,
       "loop": false,
-      "sha256": "5dbf4cf5ce8e608e1f17ae0eec174e823410d2fdc6647219a2901c971c676f08"
+      "sha256": "1c85a53b66e6b3197a4b7e55df1d2099c4219650271f35f940ccc8a3e5e8a447"
     },
     "war_ricochet_2": {
       "durationMs": 1100,
       "loop": false,
-      "sha256": "846ab4c1673cbbb55a2886ef2052416ab31dae148b8dea2017cf969f3b63c1be"
+      "sha256": "ae4403927eb87451daeb782adbb2ac0439b2dd387ef4917638632fe73cf17991"
     },
     "war_ricochet_3": {
       "durationMs": 950,
       "loop": false,
-      "sha256": "93e17650d9cc5305946ac56a8c9c8bc5120800ef4acb48bd2dc787551fd4e84c"
+      "sha256": "a672a7531b083260f9e559a6197d51d7807c75731db29e4257736509a26025ac"
     },
     "war_radio_shout_1": {
       "durationMs": 1360,
       "loop": false,
-      "sha256": "af6139571a46c6597a6d251cc4dc7fe8cc059fb6e5acd66bf2add3efc028e956"
+      "sha256": "152b7262bcc0c667ad7acbdff16b3c027dd250c057f969f7f60d79ab16139231"
     },
     "war_radio_shout_2": {
       "durationMs": 1680,
       "loop": false,
-      "sha256": "b5d0b7c358ffa134f75db73d7bc693190715e07c3dd1296715b9bec1f0308340"
+      "sha256": "ffe7dcd52b0f0c2c896d8f2ccb1666f4104ccaa36506c7a81e75c93c388d175a"
     },
     "war_bomb_whistle": {
       "durationMs": 2200,
@@ -181,12 +181,32 @@
     "war_bomb_boom_1": {
       "durationMs": 4501,
       "loop": false,
-      "sha256": "a15adedfa14bd44ce36c828a9800deacb2bfebe4b1f2d4791e8b6a028cf1a7df"
+      "sha256": "df984d4d1820b6d80b0ffc6ea512f350d7611da1c72d99d42b8b80316cd02d3f"
     },
     "war_bomb_boom_2": {
       "durationMs": 4857,
       "loop": false,
-      "sha256": "3fc1852c214cfdc7e17e016b19ac841ae0ce7377ef0237dd5959875d42cfb4fa"
+      "sha256": "122f568b29c1d85061da86c3ab94d399f90f20e50fe693ba9014e54726432bb7"
+    },
+    "war_bomb_boom_3": {
+      "durationMs": 7574,
+      "loop": false,
+      "sha256": "f904bb69646d33b555aa3201ed54c3d0705800ab4767571964b16ff8beb148b9"
+    },
+    "war_carpet_bomb_1": {
+      "durationMs": 5769,
+      "loop": false,
+      "sha256": "482c6a3570cbf8fab92528e7168c95ea038cdd1deec16a99c1b12feb3e6aefff"
+    },
+    "war_carpet_bomb_2": {
+      "durationMs": 6018,
+      "loop": false,
+      "sha256": "424678564dc7cea289657a32a36910c1b7cb9ca6907a7fff2ae0693a922277fa"
+    },
+    "war_jet_flyby_1": {
+      "durationMs": 5000,
+      "loop": false,
+      "sha256": "713e74b5c73600b6ba4ce57ec06e143fc611e9364fd1cfbcc1d844e3903e5835"
     },
     "victory_chime": {
       "durationMs": 3577,

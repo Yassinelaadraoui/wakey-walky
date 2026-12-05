@@ -226,3 +226,37 @@ export function resample(x, fromSr, toSr) {
   }
   return out;
 }
+
+/**
+ * Look-ahead peak limiter + makeup gain ("loudness maximizer"). Raises perceived
+ * loudness by `driveDb` while keeping peaks at `ceilingDb`. Used for war mode.
+ */
+export function maximize(x, { driveDb = 8, ceilingDb = -1, lookaheadMs = 5, releaseMs = 80 } = {}) {
+  const g0 = db(driveDb), ceil = db(ceilingDb);
+  const la = Math.max(1, Math.round((lookaheadMs / 1000) * SR));
+  const rel = Math.exp(-1 / ((releaseMs / 1000) * SR));
+  const n = x.length;
+  // Required gain per sample so that the driven signal stays under the ceiling.
+  const need = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const a = Math.abs(x[i]) * g0;
+    need[i] = a > ceil ? ceil / a : 1;
+  }
+  // Look-ahead: the gain at i must already satisfy every sample in [i, i + la].
+  const ahead = new Float32Array(n);
+  const dq = [];
+  for (let i = n - 1; i >= 0; i--) {
+    while (dq.length && need[dq[dq.length - 1]] >= need[i]) dq.pop();
+    dq.push(i);
+    while (dq[0] > i + la) dq.shift();
+    ahead[i] = need[dq[0]];
+  }
+  const out = new Float32Array(n);
+  let g = 1;
+  for (let i = 0; i < n; i++) {
+    g = ahead[i] < g ? ahead[i] : ahead[i] + (g - ahead[i]) * rel;
+    const y = x[i] * g0 * g;
+    out[i] = Math.max(-ceil, Math.min(ceil, y));
+  }
+  return out;
+}

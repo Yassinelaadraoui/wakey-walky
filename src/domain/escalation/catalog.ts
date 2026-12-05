@@ -44,6 +44,10 @@ export const SAMPLES = {
   war_bomb_whistle: 'Falling bomb whistle (~2.2 s)',
   war_bomb_boom_1: 'Bomb impact A',
   war_bomb_boom_2: 'Bomb impact B',
+  war_bomb_boom_3: 'Bomb impact C (huge, double blast + rumble)',
+  war_carpet_bomb_1: 'Carpet bombing: 6 impacts rolling past',
+  war_carpet_bomb_2: 'Carpet bombing: 8 impacts rolling past',
+  war_jet_flyby_1: 'Bomber jet flying overhead',
   // Outcome
   victory_chime: 'Short victory jingle',
 } as const;

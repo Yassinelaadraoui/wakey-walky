@@ -57,10 +57,10 @@ export const STAGE_TEMPLATES: Record<StageId, StageTemplate> = {
   },
   war: {
     id: 'war',
-    gain: { from: 0.85, to: 1, curve: 'linear', rampMs: WAR_RAMP_MS },
+    gain: { from: 0.95, to: 1, curve: 'linear', rampMs: WAR_RAMP_MS },
     beds: [
-      { sample: 'war_airraid_loop', gain: 0.7, pan: 0 },
-      { sample: 'war_rotor_loop', gain: 0.5, pan: -0.3 },
+      { sample: 'war_airraid_loop', gain: 0.85, pan: 0 },
+      { sample: 'war_rotor_loop', gain: 0.6, pan: -0.3 },
       { sample: 'war_static_loop', gain: 0.25, pan: 0.4 },
     ],
     events: [
@@ -70,7 +70,10 @@ export const STAGE_TEMPLATES: Record<StageId, StageTemplate> = {
       { samples: ['war_mg_burst_1', 'war_mg_burst_2', 'war_mg_burst_3'], ratePerMin: 12, pan: [-1, 1], pitch: [-1, 1], gain: [0.6, 0.95], minGapMs: 1_200 },
       { samples: ['war_ricochet_1', 'war_ricochet_2', 'war_ricochet_3'], ratePerMin: 10, pan: [-1, 1], pitch: [-3, 3], gain: [0.5, 0.8], minGapMs: 800 },
       { samples: ['war_radio_shout_1', 'war_radio_shout_2'], ratePerMin: 3, pan: [-0.5, 0.5], pitch: [-1, 1], gain: [0.6, 0.8], minGapMs: 6_000 },
-      { samples: ['war_bomb_boom_1', 'war_bomb_boom_2'], ratePerMin: 2, pan: [-0.6, 0.6], pitch: [-2, 0], gain: [0.95, 1], minGapMs: 12_000, sequence: 'bomb_drop', near: true },
+      { samples: ['war_bomb_boom_1', 'war_bomb_boom_2', 'war_bomb_boom_3'], ratePerMin: 4, pan: [-0.6, 0.6], pitch: [-2, 0], gain: [0.95, 1], minGapMs: 7_000, sequence: 'bomb_drop', near: true },
+      // Appended (not inserted) so earlier specs keep their RNG stream index.
+      { samples: ['war_carpet_bomb_1', 'war_carpet_bomb_2'], ratePerMin: 2, pan: [-0.8, 0.8], pitch: [-2, 1], gain: [0.9, 1], minGapMs: 15_000, near: true },
+      { samples: ['war_jet_flyby_1'], ratePerMin: 1.5, pan: [-1, 1], pitch: [-1, 1], gain: [0.7, 0.9], minGapMs: 15_000 },
     ],
     haptics: { onMs: 400, offMs: 150, pulses: 3, intensity: 1, jitterMs: 250 },
     flash: true,
